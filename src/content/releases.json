@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "半拍",
-  "updatedAt": "2026-10-19",
+  "updatedAt": "2026-11-05",
   "channels": [
     {
       "id": "ios-app-store",
@@ -35,7 +35,11 @@
   "web": {
     "enabled": true,
     "url": "/web/",
-    "note": "网页版可以找队、发车、进入队伍语音，与 App 使用同一个账号、同一个队伍。"
+    "note": "无需安装即可浏览队伍、查看游戏名片、组队约玩和进入队伍语音，与 App 使用同一个账号。"
   },
-  "allowedHosts": ["apps.apple.com", "testflight.apple.com", "www.monster-ovo.cn"]
+  "allowedHosts": [
+    "apps.apple.com",
+    "testflight.apple.com",
+    "www.monster-ovo.cn"
+  ]
 }

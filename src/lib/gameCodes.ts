@@ -9,4 +9,5 @@ export const BACKEND_GAME_CODES: ReadonlySet<string> = new Set([
   'terraria',
   'mhw',
   'mhwilds',
+  'mhrise',
 ])

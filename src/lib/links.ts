@@ -21,6 +21,7 @@ export const CONTENT_LINK_HOSTS: ReadonlySet<string> = new Set([
   'www.monsterhunter.com',
   'monsterhunter.com',
   'www.capcom-games.com',
+  'game.capcom.com',
   'info.monsterhunter.com',
   // 平台官方
   'store.steampowered.com',

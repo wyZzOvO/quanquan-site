@@ -12,6 +12,7 @@
  * 内测中的 AI 入口、尚未上线的功能区块。截完后用 sharp 压缩，并把尺寸写到终端，便于更新 assets.yaml。
  */
 import { mkdir } from 'node:fs/promises'
+import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import puppeteer from 'puppeteer-core'
@@ -145,6 +146,13 @@ async function main() {
       if (shot.wait) {
         await page.waitForSelector(shot.wait, { timeout: 15000 })
       }
+      // 确认来源已是当前 App 色调，避免把旧主题再次写进官网。
+      const palette = await page.evaluate(async () => {
+        await document.fonts.ready
+        const style = getComputedStyle(document.documentElement)
+        return ['--primary', '--bg'].map((key) => style.getPropertyValue(key).trim().toLowerCase())
+      })
+      assert.deepEqual(palette, ['#84658f', '#fcfaf8'], `${shot.name}：演示页面尚未同步新版暖色主题`)
       await new Promise((r) => setTimeout(r, 900))
       await page.addStyleTag({ content: COMMON_CSS + (shot.css ?? '') })
       await hideByText(page, COMMON_HIDE_TEXT, false)

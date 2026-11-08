@@ -20,11 +20,15 @@ test('当前内容可以通过校验', () => {
   assert.equal(c.company.legalName, '长沙半亩晴空信息科技有限公司')
   assert.deepEqual(
     c.publishedGames.map((g) => g.slug),
-    ['split-fiction', 'stardew-valley', 'terraria', 'monster-hunter'],
+    ['stardew-valley', 'terraria', 'monster-hunter', 'split-fiction'],
   )
-  // 已发布游戏的作品里只有崛起：曙光是规划中
+  assert.deepEqual(
+    c.publishedGames.filter((g) => g.tier === 'primary').map((g) => g.slug),
+    ['stardew-valley', 'terraria', 'monster-hunter'],
+  )
+  // 当前四个专题中的作品都已接入；实际平台范围由各专题说明。
   const planned = c.games.flatMap((g) => g.titles.filter((t) => t.supportStatus === 'planned').map((t) => t.code))
-  assert.deepEqual(planned, ['mhrise'])
+  assert.deepEqual(planned, [])
 })
 
 test('游戏 slug 必须与文件名一致、不能重复', () => {
@@ -98,7 +102,7 @@ test('App 备案号不能当作网站 ICP 备案号，格式错误也拦下', ()
   const files = contentFiles()
   // 不管当前填的是什么，都替换 icp 这一行
   const withIcp = (value: string) => files['company.yaml']!.replace(/^ {2}icp: .*$/m, `  icp: ${value}`)
-  assert.ok(problemsOf(() => load({ 'company.yaml': withIcp('京ICP备2024092535号-1A') })).some((p) => p.includes('是 App 备案号')))
+  assert.ok(problemsOf(() => load({ 'company.yaml': withIcp('湘ICP备2026048999号-1A') })).some((p) => p.includes('是 App 备案号')))
   assert.ok(problemsOf(() => load({ 'company.yaml': withIcp('备案中') })).some((p) => p.includes('格式不对')))
   assert.equal(load({ 'company.yaml': withIcp('湘ICP备2026012345号-1') }).company.filings.icp, '湘ICP备2026012345号-1')
   assert.equal(load({ 'company.yaml': withIcp('null') }).company.filings.icp, null)
@@ -140,7 +144,7 @@ test('公安联网备案号：完整文字与编号都要填，格式正确、�
 
 test('示例域名、占位邮箱不能进入内容', () => {
   const files = contentFiles()
-  const placeholder = files['company.yaml']!.replaceAll('wyzzovo@gmail.com', 'support@example.com')
+  const placeholder = files['company.yaml']!.replaceAll('support@monster-ovo.cn', 'support@example.com')
   assert.ok(problemsOf(() => load({ 'company.yaml': placeholder })).some((p) => p.includes('占位内容')))
 })
 
@@ -152,7 +156,7 @@ test('FAQ 里的链接只能是站内路径或白名单域名', () => {
 
 test('游戏页的截图必须登记在素材清单里', () => {
   const files = contentFiles()
-  const bad = files['games/stardew-valley.yaml']!.replace('screen: campaigns-stardew', 'screen: not-registered')
+  const bad = files['games/stardew-valley.yaml']!.replace(/^screen: .+$/m, 'screen: not-registered')
   assert.ok(problemsOf(() => load({ 'games/stardew-valley.yaml': bad })).some((p) => p.includes('没有在 assets.yaml 登记')))
 })
 

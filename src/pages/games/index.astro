@@ -1,6 +1,6 @@
 ---
 /**
- * 游戏总览（需求文档 FR11）：顺序为双影奇境、星露谷物语、泰拉瑞亚、怪物猎人；
+ * 游戏总览（需求文档 FR11）：顺序为星露谷物语、泰拉瑞亚、怪物猎人、双影奇境；
  * 卡片显示正式游戏名、场景简介与详情入口，作品与开放平台分开列出，不把各平台写成可以无条件互通。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro'
@@ -36,9 +36,9 @@ const secondary = publishedGames.filter((g) => g.tier === 'secondary')
   <section class="intro">
     <div class="container-text center">
       <p class="eyebrow">游戏</p>
-      <h1 class="headline-page">这些游戏，在半拍找搭子</h1>
+      <h1 class="headline-page">喜欢的游戏，找人一起玩</h1>
       <p class="lede intro-lede">
-        我们为下面几款游戏整理了找搭子的场景，和组队前需要说清楚的事。游戏本身能否联机、能否跨平台，以各游戏官方的规则为准。
+        找农友、开荒搭子、猎友，或一起通关的伙伴。先选游戏，再把平台、时间、进度和玩法约定说清楚。
       </p>
     </div>
   </section>
@@ -61,13 +61,13 @@ const secondary = publishedGames.filter((g) => g.tier === 'secondary')
       <div class="note-block" data-reveal>
         <h2 class="headline-card">关于跨平台</h2>
         <p class="text-2">
-          是否能在游戏中联机，取决于具体游戏、作品、平台和版本。半拍提供找搭子与沟通入口，实际游戏内联机仍需符合游戏规则。请查看对应游戏的说明，并在组队前确认条件。
+          半拍按具体作品、平台和版本提供组队入口。游戏本身支持跨平台，也不代表半拍已经开放所有平台组合；请查看对应游戏页的当前范围，开玩前再核对游戏内条件。
         </p>
       </div>
       <div class="note-block" data-reveal="1">
-        <h2 class="headline-card">其他游戏</h2>
+        <h2 class="headline-card">三角洲行动与其他游戏</h2>
         <p class="text-2">
-          除了上面几款，App 和网页版里还能为其他热门联机游戏找队，以产品里的游戏列表为准。新游戏有了专门的找搭子说明后，会在这里补充。
+          三角洲行动已提供游戏入口，PC 与移动端组队暂未开放；开放后会补充对应说明。其他游戏的可用入口和招募范围，请以 App 或网页版里的实际展示为准。
         </p>
       </div>
       <div class="center cta">
@@ -109,6 +109,12 @@ const secondary = publishedGames.filter((g) => g.tier === 'secondary')
 
     .grid-secondary {
       margin-top: 24px;
+    }
+  }
+
+  @media (min-width: 1068px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

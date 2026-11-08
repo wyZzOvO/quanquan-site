@@ -28,21 +28,21 @@ const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll
 function frame({ eyebrow, title, subtitle, visual }) {
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
   *{box-sizing:border-box;margin:0}
-  body{width:1200px;height:630px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',sans-serif;color:#16161e;
-    background:radial-gradient(60% 70% at 82% 70%,rgba(123,97,255,.22),transparent 70%),radial-gradient(30% 40% at 95% 20%,rgba(245,213,71,.18),transparent 70%),linear-gradient(180deg,#fff,#f6f4ff)}
+  body{width:1200px;height:630px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',sans-serif;color:#2f2933;
+    background:radial-gradient(60% 70% at 82% 70%,rgba(132,101,143,.22),transparent 70%),radial-gradient(30% 40% at 95% 20%,rgba(245,213,71,.18),transparent 70%),linear-gradient(180deg,#fff,#f5ebf3)}
   .wrap{display:flex;height:100%;padding:0 0 0 84px;align-items:center;gap:40px}
   .text{flex:1;min-width:0}
   .brand{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:600}
   .brand img{height:40px}
-  .eyebrow{margin-top:44px;color:#654af0;font-size:28px;font-weight:600}
+  .eyebrow{margin-top:44px;color:#795d86;font-size:28px;font-weight:600}
   h1{margin-top:12px;font-size:64px;line-height:1.14;font-weight:700;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
-  p.sub{margin-top:22px;color:#62626a;font-size:28px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
-  .foot{position:absolute;left:84px;bottom:44px;color:#62626a;font-size:22px}
+  p.sub{margin-top:22px;color:#786f79;font-size:28px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .foot{position:absolute;left:84px;bottom:44px;color:#786f79;font-size:22px}
   .visual{width:470px;height:100%;position:relative;flex:none}
-  .phone{position:absolute;left:60px;top:70px;width:330px;padding:11px;border-radius:54px;background:linear-gradient(150deg,#34333b,#16151b 55%,#2a2930);box-shadow:0 40px 80px -24px rgba(40,26,110,.45)}
+  .phone{position:absolute;left:60px;top:70px;width:330px;padding:11px;border-radius:54px;background:linear-gradient(150deg,#443a49,#241f29 55%,#332d38);box-shadow:0 40px 80px -24px rgba(80,58,91,.45)}
   .screen{border-radius:44px;overflow:hidden;background:#fff;height:640px}
   .screen img{width:100%;display:block}
-  .art{position:absolute;right:56px;top:95px;width:440px;height:440px;border-radius:40px;overflow:hidden;box-shadow:0 30px 70px -24px rgba(22,22,30,.35)}
+  .art{position:absolute;right:56px;top:95px;width:440px;height:440px;border-radius:40px;overflow:hidden;box-shadow:0 30px 70px -24px rgba(47,41,51,.35)}
   .art svg{width:100%;height:100%;display:block}
   </style></head><body><div class="wrap"><div class="text">
   <div class="brand"><img src="${mark}" alt="">半拍</div>
@@ -66,18 +66,18 @@ async function gameArt(game) {
 }
 
 const jobs = [
-  { file: 'home', eyebrow: '', title: '找到同频的<br>游戏搭子', subtitle: content.product.shortDescription, visual: phone(await shot('team-list')) },
-  { file: 'features', eyebrow: '功能', title: '从找到人，<br>到一起开黑', subtitle: '看队伍 · 找搭子 · 语音开黑 · 继续约玩', visual: phone(await shot('find')) },
+  { file: 'home', eyebrow: '', title: '找到合拍的人，<br>一起玩', subtitle: content.product.shortDescription, visual: phone(await shot('team-list')) },
+  { file: 'features', eyebrow: '功能', title: '从找到搭子，<br>到下次还一起', subtitle: '找队组队 · 游戏名片 · 语音开黑 · 继续约玩', visual: phone(await shot('game-card')) },
   {
     file: 'games',
     eyebrow: '游戏',
-    title: '这些游戏，<br>在半拍找搭子',
+    title: '喜欢的游戏，<br>找人一起玩',
     subtitle: content.publishedGames.map((g) => g.displayName).join(' · '),
-    visual: phone(await shot('campaigns-stardew')),
+    visual: phone(await shot('squads')),
   },
-  { file: 'download', eyebrow: '下载', title: '获取半拍', subtitle: 'iPhone · Android · 网页版', visual: phone(await shot('team-list')) },
+  { file: 'download', eyebrow: '下载', title: '获取半拍', subtitle: 'iPhone · Android · 网页版', visual: phone(await shot('squads')) },
   { file: 'about', eyebrow: '关于我们', title: '关于半亩晴空', subtitle: content.company.relation, visual: phone(await shot('squads')) },
-  { file: 'support', eyebrow: '支持', title: '半拍<br>帮助与支持', subtitle: '常见问题 · 投诉举报 · 个人信息请求', visual: phone(await shot('party-detail')) },
+  { file: 'support', eyebrow: '支持', title: '半拍<br>帮助与支持', subtitle: '常见问题 · 投诉举报 · 个人信息请求', visual: phone(await shot('squads')) },
 ]
 for (const game of content.publishedGames) {
   jobs.push({

@@ -14,10 +14,10 @@ body() { curl -s --max-time 15 "$1"; }
 
 check() {
   local name="$1" expected="$2" actual="$3"
-  if [ "$actual" = "$expected" ]; then
-    echo "  ✓ $name（$actual）"
+  if [ "${actual}" = "${expected}" ]; then
+    echo "  ✓ ${name}（${actual}）"
   else
-    echo "  ✗ $name：期望 $expected，实际 $actual"
+    echo "  ✗ ${name}：期望 ${expected}，实际 ${actual}"
     FAIL=1
   fi
 }
@@ -25,9 +25,9 @@ check() {
 contains() {
   local name="$1" haystack="$2" needle="$3"
   if printf '%s' "$haystack" | grep -qF -- "$needle"; then
-    echo "  ✓ $name"
+    echo "  ✓ ${name}"
   else
-    echo "  ✗ $name：没有找到"$needle""
+    echo "  ✗ ${name}：没有找到"$needle""
     FAIL=1
   fi
 }
@@ -35,17 +35,17 @@ contains() {
 lacks() {
   local name="$1" haystack="$2" needle="$3"
   if printf '%s' "$haystack" | grep -qF -- "$needle"; then
-    echo "  ✗ $name：不应出现"$needle""
+    echo "  ✗ ${name}：不应出现"$needle""
     FAIL=1
   else
-    echo "  ✓ $name"
+    echo "  ✓ ${name}"
   fi
 }
 
 echo "官网 $BASE"
 check '首页' 200 "$(status "$BASE/")"
 HOME_HTML="$(body "$BASE/")"
-contains '首页主标题' "$HOME_HTML" '找到同频的游戏搭子'
+contains '首页主标题' "$HOME_HTML" '找到合拍的人，一起玩'
 lacks '正式站不应 noindex' "$HOME_HTML" 'noindex'
 contains '首页 CSP' "$(header "$BASE/" content-security-policy)" "script-src 'self'"
 contains '首页禁用麦克风' "$(header "$BASE/" permissions-policy)" 'microphone=()'
@@ -77,7 +77,7 @@ if [ "$IM_STATUS" = 200 ] || [ "$IM_STATUS" = 404 ]; then
   IM_BODY="$(body "$BASE/im")"
   lacks '/im 仍由后端处理（不是官网页面）' "$IM_BODY" '半拍官网'
 else
-  echo "  ✓ /im 由后端处理（$IM_STATUS）"
+  echo "  ✓ /im 由后端处理（${IM_STATUS}）"
 fi
 
 if [ "$FAIL" -ne 0 ]; then

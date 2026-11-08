@@ -1,25 +1,22 @@
-/*
- * 设计令牌与基础样式（需求文档 10.2、10.3、11 章）。
- * 视觉参考 Apple 官网的留白、字号层级与分段叙事；颜色沿用半拍 App 的紫色 #7B61FF，黄色只做少量点缀。
- * 对比度（WCAG 2.2 AA）：正文 #16161E / 次要文字 #62626A 在白与浅灰上都 ≥ 5.5:1；
- * 按钮底色与链接用加深的 #654AF0（白字 5.5:1、浅灰上 5.1:1），#7B61FF 只用于装饰与大字号。
+/* 与新版 App 同步：暖豆沙紫、奶油白与暖炭深色。
+ * 小字号操作用较深暖紫，白字按钮和正文保持清楚对比；游戏插画与品牌原件保留。
  */
 :root {
-  --bg: #ffffff;
-  --bg-alt: #f5f5f7;
-  --bg-dark: #0b0a12;
-  --bg-dark-2: #17151f;
-  --text: #16161e;
-  --text-2: #62626a;
-  --text-on-dark: #f5f5f7;
-  --text-on-dark-2: #a1a1a6;
-  --line: #d9d9de;
-  --line-soft: #e8e8ed;
-  --accent: #7b61ff;
-  --accent-ink: #654af0;
-  --accent-ink-hover: #5a3fe6;
-  --accent-soft: #efebff;
-  --accent-on-dark: #b4a6ff;
+  --bg: #fcfaf8;
+  --bg-alt: #f7f3f2;
+  --bg-dark: #241f29;
+  --bg-dark-2: #332d38;
+  --text: #2f2933;
+  --text-2: #786f79;
+  --text-on-dark: #f7f3f2;
+  --text-on-dark-2: #c2b7c6;
+  --line: #d6ced6;
+  --line-soft: #ede5e9;
+  --accent: #84658f;
+  --accent-ink: #795d86;
+  --accent-ink-hover: #6c4d78;
+  --accent-soft: #f3ebf4;
+  --accent-on-dark: #dcc4e7;
   --corn: #f5d547;
   --success: #1f8a4c;
 
@@ -34,7 +31,7 @@
   --radius-card: 28px;
   --radius-small: 16px;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgba(22, 22, 30, 0.04), 0 12px 32px -12px rgba(22, 22, 30, 0.12);
+  --shadow-card: 0 1px 2px rgba(47, 41, 51, 0.04), 0 12px 32px -12px rgba(47, 41, 51, 0.12);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: light;
@@ -136,7 +133,7 @@ a:hover {
 }
 
 ::selection {
-  background: rgba(123, 97, 255, 0.22);
+  background: rgba(132, 101, 143, 0.22);
 }
 
 .visually-hidden {

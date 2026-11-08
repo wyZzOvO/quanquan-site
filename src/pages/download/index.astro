@@ -67,7 +67,7 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
                 <div class="channel">
                   <h3 class="channel-name">{c.label}</h3>
                   {action.label && action.href ? (
-                    <a class="btn btn-primary" href={action.href}>
+                    <a class="btn btn-primary" href={action.href} data-analytics-download={c.id}>
                       {action.label}
                     </a>
                   ) : null}

@@ -13,6 +13,7 @@ import path from 'node:path'
 import { parse } from 'node-html-parser'
 import sharp from 'sharp'
 import { resolveSiteEnv } from '../src/lib/env.ts'
+import { footerFilings } from '../src/lib/filings.ts'
 import { CONTENT_LINK_HOSTS } from '../src/lib/links.ts'
 import { sitemapEntries } from '../src/lib/pages.ts'
 import { loadSiteContent, ROOT } from './lib/content-node.mjs'
@@ -83,6 +84,7 @@ const descriptions = new Map()
 const pageIds = new Map()
 const pendingLinks = []
 const allowedHosts = new Set([...CONTENT_LINK_HOSTS, ...content.releases.allowedHosts])
+const expectedFilings = footerFilings(content.company.filings)
 const legalExportAvailable = await exists(LEGAL_EXPORT)
 if (!legalExportAvailable) {
   warn('协议', `本机没有找到协议导出目录 ${LEGAL_EXPORT}，/legal/ 链接没有核对`)
@@ -209,6 +211,14 @@ for (const rel of htmlFiles) {
   }
 
   // ---- 链接 ----
+  const filingLinks = root.querySelectorAll('footer .filing-links a[data-filing]')
+  if (filingLinks.length !== expectedFilings.length || expectedFilings.some((filing, index) => {
+    const link = filingLinks[index]
+    return link?.getAttribute('data-filing') !== filing.kind ||
+      link.getAttribute('href') !== filing.href || link.text.trim() !== filing.text
+  })) {
+    err(where, '页脚备案区应按配置展示真实备案编号和查询链接')
+  }
   pageIds.set(route, new Set(root.querySelectorAll('[id]').map((el) => el.getAttribute('id'))))
   for (const a of root.querySelectorAll('a[href]')) {
     const href = a.getAttribute('href') ?? ''

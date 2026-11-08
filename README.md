@@ -6,7 +6,7 @@
 - **页面**：首页、功能、游戏总览、四个游戏专题（双影奇境、星露谷物语、泰拉瑞亚、怪物猎人）、下载、关于半亩晴空、支持、404，
   以及 `robots.txt`、`sitemap.xml`、`llms.txt`。协议沿用现有的 `/legal/*.html`（由 App 协议源导出，见 quanquan 仓库），官网只链接不另写。
 - **部署**：现有域名根路径（`https://www.monster-ovo.cn/`），`/web/`、`/api/`、`/im`、`/legal/`、`/s/`、`/r/`、`/t/`、`/creator`、`/.well-known/` 继续由原来的服务处理。详见 [deploy/README.md](deploy/README.md)。
-- **备案**：没有网站 ICP 备案号时正式构建会被拦下。2026-10-19 起暂用域名现有的网站备案号 `京ICP备2024092535号-1`（个人主体）上线，公司备案通过后替换，见 [docs/filing-plan.md](docs/filing-plan.md)。
+- **备案**：App 备案已于 2026-10-26 确认通过，完整号为 `湘ICP备2026048999号-1A`。官网与网页版按用户要求统一使用网站备案号 `湘ICP备2026048999号-2`。没有网站 ICP 备案号时正式构建会被拦下，见 [docs/filing-plan.md](docs/filing-plan.md)。
 
 ## 常用命令
 
@@ -84,9 +84,8 @@ docs/               运营手册、验收记录
 
 ## 上线前必须完成
 
-1. **网站 ICP 备案**（已决定沿用 `www.monster-ovo.cn`，步骤见 [docs/filing-plan.md](docs/filing-plan.md)）：现有备案是北京的个人主体，
-   公司登记在湖南，不能直接变更，要注销原备案后由公司在湖南重新备案网站和 App；注销到新备案通过之间，这个域名上的 App 接口和网页版都会中断。
-   拿到备案号后填 `company.yaml → filings.icp`（`京ICP备2024092535号-1A` 是 App 备案号，不能用于网站，构建会拒绝）。
+1. **网站 ICP 备案**：`www.monster-ovo.cn` 使用 `湘ICP备2026048999号-2`，官网 `company.yaml → filings.icp` 与网页版 `SITE_ICP_NUMBER` 已同步。
+   App 使用 `湘ICP备2026048999号-1A`，不能填入网站字段。办理历史见 [docs/filing-plan.md](docs/filing-plan.md)。
 2. **公安联网备案**：按属地公安机关的要求办理（通常要求网站开通后 30 日内，填报指南见 quanquan 仓库 `docs/psb-filing/README.md`），
    取得后填 `filings.psb` 的 `text`（完整文字）与 `code`（14 位编号），页脚自动显示公安备案图标并链接到查询页；没填时正式发布检查只提醒。
 3. **运营主体对齐**：协议、应用商店开发者、App 备案都变更为公司后，把 `operator.effective` 改为 `true`。

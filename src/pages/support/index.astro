@@ -105,6 +105,7 @@ const legalDocs = [
       <div class="contact-card">
         <p class="contact-label">{supportContact.label}</p>
         <p class="contact-value"><a href={`mailto:${supportContact.value}`}>{supportContact.value}</a></p>
+        {supportContact.note ? <p class="small text-2">{supportContact.note}</p> : null}
         <CopyButton value={supportContact.value} label="复制邮箱" />
         <ul class="contact-tips">
           <li>请写明你的注册手机号后四位、遇到的问题和发生时间，必要时附上截图。</li>
@@ -122,6 +123,29 @@ const legalDocs = [
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <section class="section site-privacy" id="site-privacy" aria-labelledby="site-privacy-title">
+    <div class="container-text">
+      <h2 class="headline-section" id="site-privacy-title">官网隐私说明</h2>
+      <p>本说明适用于半拍官网的公开介绍和帮助页面，由{content.company.legalName}运营。App 和网页版的个人信息处理见<a href="/legal/privacy-policy.html">《半拍隐私政策》</a>。</p>
+      <dl>
+        <div>
+          <dt>访问与安全日志</dt>
+          <dd>访问官网时，服务器记录 IP 地址、连接端口、请求时间和页面、浏览器标识及响应状态等，用于提供页面、排查故障和保障网络安全。安全访问日志按日归档，保留最近 200 份归档。</dd>
+        </div>
+        <div>
+          <dt>可选访问统计</dt>
+          <dd>默认关闭。你可在页脚勾选「允许官网访问统计」，也可随时取消勾选。关闭后仍可浏览全部官网页面。</dd>
+          <dd>开启后，浏览器会记住你的选择，并在标签页的会话存储里保存随机标识。半拍服务器会接收这些标识，以及访问的页面、时间和停留时长、下载或进入网页版的点击、设备类别、系统与浏览器类型、来源网站域名和活动代码，用于了解使用情况和改进官网。统计记录与半拍账号分开，保留 186 天后删除。</dd>
+          <dd>取消勾选会停止后续统计，并清除本标签页的统计会话标识。浏览器发送「请勿跟踪」或「全局隐私控制」信号时，访问统计关闭。</dd>
+        </div>
+        <div>
+          <dt>联系我们</dt>
+          <dd>如需查阅、更正或删除相关个人信息，或对数据处理提出疑问，可以发邮件至 <a href={`mailto:${supportContact.value}`}>{supportContact.value}</a>。我们会在 15 个工作日内答复。</dd>
+        </div>
+      </dl>
     </div>
   </section>
 </BaseLayout>
@@ -263,5 +287,33 @@ const legalDocs = [
 
   .legal-list a:hover {
     color: var(--accent-ink);
+  }
+
+  .site-privacy {
+    scroll-margin-top: 88px;
+  }
+
+  .site-privacy p,
+  .site-privacy dl {
+    margin-top: 20px;
+    color: var(--text-2);
+  }
+
+  .site-privacy dl {
+    display: grid;
+    gap: 18px;
+  }
+
+  .site-privacy dt {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .site-privacy dd {
+    margin-top: 4px;
+  }
+
+  .site-privacy dd + dd {
+    margin-top: 8px;
   }
 </style>

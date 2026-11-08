@@ -94,7 +94,7 @@ test('站点地图只列可收录页面，lastmod 用内容日期', () => {
   assert.equal((xml.match(/<url>/g) ?? []).length, Object.keys(staticPages(c)).length + c.publishedGames.length)
   assert.ok(xml.includes(`<loc>${SITE}/games/monster-hunter/</loc>`))
   assert.equal(xml.includes('404'), false)
-  assert.ok([...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].every((m) => m[1] === '2026-10-19'))
+  assert.deepEqual([...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]), entries.map((entry) => entry.lastmod))
 })
 
 test('站点地址：只接受 https 根地址；正式构建不能用本机地址', () => {

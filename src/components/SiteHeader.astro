@@ -93,7 +93,7 @@ function isCurrent(href: string): boolean {
     position: sticky;
     top: 0;
     z-index: 50;
-    border-bottom: 1px solid rgba(22, 22, 30, 0.08);
+    border-bottom: 1px solid rgba(47, 41, 51, 0.08);
   }
 
   /* 半透明 + 模糊放在伪元素上：backdrop-filter 会让元素成为 fixed 子元素的定位参照，
@@ -103,12 +103,12 @@ function isCurrent(href: string): boolean {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: rgba(255, 255, 255, 0.97);
+    background: rgba(252, 250, 248, 0.97);
   }
 
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .site-header::before {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(252, 250, 248, 0.78);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       backdrop-filter: saturate(180%) blur(20px);
     }
@@ -159,7 +159,7 @@ function isCurrent(href: string): boolean {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: rgba(22, 22, 30, 0.82);
+    color: rgba(47, 41, 51, 0.82);
     font-size: 14px;
     text-decoration: none;
     transition: color 160ms ease;

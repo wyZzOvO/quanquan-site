@@ -75,24 +75,32 @@ const columns = [
       <ul class="legal-links">
         <li><a href="/legal/privacy-policy.html">隐私政策</a></li>
         <li><a href="/legal/user-agreement.html">用户服务协议</a></li>
-        {
-          filings.map((f) =>
-            f.kind === 'psb' ? (
-              <li>
-                <a class="psb-link" href={f.href} data-filing="psb">
-                  <PsbIcon />
-                  <span>{f.text}</span>
-                </a>
-              </li>
-            ) : (
-              <li>
-                <a href={f.href} data-filing="icp">{f.text}</a>
-              </li>
-            ),
-          )
-        }
+        <li><a href="/support/#site-privacy">官网隐私说明</a></li>
+        <li data-analytics-preference hidden>
+          <label class="analytics-choice">
+            <input type="checkbox" aria-describedby="site-analytics-description" />
+            允许官网访问统计
+          </label>
+          <span id="site-analytics-description" class="visually-hidden">用于了解官网页面浏览和入口使用情况，可以随时取消。</span>
+          <span class="analytics-status" data-analytics-status role="status"></span>
+        </li>
       </ul>
     </div>
+
+    {
+      filings.length ? (
+        <ul class="filing-links" aria-label="网站备案">
+          {filings.map((f) => (
+            <li>
+              <a class:list={{ 'psb-link': f.kind === 'psb' }} href={f.href} data-filing={f.kind}>
+                {f.kind === 'psb' ? <PsbIcon /> : null}
+                <span>{f.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null
+    }
   </div>
 </footer>
 
@@ -176,8 +184,39 @@ const columns = [
     list-style: none;
   }
 
+  .analytics-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 0;
+    cursor: pointer;
+  }
+
+  .analytics-choice input {
+    accent-color: var(--accent);
+  }
+
+  .analytics-status {
+    display: block;
+  }
+
+  .filing-links {
+    display: grid;
+    justify-items: center;
+    margin-top: 12px;
+    list-style: none;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .filing-links a {
+    display: inline-block;
+    padding: 6px 0;
+    text-decoration: underline;
+  }
+
   /* 公安备案：图标与号码同一行、垂直居中 */
-  .legal-links .psb-link {
+  .filing-links .psb-link {
     display: inline-flex;
     align-items: center;
     gap: 4px;

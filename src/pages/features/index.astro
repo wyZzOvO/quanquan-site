@@ -1,6 +1,6 @@
 ---
 /**
- * 功能总览（需求文档 FR10）：看队伍、找搭子、语音开黑、继续约玩。每个主题一句用途、一张界面、最多三项能力和入口；
+ * 功能总览：找队组队、游戏搭子、语音开黑、继续约玩。
  * 能力按 product.yaml 的开关显示，规划中的能力不出现。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro'
@@ -21,7 +21,7 @@ const stardew = publishedGames.find((g) => g.slug === 'stardew-valley')
 const terraria = publishedGames.find((g) => g.slug === 'terraria')
 
 const topics = [
-  cap.teamList ? { id: 'teams', label: '看队伍' } : null,
+  cap.teamList ? { id: 'teams', label: '找队组队' } : null,
   cap.companions ? { id: 'companions', label: '找搭子' } : null,
   cap.teamVoice ? { id: 'voice', label: '语音开黑' } : null,
   cap.squads || cap.nextPlans || cap.campaigns ? { id: 'continue', label: '继续约玩' } : null,
@@ -43,9 +43,9 @@ const topics = [
   <section class="intro">
     <div class="container-text center">
       <p class="eyebrow">功能</p>
-      <h1 class="headline-page">从找到人，到一起开黑</h1>
+      <h1 class="headline-page">从找到搭子，到下次还一起</h1>
       <p class="lede intro-lede">
-        在半拍，你可以先选想玩的游戏，再查看队伍和玩家的游玩条件。确定时间与约定后，在{where}里完成沟通和组队。队伍语音供成员开黑交流使用。
+        选游戏、找队伍，把平台、时间和玩法约定说清楚。在{where}里组队开麦，玩得合拍，就约下一场，把临时队友变成常玩的朋友。
       </p>
       <nav class="topics" aria-label="本页主题">
         <ul>
@@ -66,33 +66,33 @@ const topics = [
       <section class="section bg-alt" id="teams">
         <div class="container feature">
           <div class="feature-copy" data-reveal>
-            <p class="eyebrow">看队伍</p>
-            <h2 class="headline-section">一眼看清，这一局适不适合你</h2>
-            <p class="lede">按游戏查看正在招人和即将开始的队伍，平台、时间、空位和语音习惯都写在卡片上。</p>
+            <p class="eyebrow">找队组队</p>
+            <h2 class="headline-section">先说清怎么玩，再一起出发</h2>
+            <p class="lede">浏览正在招募的队伍，或自己发起一局。想打什么、几点开始、需要怎样的队友，放在同一张队伍卡里。</p>
             <ul class="caps">
               <li>
-                <strong>按游戏找队</strong>
-                <span>切换游戏就能看到对应的队伍，正在进行、可以补位的队伍也会标出来。</span>
+                <strong>按游戏和目标找队</strong>
+                <span>种地、开荒、刷素材、双人通关，各自的目标和进度说清楚。</span>
               </li>
               <li>
-                <strong>先看合不合适</strong>
-                <span>平台能否一起玩、信息是否填全、离开始还有多久，加入之前心里有数。</span>
+                <strong>提前确认条件</strong>
+                <span>作品、平台、版本、模组和任务门槛，按具体游戏逐项核对。</span>
               </li>
               <li>
-                <strong>自己发车</strong>
-                <span>没有合适的队伍，就写好时间和要求自己发车，等人来申请。</span>
+                <strong>报名或发起招募</strong>
+                <span>看清要求再申请加入，也可以自己带队，约好时间后一起开麦。</span>
               </li>
             </ul>
             {
               web ? (
                 <a class="link-more" href={web}>
-                  在网页版看队伍 <span class="chev" aria-hidden="true">›</span>
+                  在网页版找队伍 <span class="chev" aria-hidden="true">›</span>
                 </a>
               ) : null
             }
           </div>
           <div class="feature-visual" data-reveal="1">
-            <Phone screen="team-list" alt="半拍找队页界面示意：按游戏查看正在招人的队伍，卡片上显示平台、开始时间、空位和推荐理由" size="lg" />
+            <Phone screen="team-list" alt="半拍队伍列表界面示意：查看正在招募的游戏队伍" size="lg" />
             <p class="illustration-note">界面示意，展示内容为演示数据</p>
           </div>
         </div>
@@ -107,11 +107,11 @@ const topics = [
           <div class="feature-copy" data-reveal>
             <p class="eyebrow">找搭子</p>
             <h2 class="headline-section">按游戏需求和游玩习惯找人</h2>
-            <p class="lede">填好游戏名片，写下想玩什么，半拍帮你找到节奏合拍的人和队伍，并告诉你为什么推荐。</p>
+            <p class="lede">想认真推进度，也想下班后轻松玩一会儿。让对方先了解你的游戏习惯，找到更容易玩到一起的人。</p>
             <ul class="caps">
               <li>
                 <strong>游戏名片</strong>
-                <span>记下平台、等级或进度和语音习惯，找人、组队时不用反复介绍自己。</span>
+                <span>记下常玩游戏、平台、进度和语音习惯，组队时少一些反复介绍。</span>
               </li>
               {cap.findAssistant ? (
                 <li>
@@ -120,14 +120,14 @@ const topics = [
                 </li>
               ) : null}
               <li>
-                <strong>推荐理由</strong>
-                <span>目标一致、马上能开、同平台……每条推荐都写明为什么适合你。</span>
+                <strong>玩伴与再约</strong>
+                <span>查看一起玩过的人和玩伴记录，合拍的队友，下次还可以继续约。</span>
               </li>
             </ul>
           </div>
           <div class="feature-visual pair" data-reveal="1">
             <Phone screen="game-card" alt="半拍游戏名片界面示意：填写游戏平台、等级和语音习惯" size="md" class="pair-back" />
-            <Phone screen="find" alt='半拍"帮我找队"界面示意：选好游戏后填写平台、想打什么等找队条件' size="md" class="pair-front" />
+            <Phone screen="party-detail" alt="半拍队伍详情界面示意：核对队伍条件和成员" size="md" class="pair-front" />
             <p class="illustration-note">界面示意，展示内容为演示数据</p>
           </div>
         </div>
@@ -179,18 +179,18 @@ const topics = [
           <div class="feature-copy" data-reveal>
             <p class="eyebrow">继续约玩</p>
             <h2 class="headline-section">玩得开心，下次还一起</h2>
-            <p class="lede">一局结束不是终点。和合拍的人组成固定队，约好下一场，或者一起经营一个长期存档。</p>
+            <p class="lede">这一场玩得开心，就把下一次也约好。固定队、长期农场和世界，帮你把人、时间和共同进度留在一起。</p>
             <ul class="caps">
               {cap.squads ? (
                 <li>
                   <strong>固定队</strong>
-                  <span>把一起玩得开心的人留下来，有自己的群聊和语音，想玩时直接叫上大家。</span>
+                  <span>和常玩的朋友有自己的群聊和语音，想玩时直接叫上大家。</span>
                 </li>
               ) : null}
               {cap.nextPlans ? (
                 <li>
                   <strong>约下一场</strong>
-                  <span>给出几个时间让大家选，定好了再开；固定队也可以设成每周固定时间。</span>
+                  <span>给出几个时间让大家选，确认后再开；固定队也可以约每周常玩的时段。</span>
                 </li>
               ) : null}
               {cap.campaigns ? (
@@ -198,14 +198,14 @@ const topics = [
                   <strong>长期档</strong>
                   <span>
                     {stardew ? <a href={gamePath(stardew)}>星露谷物语</a> : '星露谷物语'}的长期农场、
-                    {terraria ? <a href={gamePath(terraria)}>泰拉瑞亚</a> : '泰拉瑞亚'}的长期世界，几个人长期经营同一个存档。
+                    {terraria ? <a href={gamePath(terraria)}>泰拉瑞亚</a> : '泰拉瑞亚'}的长期世界，记下共同进度、下一次的目标和时间。
                   </span>
                 </li>
               ) : null}
             </ul>
           </div>
           <div class="feature-visual" data-reveal="1">
-            <Phone screen="squads" alt="半拍固定队界面示意：固定队的成员人数、常玩时间和进语音入口" size="lg" />
+            <Phone screen="squads" alt="半拍固定队界面示意：固定队的成员人数、常玩时间和进语音入口" size="lg" hideNavigation />
             <p class="illustration-note">界面示意，展示内容为演示数据</p>
           </div>
         </div>
@@ -215,7 +215,7 @@ const topics = [
 
   <section class="section">
     <div class="container center">
-      <h2 class="headline-section" data-reveal>为你的游戏找个搭子</h2>
+      <h2 class="headline-section" data-reveal>找个搭子，玩喜欢的游戏</h2>
       <ul class="game-links" data-reveal="1">
         {
           publishedGames.map((g) => (

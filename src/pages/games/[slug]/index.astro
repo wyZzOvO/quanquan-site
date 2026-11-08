@@ -59,7 +59,7 @@ const multiTitle = game.titles.length > 1
           <p class="eyebrow">{game.displayName} · {game.englishName}</p>
           <h1 class="headline-page" set:html={withBreaks(game.h1)} />
           <p class="lede hero-lede">{game.lead}</p>
-          <CtaGroup webHref={webHref} webLabel={`在网页版找${primaryTitle.name}队伍`} />
+          <CtaGroup webHref={webHref} webLabel={`在网页版找${game.displayName}队伍`} />
           <p class="meta">
             <span>内容审核：{game.reviewedBy}</span>
             <span>更新于 <time datetime={game.updatedAt}>{formatDateZh(game.updatedAt)}</time></span>
@@ -107,7 +107,7 @@ const multiTitle = game.titles.length > 1
         <div class="visual" data-reveal="1">
           {
             game.screen && game.screenAlt ? (
-              <Phone screen={game.screen} alt={game.screenAlt} size="lg" />
+              <Phone screen={game.screen} alt={game.screenAlt} size="lg" hideNavigation />
             ) : game.demoParties.length ? (
               <div class="demo">
                 {game.demoParties.map((d) => (
@@ -145,7 +145,7 @@ const multiTitle = game.titles.length > 1
         <div class="center compat-head" data-reveal>
           <h2 class="headline-section" id="compat-title">联机条件</h2>
           <p class="lede">
-            游戏本身的联机规则，和半拍当前开放的找队能力，是两件事。下面分开说明，组队前请再和队友确认一次。
+            先看半拍当前开放的平台，再和队友核对游戏版本、联机方式和参加条件。
           </p>
         </div>
 
@@ -189,7 +189,7 @@ const multiTitle = game.titles.length > 1
                             {href ? (
                               <>
                                 {' '}
-                                <a href={href}>在网页版找队</a>
+                                <a href={href}>在网页版找队伍</a>
                               </>
                             ) : null}
                           </td>
@@ -255,7 +255,7 @@ const multiTitle = game.titles.length > 1
         <section class="section" aria-labelledby="related-title">
           <div class="container">
             <h2 class="headline-section center" id="related-title" data-reveal>
-              也在半拍找搭子
+              还可以找人一起玩
             </h2>
             <div class="related">
               {related.map((g) => (
@@ -269,8 +269,8 @@ const multiTitle = game.titles.length > 1
 
     <section class="section-tight bg-alt">
       <div class="container center">
-        <h2 class="headline-card cta-title">找到合拍的{game.displayName}搭子</h2>
-        <CtaGroup webHref={webHref} webLabel={`在网页版找${primaryTitle.name}队伍`} align="center" />
+        <h2 class="headline-card cta-title">找个搭子，一起玩{game.displayName}</h2>
+        <CtaGroup webHref={webHref} webLabel={`在网页版找${game.displayName}队伍`} align="center" />
       </div>
     </section>
   </article>

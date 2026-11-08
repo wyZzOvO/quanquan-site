@@ -7,7 +7,7 @@
 | 编号 | 覆盖 | 结果与证据 | 待办 |
 | --- | --- | --- | --- |
 | AC01 | FR01 FR02 FR09 | 本地：1280 与 375 宽首页首屏都能看到产品名、H1"找到同频的游戏搭子"、说明和两个入口；首屏只有一个主操作（查看获取方式）和网页版入口。自动：每页唯一 H1、标题不跳级 | 1440 / 390 真机截图（iPhone、Android） |
-| AC02 | FR10 FR11 FR12 | 自动：游戏顺序（双影、星露谷、泰拉、怪猎）、slug 唯一、已开放作品的编码都在后端字典里、截图已登记；四个游戏页的场景、约定、FAQ 各不相同。开放平台与 `docs/campaign-games-v1.md`、`02_seed_dictionary.sql` 一致（星露谷只开 PC、泰拉只开 Steam、崛起：曙光未开放） | 后台平台矩阵如有改动，同步 `games/*.yaml` |
+| AC02 | FR10 FR11 FR12 | 自动：游戏顺序（星露谷、泰拉、怪猎、双影）、slug 唯一、已开放作品的编码都在后端字典里、截图已登记；四个游戏页的场景、约定、FAQ 各不相同。开放平台与 `docs/campaign-games-v1.md`、`02_seed_dictionary.sql` 一致（星露谷只开 PC、泰拉只开 Steam、崛起：曙光未开放） | 后台平台矩阵如有改动，同步 `games/*.yaml` |
 | AC03 | FR04 FR13 | 自动：`tests/downloads.test.ts` 覆盖 available / beta / coming_soon / maintenance / 无渠道；`tests/content.test.ts` 拦截无地址、非白名单、http、缺版本、安装包缺 SHA-256、未开放却填地址。本地：下载页三张卡（iPhone、Android 即将推出 + 网页版已开放），设备识别只标注不跳转，微信内显示"在浏览器打开"提示 | 上架后用真实商店链接复测；微信内置浏览器真机 |
 | AC04 | FR14 | 官网首发不提供"打开 App"唤起，也不读写剪贴板（复制按钮只在用户点击时写入）；不涉及安装归因 | App 上架、Universal Links / App Links 配好后再评估是否加唤起 |
 | AC05 | FR05 FR15 FR16 | 本地：关于页公司全称、信用代码、成立日期、登记地、联系邮箱（可点击、可复制）；支持页 FAQ 覆盖 FR16 全部话题，含注销路径与冷静期。自动：所有 `/legal/*.html` 链接在本机协议导出目录里存在 | 上线后用 `deploy/smoke.sh` 核对线上 `/legal/` |

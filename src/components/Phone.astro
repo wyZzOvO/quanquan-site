@@ -15,10 +15,12 @@ interface Props {
   size?: 'lg' | 'md' | 'sm'
   /** 首屏主图：立即加载、提高优先级 */
   priority?: boolean
+  /** 需要突出详情内容时裁去截图底部导航。 */
+  hideNavigation?: boolean
   class?: string
 }
 
-const { screen, alt, size = 'md', priority = false, class: className } = Astro.props
+const { screen, alt, size = 'md', priority = false, hideNavigation = false, class: className } = Astro.props
 const mod = screens[`../assets/screens/${screen}.png`]
 if (!mod) {
   throw new Error(`没有找到截图 src/assets/screens/${screen}.png`)
@@ -32,7 +34,7 @@ const sizes = {
 
 <div class:list={['phone', `phone-${size}`, className]}>
   <div class="frame">
-    <div class="screen">
+    <div class:list={['screen', { 'hide-navigation': hideNavigation }]}>
       <div class="status" aria-hidden="true">
         <span class="time">9:41</span>
         <span class="island"></span>
@@ -92,11 +94,11 @@ const sizes = {
     position: relative;
     padding: calc(var(--phone-w) * 0.032);
     border-radius: calc(var(--phone-w) * 0.165);
-    background: linear-gradient(150deg, #34333b 0%, #16151b 55%, #2a2930 100%);
+    background: linear-gradient(150deg, #443a49 0%, #241f29 55%, #332d38 100%);
     box-shadow:
       inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
-      0 2px 4px rgba(22, 22, 30, 0.1),
-      0 32px 64px -20px rgba(40, 26, 110, 0.32);
+      0 2px 4px rgba(47, 41, 51, 0.1),
+      0 32px 64px -20px rgba(80, 58, 91, 0.32);
   }
 
   .screen {
@@ -104,7 +106,15 @@ const sizes = {
     overflow: hidden;
     aspect-ratio: 430 / 932;
     border-radius: calc(var(--phone-w) * 0.135);
-    background: #fff;
+    background: #fcfaf8;
+  }
+
+  .hide-navigation::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 6.4%;
+    background: #fcfaf8;
   }
 
   .status {
@@ -117,8 +127,8 @@ const sizes = {
     align-items: center;
     justify-content: space-between;
     padding: 0 7.5% 0 9.5%;
-    background: #fff;
-    color: #16161e;
+    background: #fcfaf8;
+    color: #2f2933;
   }
 
   .time {

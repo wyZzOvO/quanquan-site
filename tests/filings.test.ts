@@ -27,13 +27,13 @@ test('页脚：ICP 在前、公安备案在后，公安备案号链接到平台�
 
 test('页脚：没有公安备案号时不展示，也不放占位', () => {
   assert.deepEqual(
-    footerFilings({ icp: '京ICP备2024092535号-1', psb: null }).map((l) => l.kind),
+    footerFilings({ icp: '湘ICP备2026048999号-1', psb: null }).map((l) => l.kind),
     ['icp'],
   )
   assert.deepEqual(footerFilings({ icp: null, psb: null }), [])
 })
 
-test('页脚：当前内容（还没有公安备案号）只展示网站 ICP 备案号', () => {
+test('页脚：当前内容只展示已经配置的备案号', () => {
   const { company } = load()
   const links = footerFilings(company.filings)
   assert.equal(links.filter((l) => l.kind === 'psb').length, company.filings.psb ? 1 : 0)
@@ -53,7 +53,7 @@ test('发布检查：缺公安联网备案号只提醒，不阻断发布', () =>
 
 test('发布检查：网站 ICP 备案号缺失、填成 App 备案号或格式不对仍然阻断', () => {
   assert.equal(filingReleaseChecks({ icp: null, psb }).failures.length, 1)
-  assert.ok(filingReleaseChecks({ icp: '京ICP备2024092535号-1A', psb }).failures[0]!.includes('不正确'))
+  assert.ok(filingReleaseChecks({ icp: '湘ICP备2026048999号-1A', psb }).failures[0]!.includes('不正确'))
   assert.ok(filingReleaseChecks({ icp: '备案中', psb }).failures[0]!.includes('不正确'))
-  assert.deepEqual(filingReleaseChecks({ icp: '京ICP备2024092535号-1', psb }).failures, [])
+  assert.deepEqual(filingReleaseChecks({ icp: '湘ICP备2026048999号-1', psb }).failures, [])
 })
