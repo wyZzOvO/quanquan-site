@@ -47,7 +47,7 @@ test('已开放的作品必须在后端游戏字典里', () => {
 
 test('available 渠道必须有白名单内的 https 地址、版本与日期', () => {
   const noUrl = releasesWith((r) => {
-    r.channels[0].status = 'available'
+    Object.assign(r.channels[0], { status: 'available', url: null, version: null, releasedAt: null })
   })
   let problems = problemsOf(() => load({ 'releases.json': noUrl }))
   assert.ok(problems.some((p) => p.includes('available 必须填写真实地址')))
@@ -68,7 +68,7 @@ test('available 渠道必须有白名单内的 https 地址、版本与日期', 
 
 test('未开放的渠道不能填地址，beta 必须写测试范围', () => {
   const leaked = releasesWith((r) => {
-    r.channels[0].url = 'https://apps.apple.com/cn/app/id1'
+    Object.assign(r.channels[0], { status: 'coming_soon', url: 'https://apps.apple.com/cn/app/id1' })
   })
   assert.ok(problemsOf(() => load({ 'releases.json': leaked })).some((p) => p.includes('不应填写地址')))
   const beta = releasesWith((r) => {

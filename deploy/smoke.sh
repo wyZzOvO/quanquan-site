@@ -24,7 +24,7 @@ check() {
 
 contains() {
   local name="$1" haystack="$2" needle="$3"
-  if printf '%s' "$haystack" | grep -qF -- "$needle"; then
+  if grep -qF -- "$needle" <<< "$haystack"; then
     echo "  ✓ ${name}"
   else
     echo "  ✗ ${name}：没有找到"$needle""
@@ -34,7 +34,7 @@ contains() {
 
 lacks() {
   local name="$1" haystack="$2" needle="$3"
-  if printf '%s' "$haystack" | grep -qF -- "$needle"; then
+  if grep -qF -- "$needle" <<< "$haystack"; then
     echo "  ✗ ${name}：不应出现"$needle""
     FAIL=1
   else

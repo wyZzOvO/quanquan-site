@@ -5,6 +5,7 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import GameCard from '../../components/GameCard.astro'
+import DeltaRecruitment from '../../components/DeltaRecruitment.astro'
 import CtaGroup from '../../components/CtaGroup.astro'
 import { content } from '../../lib/content.ts'
 import { staticPages } from '../../lib/pages.ts'
@@ -64,12 +65,7 @@ const secondary = publishedGames.filter((g) => g.tier === 'secondary')
           半拍按具体作品、平台和版本提供组队入口。游戏本身支持跨平台，也不代表半拍已经开放所有平台组合；请查看对应游戏页的当前范围，开玩前再核对游戏内条件。
         </p>
       </div>
-      <div class="note-block" data-reveal="1">
-        <h2 class="headline-card">三角洲行动与其他游戏</h2>
-        <p class="text-2">
-          三角洲行动已提供游戏入口，PC 与移动端组队暂未开放；开放后会补充对应说明。其他游戏的可用入口和招募范围，请以 App 或网页版里的实际展示为准。
-        </p>
-      </div>
+      <DeltaRecruitment />
       <div class="center cta">
         <CtaGroup align="center" />
       </div>

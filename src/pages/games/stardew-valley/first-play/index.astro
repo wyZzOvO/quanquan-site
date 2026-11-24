@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro'
+import CopyButton from '../../../../components/CopyButton.astro'
+import { content } from '../../../../lib/content.ts'
+
+const path = '/games/stardew-valley/first-play/'
+const title = '星露谷 PC 首轮试种'
+const description = '和农友一起开一个 PC 原版新档。登记可玩时间，等房主、时间和名额确认后再安排参加。'
+const email = content.company.contacts.find((contact) => contact.id === 'support' && contact.type === 'email' && contact.verified)?.value
+if (!email) throw new Error('星露谷试种登记需要已核实的官网支持邮箱')
+
+const subject = '星露谷 PC 首轮试种登记'
+const fields = [
+  '平台（Steam 或 GOG）：',
+  '可玩日期和起止时间（北京时间）：',
+  '愿意开房吗（愿意 / 只参加）：',
+]
+const body = [...fields, '', '我已年满 18 周岁，同意通过本邮件接收本轮试种安排的回复。'].join('\r\n')
+const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+---
+
+<BaseLayout seo={{
+  path,
+  title: `${title} - 半拍`,
+  description,
+  ogImage: '/og/game-stardew-valley.jpg',
+  ogImageAlt: '星露谷物语找农友',
+  breadcrumbs: [
+    { name: '游戏', path: '/games/' },
+    { name: '星露谷物语', path: '/games/stardew-valley/' },
+    { name: '首轮试种', path },
+  ],
+  dateModified: '2026-11-23',
+}}>
+  <section class="section-tight">
+    <div class="container-text">
+      <h1 class="headline-page">{title}</h1>
+      <p class="lede intro">一起从春一日开新档。先玩 60–90 分钟，想种田、钓鱼或下矿都可以。新手欢迎，合得来再约下一次。</p>
+      <ul class="conditions text-2">
+        <li>《星露谷物语》PC 原版，Steam 或 GOG，自备游戏。</li>
+        <li>首轮先征集周末晚上的可玩时间，参加者须年满 18 周岁。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight bg-alt" aria-labelledby="sign-up">
+    <div class="container-text signup">
+      <h2 id="sign-up" class="headline-section">登记可玩时间</h2>
+      <p>目前在征集意向。房主、时间和空位确定后，我们会通过原邮件回复确认。收到确认后才算留位。</p>
+      <a class="btn btn-primary" href={mailto}>打开邮件填写登记</a>
+      <p class="text-2">点开后请填好并发送。也可以复制下方模板，用常用邮箱发到 <a href={`mailto:${email}`}>{email}</a>。</p>
+      <div class="template">
+        <p>邮件主题：<strong>{subject}</strong></p>
+        {fields.map((field) => <p>{field}</p>)}
+        <p>我已年满 18 周岁，同意通过本邮件接收本轮试种安排的回复。</p>
+      </div>
+      <CopyButton value={`邮件主题：${subject}\n\n${body}`} label="复制登记模板" />
+      <p class="text-2 small">发件地址仅用于本轮排期和确认。请勿在邮件里填写手机号、游戏账号密码或验证码。<a href="/legal/privacy-policy.html">隐私政策</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro, .conditions {
+    margin-top: 16px;
+  }
+
+  .conditions {
+    padding-inline-start: 1.3em;
+    list-style: disc;
+  }
+
+  .signup {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+  }
+
+  .template {
+    width: 100%;
+    padding: 16px;
+    border-radius: var(--radius-small);
+    background: white;
+  }
+
+  .template p + p {
+    margin-top: 6px;
+  }
+</style>

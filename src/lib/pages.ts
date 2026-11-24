@@ -51,11 +51,11 @@ export function staticPages(content: SiteContent): Record<StaticPage['key'], Sta
       name: '游戏',
       title: '半拍游戏组队 - 找农友、开荒搭子、猎友与通关伙伴',
       description:
-        '在半拍找星露谷物语农友、泰拉瑞亚开荒搭子、怪物猎人队伍和双影奇境双人伙伴。查看各游戏的玩法约定、当前开放平台和联机条件，再约时间一起玩。',
-      keywords: ['游戏组队', '星露谷找农友', '泰拉瑞亚找搭子', '怪物猎人组队', '双影奇境双人'],
+        '在半拍找星露谷物语农友、泰拉瑞亚开荒搭子、怪物猎人队伍、双影奇境伙伴和三角洲行动小队。查看游戏的平台、玩法、联机条件与组队时段。',
+      keywords: ['游戏组队', '星露谷找农友', '泰拉瑞亚找搭子', '怪物猎人组队', '双影奇境双人', '三角洲行动组队'],
       ogImage: '/og/games.jpg',
       ogImageAlt: '半拍支持的游戏场景',
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-11-19',
     },
     download: {
       key: 'download',

@@ -17,6 +17,13 @@ assets:
     rightsSource: 用户提供的半拍图标「水印-01.png」提取的圆形标识（scripts/make-icons.mjs 生成）
     approvalState: approved
     demoDataOnly: true
+  - path: filings/psb-filing.png
+    alt: ''
+    width: 20
+    height: 20
+    rightsSource: 全国互联网安全管理服务平台下载中心「备案编号图标」，https://beian.mps.gov.cn/static/national%20emblem.png
+    approvalState: approved
+    demoDataOnly: false
 
   - path: screens/team-list.png
     alt: 半拍找队页界面示意：按游戏查看正在招人的队伍，卡片上显示平台、开始时间、空位和推荐理由

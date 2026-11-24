@@ -211,6 +211,15 @@ for (const rel of htmlFiles) {
   }
 
   // ---- 链接 ----
+  if (route === '/games/' && content.releases.web.enabled) {
+    const webRoot = content.releases.web.url.replace(/\/?$/, '/')
+    const delta = root.querySelector('#delta-force')
+    const find = delta?.querySelector('[data-delta-find]')
+    if (!delta?.querySelector(`a[href="${webRoot}board/delta_force"]`) ||
+        find?.getAttribute('href') !== webRoot + 'games/delta-force/find' || !find.hasAttribute('hidden')) {
+      err(where, '三角洲组队区须提供看板入口，在公开空位核对完成后才显示找队按钮')
+    }
+  }
   const filingLinks = root.querySelectorAll('footer .filing-links a[data-filing]')
   if (filingLinks.length !== expectedFilings.length || expectedFilings.some((filing, index) => {
     const link = filingLinks[index]
@@ -218,6 +227,13 @@ for (const rel of htmlFiles) {
       link.getAttribute('href') !== filing.href || link.text.trim() !== filing.text
   })) {
     err(where, '页脚备案区应按配置展示真实备案编号和查询链接')
+  }
+  if (content.company.filings.psb) {
+    const icon = root.querySelector('footer a[data-filing="psb"] > img:first-child')
+    const iconSrc = icon?.getAttribute('src') ?? ''
+    if (!iconSrc.startsWith('/_site/') || !distSet.has(iconSrc.slice(1))) {
+      err(where, '公安备案号前应展示随官网发布的备案图标')
+    }
   }
   pageIds.set(route, new Set(root.querySelectorAll('[id]').map((el) => el.getAttribute('id'))))
   for (const a of root.querySelectorAll('a[href]')) {

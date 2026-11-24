@@ -1,4 +1,3 @@
-# 2026-11-05：对照正式环境的开放范围更新；游戏规则与半拍开放平台分别说明。
 slug: stardew-valley
 status: published
 order: 1
@@ -26,11 +25,12 @@ titles:
     supportStatus: open
     openPlatforms:
       - PC（Steam、GOG）
+      - 移动端（iOS、安卓）
       - PlayStation
       - Xbox
       - Switch
       - Switch 2
-    platformNote: 以上平台已开放对应组队入口，按各自的平台组找农友；PC 的 Steam / GOG 为同一组，其他平台分别组队。手机版暂未开放。
+    platformNote: 请按实际使用的平台找农友。Steam 与 GOG 属于 PC 组，iOS 与安卓普通版属于移动端组。
     officialSite: https://www.stardewvalley.net/
 scenes:
   - title: 新开农场找农友
@@ -72,9 +72,12 @@ compatibility:
     - text: PC 上的 Steam 版与 GOG 版可以通过邀请码一起玩，双方需要登录各自的 Steam 或 GOG Galaxy 客户端。
       sourceName: 星露谷物语官网（2018 年 4 月 30 日）
       sourceUrl: https://www.stardewvalley.net/stardew-valley-v1-3-beta/
-  checkedAt: 2026-11-05
+    - text: iOS 和安卓普通版从 1.6 起提供实验性联机。双方使用相同版本，在同一局域网或房主已配置端口转发时，可以通过房主的 IP 加入。Apple Arcade 版缺少联机功能。
+      sourceName: 星露谷物语官网（手机版实验联机指南）
+      sourceUrl: https://www.stardewvalley.net/mobile-multiplayer-guide/
+  checkedAt: 2026-11-20
   productNotes:
-    - 已开放 PC（Steam / GOG）、PlayStation、Xbox、Switch 和 Switch 2 的对应平台组；具体组队按产品内当前选项执行，不代表这些平台可以互相联机。
+    - 半拍按平台组匹配农友。手机玩家选 iOS 或安卓后，可以在同一个移动端组里找人。
     - 长期农场可以记录成员、共同进度和下一场安排，成员通过固定队群聊保持联系。
     - 原版或模组、版本和清单由玩家填写与确认；半拍不托管游戏存档，也不自动检测本机模组。
   userChecks:
@@ -97,7 +100,7 @@ faqs:
   - id: console
     question: 主机版也能找农友吗？
     answer: |-
-      目前 PlayStation、Xbox、Switch 和 Switch 2 已有对应的平台组，PC 的 Steam / GOG 也已开放。选择自己实际使用的平台，按当前可用入口找农友；手机版暂未开放。
+      可以。PlayStation、Xbox、Switch 和 Switch 2 各有对应的平台组，选择自己玩的版本即可。
 
       半拍开放相应入口，不代表不同主机或 PC 与主机之间可以互相联机。
 screen: squads
@@ -108,5 +111,5 @@ related:
   - terraria
   - monster-hunter
 reviewedBy: 半拍产品团队
-updatedAt: 2026-11-05
+updatedAt: 2026-11-20
 scope: 适用于半拍当前已开放平台的星露谷物语组队与长期农场；游戏内联机和存档由游戏本身提供。

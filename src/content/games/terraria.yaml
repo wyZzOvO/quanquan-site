@@ -1,4 +1,4 @@
-# 2026-11-05：对照正式环境的开放范围更新；游戏规则与半拍开放平台分别说明。
+# 2026-11-16：补充移动端开放范围及联机条件。
 slug: terraria
 status: published
 order: 2
@@ -8,7 +8,7 @@ englishName: Terraria
 art: terraria
 seo:
   title: 泰拉瑞亚找搭子与长期世界 - 半拍
-  description: 在半拍找泰拉瑞亚开荒搭子，一起推进 Boss、建家探索或接着长期世界玩。先对齐 Steam 平台、世界阶段、角色装备和原版或 tModLoader 模组，再约时间进队。
+  description: 在半拍找泰拉瑞亚开荒搭子，一起推进 Boss、建家探索或接着长期世界玩。支持 Steam 和移动端，组队前可约定游戏版本、世界阶段和角色装备。
   keywords:
     - 泰拉瑞亚找搭子
     - 泰拉瑞亚开荒组队
@@ -26,7 +26,8 @@ titles:
     supportStatus: open
     openPlatforms:
       - Steam
-    platformNote: 目前支持 Steam 版的队伍安排与长期世界；手机版、主机版等其他平台暂未接入相关工具。
+      - 移动端
+    platformNote: 移动端原版玩家可以一起组队。Steam 单独匹配。
     officialSite: https://terraria.org/
 scenes:
   - title: 开一个新世界
@@ -36,7 +37,7 @@ scenes:
   - title: 一起建家
     text: 不赶进度，盖房子、做布局，慢慢经营一个世界。
   - title: 玩模组整合包
-    text: 选择 tModLoader，说明模组包和版本，按当前模组进度找人一起玩。
+    text: 在 Steam 上选择 tModLoader，说明模组包和版本，按当前模组进度找人一起玩。
 agreements:
   intro: 同一个世界，可能有完全不同的玩法。进世界之前，先把这几件事说清楚：
   items:
@@ -64,11 +65,11 @@ compatibility:
       sourceUrl: https://store.steampowered.com/app/1281930/
   checkedAt: 2026-11-05
   productNotes:
-    - 当前开放 Steam 平台的组队与长期世界；GOG、主机版、手机版暂未开放相应组队入口。
+    - 半拍开放 Steam 和移动端的组队与长期世界。移动端开放原版组队，Steam 单独匹配。GOG 和主机版的组队入口暂未开放。
     - 长期世界可以记录共同进度、里程碑和下一目标；实际世界文件由房主或游戏服务器保管。
     - 原版与 tModLoader 分开确认；模组名称、版本和进度由玩家登记，半拍不会读取存档或自动验证模组兼容。
   userChecks:
-    - 大家的游戏版本是否一致；用模组的话，tModLoader 与模组列表是否一致。
+    - 移动端玩家的游戏发行版本和游戏内联机版本号是否一致；玩 Steam 模组时，核对 tModLoader 版本和模组列表。
     - 角色与世界的模式是否匹配：旅行模式角色只能进旅行模式世界。
     - 开房方式与网络：谁开世界、通过 Steam 邀请还是 IP 加端口。
 faqs:
@@ -81,9 +82,9 @@ faqs:
     answer: |
       在队伍说明里写明世界处于什么阶段、打到了哪个 Boss，以及能不能带入其他世界的装备。想要"一起从零开荒"的，可以写明"新角色、新世界"，避免有人带着成品装备进来。
   - id: platform
-    question: 手机、主机版可以使用长期世界工具吗？
+    question: 移动端和主机版可以使用长期世界工具吗？
     answer: |
-      目前半拍的队伍与长期世界只开放 Steam 平台，GOG、手机版和主机版暂未开放相应组队入口。实际联机方式仍需和队友在游戏内确认。
+      移动端原版玩家可以一起组队、使用长期世界。联机前请核对游戏发行版本和游戏内联机版本号。Steam 单独匹配，主机版和 GOG 的组队与长期世界入口暂未开放。
 screen: squads
 screenAlt: 半拍固定队界面示意：世界成员约定下次时间与进入语音
 demoParties: []
@@ -92,5 +93,5 @@ related:
   - monster-hunter
   - split-fiction
 reviewedBy: 半拍产品团队
-updatedAt: 2026-11-05
-scope: 适用于半拍当前开放的 Steam 版泰拉瑞亚组队与长期世界；游戏内联机、模组与存档规则以游戏及 tModLoader 官方说明为准。
+updatedAt: 2026-11-16
+scope: 适用于半拍当前开放的《泰拉瑞亚》Steam 和移动端组队与长期世界。游戏内联机、模组与存档规则以游戏及 tModLoader 官方说明为准。

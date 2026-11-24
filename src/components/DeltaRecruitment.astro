@@ -1,0 +1,78 @@
+---
+import { content } from '../lib/content.ts'
+import { webEntryHref } from '../lib/entries.ts'
+
+const web = webEntryHref(content.releases)?.replace(/\/?$/, '/')
+---
+
+<section class="delta-recruitment" id="delta-force" aria-labelledby="delta-heading">
+  <h2 id="delta-heading" class="headline-card">三角洲行动</h2>
+  <div aria-live="polite">
+    <p class="text-2" data-delta-rules>国服 PC 与移动端分别找队。正在核对当前开放玩法与可预约班次。</p>
+    <p class="text-2" data-delta-supply></p>
+    <ul data-bookings data-web={web}></ul>
+    <small data-delta-checked></small>
+  </div>
+  <button type="button" class="link-more" data-delta-retry hidden>重新读取开放玩法与班次</button>
+  {web && <div class="delta-actions">
+    <a class="link-more" href={web + 'games/delta-force/find'} data-delta-find hidden>按本场条件找小队</a>
+    <a class="link-more" href={web + 'board/delta_force'} data-delta-board hidden>查看三角洲组队时段</a>
+  </div>}
+</section>
+
+<script>
+  import { renderBookings } from '../lib/publicSchedule.ts'
+  import { deltaRecruitment, type DeltaConfig, type DeltaBoard } from '../lib/deltaRecruitment.ts'
+
+  import { readPublic } from '../lib/publicData.ts'
+
+  const section = document.getElementById('delta-force')!
+  const rules = section.querySelector<HTMLElement>('[data-delta-rules]')!
+  const supply = section.querySelector<HTMLElement>('[data-delta-supply]')!
+  const checked = section.querySelector<HTMLElement>('[data-delta-checked]')!
+  const find = section.querySelector<HTMLAnchorElement>('[data-delta-find]')
+  const boardLink = section.querySelector<HTMLAnchorElement>('[data-delta-board]')
+  const retry = section.querySelector<HTMLButtonElement>('[data-delta-retry]')!
+  const bookings = section.querySelector<HTMLElement>('[data-bookings]')!
+  const time = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
+  let reading = false
+  async function refresh() {
+    if (document.hidden || reading) return
+    reading = true
+    retry.disabled = true
+    try {
+      const [config, board] = await Promise.all([
+        readPublic<DeltaConfig>('/api/v2/coop-preview/config'),
+        readPublic<DeltaBoard>('/api/v1/public/games/delta_force/board'),
+      ])
+      const now = new Date()
+      const state = deltaRecruitment(config, board, now)
+      retry.hidden = !state.retry
+      rules.textContent = state.rules
+      supply.textContent = state.supply
+      renderBookings(bookings, state.schedule && board !== 'unlisted' ? board : null, 'delta_force', now, state.bookingAllowed)
+      checked.textContent = config !== 'unlisted' && config?.game?.code === 'delta_force' ? '规则查询于北京时间 ' + time.format(now) : ''
+      if (boardLink) boardLink.hidden = !state.boardLink
+      if (find) find.hidden = !state.find
+    } finally {
+      retry.disabled = false
+      reading = false
+    }
+  }
+  retry.addEventListener('click', refresh)
+  void refresh()
+  document.addEventListener('visibilitychange', refresh)
+  window.addEventListener('pageshow', refresh)
+  window.setInterval(refresh, 60000)
+</script>
+
+<style>
+  .delta-recruitment { margin-top: 40px; }
+  h2 { margin-bottom: 10px; }
+  [data-delta-supply]:not(:empty), .delta-actions { margin-top: 12px; }
+  small:not(:empty) { display: block; margin-top: 8px; color: var(--text-2); font-size: 0.875rem; }
+  .delta-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+  [data-bookings]:empty { display: none; }
+  [data-bookings]:not(:empty) { margin: 12px 0; padding: 0; list-style: none; line-height: 1.9; }
+  [hidden] { display: none; }
+</style>

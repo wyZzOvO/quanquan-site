@@ -1,0 +1,58 @@
+---
+import { content } from '../lib/content.ts'
+import { webEntryHref } from '../lib/entries.ts'
+
+const web = webEntryHref(content.releases)?.replace(/\/?$/, '/')
+---
+{web && <section class="rise-schedule" aria-label="崛起 Switch 组队时段">
+  <p data-rise-status hidden aria-live="polite"></p>
+  <p data-rise-empty hidden>暂时没有可展示的崛起 Switch 新手场。</p>
+  <p data-rise-error hidden role="alert">崛起班次暂时无法读取。<button type="button" class="link-more" data-rise-retry>重新读取班次</button></p>
+  <ul data-rise-bookings data-web={web} aria-live="polite"></ul>
+  <a class="link-more" href={web + 'board/mhrise'} data-rise-board hidden>查看崛起组队时段</a>
+</section>}
+<script>
+  import { boardStatus, renderBookings, type ScheduleBoard } from '../lib/publicSchedule.ts'
+  import { readPublic } from '../lib/publicData.ts'
+
+  const list = document.querySelector<HTMLElement>('[data-rise-bookings]')
+  if (list) {
+    const error = document.querySelector<HTMLElement>('[data-rise-error]')!
+    const empty = document.querySelector<HTMLElement>('[data-rise-empty]')!
+    const boardLink = document.querySelector<HTMLAnchorElement>('[data-rise-board]')!
+    const message = document.querySelector<HTMLElement>('[data-rise-status]')!
+    const retry = document.querySelector<HTMLButtonElement>('[data-rise-retry]')!
+    let reading = false
+    async function refresh() {
+      if (!list || reading || document.hidden) return
+      reading = true
+      retry.disabled = true
+      try {
+        const board = await readPublic<ScheduleBoard>('/api/v1/public/games/mhrise/board')
+        const now = new Date()
+        const status = boardStatus(board, 'mhrise', now)
+        renderBookings(list, status === 'ready' && board !== 'unlisted' ? board : null, 'mhrise', now)
+        message.textContent = status === 'unlisted' ? '崛起组队看板已下架。' : status === 'frozen' ? '崛起已暂停匹配。' : ''
+        message.hidden = !message.textContent
+        error.hidden = status !== 'error'
+        empty.hidden = status !== 'ready' || list.childElementCount !== 0
+        boardLink.hidden = status !== 'ready'
+      } finally {
+        reading = false
+        retry.disabled = false
+      }
+    }
+    retry.addEventListener('click', refresh)
+    void refresh()
+    document.addEventListener('visibilitychange', refresh)
+    window.addEventListener('pageshow', refresh)
+    window.setInterval(refresh, 60_000)
+  }
+</script>
+
+<style>
+  .rise-schedule { margin: 20px 0; }
+  ul { list-style: none; padding: 0; line-height: 1.9; }
+  [hidden] { display: none; }
+  ul:empty { display: none; }
+</style>
