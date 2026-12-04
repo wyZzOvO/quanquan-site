@@ -7,14 +7,14 @@ assets:
     alt: ''
     width: 1024
     height: 1024
-    rightsSource: 用户提供的半拍图标「水印-01.png」，由移动端统一生成 1024px 白底版本
+    rightsSource: 半拍使用 ImageGen 创作、经用户选定的暖奶油底、蜂蜜杏黄机身与金色像素点的掌机图标，来自移动端统一母图
     approvalState: approved
     demoDataOnly: true
   - path: brand/mark.png
     alt: ''
     width: 192
     height: 192
-    rightsSource: 用户提供的半拍图标「水印-01.png」提取的圆形标识（scripts/make-icons.mjs 生成）
+    rightsSource: 从半拍掌机图标母图生成的透明底彩色品牌标志
     approvalState: approved
     demoDataOnly: true
   - path: filings/psb-filing.png

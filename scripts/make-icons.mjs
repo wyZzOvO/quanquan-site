@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * 由 App 图标（src/assets/brand/app-icon-source.png，移动端统一生成的 1024px 白底图标）生成：
+ * 由 App 图标（src/assets/brand/app-icon-source.png，统一的 1024px 蜂蜜杏黄掌机母图）生成：
  *   public/favicon.ico（16 / 32 / 48）、public/apple-touch-icon.png（180）、public/icon-192.png、public/icon-512.png
- *   src/assets/brand/mark.png：去掉白底的圆形标识（导航与首页用，透明底）
+ *   src/assets/brand/mark.png：透明底的彩色掌机（导航与首页用）
  * 用法：node scripts/make-icons.mjs
  */
 import { writeFile } from 'node:fs/promises'
@@ -53,23 +53,17 @@ async function main() {
   const images = await Promise.all(sizes.map(async (size) => ({ size, data: await png(base, size) })))
   await writeFile(path.join(PUBLIC, 'favicon.ico'), ico(images))
 
-  // 标识：亮度取反作为透明度，黑色笔画保留、白底变透明，再裁掉四周空白
-  const gray = await sharp(base).greyscale().negate().raw().toBuffer({ resolveWithObject: true })
-  const { width, height } = gray.info
-  const rgba = Buffer.alloc(width * height * 4)
-  for (let i = 0; i < width * height; i++) {
-    const a = gray.data[i] ?? 0
-    rgba[i * 4] = 0
-    rgba[i * 4 + 1] = 0
-    rgba[i * 4 + 2] = 0
-    rgba[i * 4 + 3] = a
+  // 暖奶油纸面的蓝色分量高于杏黄机身、焦糖轮廓和金色像素。
+  // 保留原始 RGB，仅改变透明度，使导航和分享图可使用自己的背景色。
+  const { data: rgba, info: { width, height } } = await sharp(base)
+    .ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  for (let i = 0; i < rgba.length; i += 4) {
+    rgba[i + 3] = Math.max(0, Math.min(255, (224 - rgba[i + 2]) * 12))
   }
   const mark = await sharp(rgba, { raw: { width, height, channels: 4 } })
-    .trim({ threshold: 1 })
     .png()
     .toBuffer()
-  const trimmed = await sharp(mark).resize({ height: 192 }).png({ compressionLevel: 9 }).toFile(path.join(ROOT, 'src/assets/brand/mark.png'))
-  console.log('mark.png', trimmed.width, '×', trimmed.height)
+  await sharp(mark).resize(192, 192).png({ compressionLevel: 9 }).toFile(path.join(ROOT, 'src/assets/brand/mark.png'))
   console.log('已生成 favicon.ico、apple-touch-icon.png、icon-192.png、icon-512.png')
 }
 
