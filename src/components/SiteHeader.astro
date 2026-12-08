@@ -1,8 +1,7 @@
 ---
 /**
- * 顶栏（需求文档 4.1、FR17）：吸顶、半透明（不支持模糊时用纯色），右侧始终有获取入口；
- * 桌面多一个"进入网页版"（网页版未达到发布条件时不显示）。
- * 移动端用 <details> 做菜单：没有脚本也能展开；脚本只补 Esc 关闭、焦点返回、滚动锁定。
+ * 顶栏（Apple 官网 44px 极简毛玻璃全局导航）：
+ * 吸顶、高饱和毛玻璃、居中轻量导航项、右侧保留网页版与主 CTA，移动端采用原生 <details> 全屏展开菜单。
  */
 import { Image } from 'astro:assets'
 import mark from '../assets/brand/mark.png'
@@ -18,10 +17,11 @@ const { currentPath } = Astro.props
 const links = [
   { href: '/games/', label: '游戏' },
   { href: '/features/', label: '功能' },
+  { href: '/download/', label: '下载' },
   { href: '/support/', label: '支持' },
   { href: '/about/', label: '关于半亩晴空' },
 ]
-const mobileLinks = [{ href: '/', label: '半拍' }, ...links.slice(0, 2), { href: '/download/', label: '下载' }, ...links.slice(2)]
+const mobileLinks = [{ href: '/', label: '半拍' }, ...links]
 const web = webEntryHref(content.releases)
 const cta = primaryCta(content.releases)
 const ctaShort = navCtaLabel(content.releases)
@@ -34,7 +34,7 @@ function isCurrent(href: string): boolean {
 <header class="site-header">
   <div class="bar container-wide">
     <a class="brand" href="/" aria-label="半拍首页" aria-current={currentPath === '/' ? 'page' : undefined}>
-      <Image src={mark} alt="" width={22} height={22} densities={[2, 3]} loading="eager" decoding="async" class="brand-mark" />
+      <Image src={mark} alt="" width={20} height={20} densities={[2, 3]} loading="eager" decoding="async" class="brand-mark" />
       <span class="brand-name">半拍</span>
     </a>
 
@@ -53,7 +53,7 @@ function isCurrent(href: string): boolean {
     </nav>
 
     <div class="nav-actions">
-      {web ? <a class="web-link" href={web}>进入网页版</a> : null}
+      {web ? <a class="web-link" href={web}>网页版</a> : null}
       <a class="btn btn-primary btn-small nav-cta" href={cta.href} aria-label={cta.label}>{ctaShort}</a>
       <details class="nav-menu" data-nav-menu>
         <summary aria-label="打开菜单" data-nav-toggle>
@@ -93,22 +93,21 @@ function isCurrent(href: string): boolean {
     position: sticky;
     top: 0;
     z-index: 50;
-    border-bottom: 1px solid rgba(47, 41, 51, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
 
-  /* 半透明 + 模糊放在伪元素上：backdrop-filter 会让元素成为 fixed 子元素的定位参照，
-     直接加在顶栏上会把移动端菜单面板限制在顶栏的 52px 里 */
+  /* 伪元素承载 backdrop-filter，避免裁剪移动端 fixed 抽屉 */
   .site-header::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: rgba(252, 250, 248, 0.97);
+    background: rgba(251, 251, 253, 0.96);
   }
 
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .site-header::before {
-      background: rgba(252, 250, 248, 0.78);
+      background: rgba(251, 251, 253, 0.8);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       backdrop-filter: saturate(180%) blur(20px);
     }
@@ -117,29 +116,31 @@ function isCurrent(href: string): boolean {
   .bar {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     height: var(--nav-h);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 7px;
     min-height: 44px;
     color: var(--text);
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
     text-decoration: none;
   }
 
   .brand:hover {
     text-decoration: none;
+    opacity: 0.78;
   }
 
   .brand-mark {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
   }
 
   .nav-desktop {
@@ -150,7 +151,7 @@ function isCurrent(href: string): boolean {
   .nav-desktop ul {
     display: flex;
     justify-content: center;
-    gap: 36px;
+    gap: 32px;
     list-style: none;
   }
 
@@ -159,16 +160,19 @@ function isCurrent(href: string): boolean {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: rgba(47, 41, 51, 0.82);
-    font-size: 14px;
+    color: rgba(29, 29, 31, 0.8);
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     text-decoration: none;
-    transition: color 160ms ease;
+    transition: color 180ms var(--ease);
   }
 
   .nav-desktop a:hover,
   .web-link:hover,
   .nav-desktop a[aria-current='page'] {
     color: var(--text);
+    text-decoration: none;
   }
 
   .nav-desktop a[aria-current='page'] {
@@ -178,28 +182,30 @@ function isCurrent(href: string): boolean {
   .nav-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     margin-left: auto;
   }
 
   .web-link {
     display: none;
-    margin-right: 6px;
   }
 
   .nav-cta {
-    min-width: 64px;
+    min-height: 26px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
   }
 
-  /* 菜单按钮：两条线，展开时变成 × */
+  /* 移动端双线菜单图标，展开时平滑旋转成 × */
   .nav-menu > summary {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
-    margin-right: -10px;
-    border-radius: 12px;
+    margin-right: -12px;
+    border-radius: 10px;
     list-style: none;
     cursor: pointer;
   }
@@ -210,15 +216,15 @@ function isCurrent(href: string): boolean {
 
   .burger {
     position: relative;
-    width: 18px;
-    height: 12px;
+    width: 17px;
+    height: 11px;
   }
 
   .burger span {
     position: absolute;
     left: 0;
-    width: 18px;
-    height: 1.5px;
+    width: 17px;
+    height: 1.4px;
     border-radius: 1px;
     background: var(--text);
     transition: transform 240ms var(--ease), top 240ms var(--ease);
@@ -229,16 +235,16 @@ function isCurrent(href: string): boolean {
   }
 
   .burger span:last-child {
-    top: 9px;
+    top: 8px;
   }
 
   .nav-menu[open] .burger span:first-child {
-    top: 5.5px;
+    top: 5px;
     transform: rotate(45deg);
   }
 
   .nav-menu[open] .burger span:last-child {
-    top: 5.5px;
+    top: 5px;
     transform: rotate(-45deg);
   }
 
@@ -248,9 +254,9 @@ function isCurrent(href: string): boolean {
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 20px var(--gutter) 48px;
+    padding: 28px var(--gutter) 52px;
     overflow-y: auto;
-    background: var(--bg);
+    background: rgba(255, 255, 255, 0.98);
     animation: menu-in 260ms var(--ease);
   }
 
@@ -260,11 +266,12 @@ function isCurrent(href: string): boolean {
 
   .nav-mobile a {
     display: block;
-    padding: 10px 0;
+    padding: 11px 0;
     color: var(--text);
     font-size: 28px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
     text-decoration: none;
   }
 

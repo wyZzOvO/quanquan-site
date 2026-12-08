@@ -1,23 +1,22 @@
 ---
 /**
- * 队伍语音的界面示意（深色区块用）。用 HTML 重绘网页版语音面板的结构：成员、说话状态、开关麦、设备、退出，
- * 演示数据，不含真实用户；说话光圈只在进入视口后跳动几次（有限次装饰动画），减弱动效时不动。
+ * 队伍语音界面示意（macOS / iOS 控制中心深色磨砂面板风格，演示数据，无真实用户）。
  */
 const members = [
-  { name: '小鹿', initial: '鹿', tone: 'violet', mic: true, speaking: true, me: true },
+  { name: '小鹿', initial: '鹿', tone: 'blue', mic: true, speaking: true, me: true },
   { name: '猎人老王', initial: '王', tone: 'green', mic: true, speaking: false, me: false },
   { name: '咕咕', initial: '咕', tone: 'indigo', mic: true, speaking: true, me: false },
-  { name: '阿澈', initial: '澈', tone: 'amber', mic: false, speaking: false, me: false },
+  { name: '阿澈', initial: '澈', tone: 'graphite', mic: false, speaking: false, me: false },
 ]
 ---
 
 <div class="voice-card" data-reveal role="img" aria-label="队伍语音界面示意：4 位成员在语音中，其中两位正在说话，下方是开麦、设备与退出按钮">
   <div class="head">
     <div>
-      <p class="label">队伍语音</p>
-      <p class="title">今晚 20:30 黑蚀龙｜好友小队</p>
+      <p class="label">开放语音厅 · 队伍语音</p>
+      <p class="title">今晚 20:30 联机开黑小队</p>
     </div>
-    <span class="live"><span class="dot"></span>4 人在语音</span>
+    <span class="live"><span class="dot"></span>4 人在麦</span>
   </div>
   <ul class="members">
     {
@@ -40,7 +39,7 @@ const members = [
                 <path d="M6 11a6 6 0 0 0 12 0M12 17v4M4 4l16 16" fill="none" stroke-width="2" stroke-linecap="round" />
               </svg>
             )}
-            {m.mic ? '开麦' : '静音'}
+            {m.mic ? '说话中' : '已静音'}
           </span>
         </li>
       ))
@@ -56,22 +55,22 @@ const members = [
       >
       麦克风已开
     </span>
-    <span class="ctrl">设备</span>
+    <span class="ctrl">音频设备</span>
     <span class="ctrl danger">退出语音</span>
   </div>
 </div>
 
 <style>
   .voice-card {
-    width: min(100%, 520px);
+    width: min(100%, 540px);
     margin-inline: auto;
-    padding: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 28px;
-    background: linear-gradient(160deg, rgba(132, 101, 143, 0.18), rgba(51, 45, 56, 0.9) 45%), var(--bg-dark-2);
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    background: linear-gradient(160deg, rgba(41, 151, 255, 0.1), rgba(22, 22, 23, 0.94) 44%), #161617;
     box-shadow:
-      0 40px 90px -30px rgba(132, 101, 143, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      0 40px 96px -28px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
     color: var(--text-on-dark);
     text-align: left;
   }
@@ -91,14 +90,16 @@ const members = [
 
   .label {
     color: var(--accent-on-dark);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
+    letter-spacing: 0.01em;
   }
 
   .title {
     margin-top: 2px;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   .live {
@@ -106,11 +107,11 @@ const members = [
     align-items: center;
     gap: 6px;
     flex: 0 0 auto;
-    padding: 4px 10px;
+    padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(52, 199, 89, 0.14);
-    color: #7ee2a0;
-    font-size: 13px;
+    background: rgba(48, 209, 88, 0.14);
+    color: #5ce27c;
+    font-size: 12.5px;
     font-weight: 600;
   }
 
@@ -118,14 +119,14 @@ const members = [
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #34c759;
+    background: #30d158;
   }
 
   .members {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    margin-top: 20px;
+    margin-top: 22px;
     list-style: none;
   }
 
@@ -134,42 +135,43 @@ const members = [
     justify-items: center;
     gap: 8px;
     padding: 18px 8px 14px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .avatar {
     position: relative;
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
-    color: #fff;
-    font-size: 20px;
+    color: #ffffff;
+    font-size: 19px;
     font-weight: 600;
   }
 
-  .tone-violet {
-    background: #6a4ff5;
+  .tone-blue {
+    background: linear-gradient(135deg, #2997ff, #0071e3);
   }
 
   .tone-green {
-    background: #3a8f4f;
+    background: linear-gradient(135deg, #34c759, #248a3d);
   }
 
   .tone-indigo {
-    background: #4c3a9e;
+    background: linear-gradient(135deg, #6e6ce8, #4b47c9);
   }
 
-  .tone-amber {
-    background: #b0731d;
+  .tone-graphite {
+    background: linear-gradient(135deg, #636366, #3a3a3c);
   }
 
   .speaking .avatar {
     box-shadow:
-      0 0 0 3px var(--bg-dark-2),
-      0 0 0 5px #34c759;
+      0 0 0 3px #161617,
+      0 0 0 5px #30d158;
   }
 
   :global(.reveal-in) .speaking .avatar::after {
@@ -177,28 +179,28 @@ const members = [
     position: absolute;
     inset: -5px;
     border-radius: 50%;
-    border: 2px solid #34c759;
+    border: 2px solid #30d158;
     animation: speak 1.4s ease-out 4;
     opacity: 0;
   }
 
   .member:nth-child(3) .avatar::after {
-    animation-delay: 0.5s;
+    animation-delay: 0.45s;
   }
 
   @keyframes speak {
     0% {
-      opacity: 0.8;
+      opacity: 0.78;
       transform: scale(1);
     }
     100% {
       opacity: 0;
-      transform: scale(1.35);
+      transform: scale(1.34);
     }
   }
 
   .name {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
   }
 
@@ -211,7 +213,7 @@ const members = [
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    color: #7ee2a0;
+    color: #5ce27c;
     font-size: 12px;
   }
 
@@ -231,7 +233,7 @@ const members = [
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 20px;
   }
 
   .ctrl {
@@ -240,18 +242,19 @@ const members = [
     gap: 6px;
     padding: 9px 16px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    font-size: 14px;
-    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 13.5px;
+    font-weight: 500;
   }
 
   .ctrl.primary {
-    background: var(--accent-ink);
+    background: #0071e3;
+    color: #ffffff;
   }
 
   .ctrl.danger {
     margin-left: auto;
     background: rgba(255, 69, 58, 0.16);
-    color: #ff8a80;
+    color: #ff6961;
   }
 </style>

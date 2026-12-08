@@ -152,29 +152,29 @@ const legalDocs = [
 
 <style>
   .intro {
-    padding: 56px 0 48px;
+    padding: 64px 0 52px;
   }
 
   @media (min-width: 734px) {
     .intro {
-      padding: 88px 0 64px;
+      padding: 96px 0 72px;
     }
   }
 
   .intro-lede {
-    margin-top: 18px;
+    margin-top: 16px;
   }
 
   .tiles {
     display: grid;
-    gap: 14px;
+    gap: 16px;
     list-style: none;
   }
 
   @media (min-width: 734px) {
     .tiles {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
   }
 
@@ -187,29 +187,34 @@ const legalDocs = [
   .tiles a {
     position: relative;
     display: grid;
-    gap: 4px;
+    gap: 6px;
     height: 100%;
-    padding: 22px 48px 22px 24px;
-    border-radius: 22px;
+    padding: 26px 52px 26px 26px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--line-soft);
     background: var(--bg);
     box-shadow: var(--shadow-card);
     color: var(--text);
     text-decoration: none;
-    transition: transform 200ms var(--ease);
+    transition: transform 280ms var(--ease), box-shadow 280ms var(--ease), border-color 280ms var(--ease);
   }
 
   .tiles a:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--line);
   }
 
   .tile-title {
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   .tile-text {
     color: var(--text-2);
     font-size: 14px;
+    line-height: 1.5;
   }
 
   .tiles .chev {
@@ -217,53 +222,64 @@ const legalDocs = [
     right: 22px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--text-2);
+    color: var(--accent-ink);
     font-size: 22px;
+    transition: transform 240ms var(--ease);
+  }
+
+  .tiles a:hover .chev {
+    transform: translate(3px, -50%);
   }
 
   .group {
-    margin-top: 40px;
+    margin-top: 44px;
   }
 
   .group-title {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     color: var(--text-2);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
+    letter-spacing: 0.01em;
   }
 
   .contact-card {
     display: grid;
     justify-items: start;
-    gap: 8px;
+    gap: 10px;
     margin-top: 28px;
-    padding: 28px;
+    padding: 32px;
     border-radius: var(--radius-card);
+    border: 1px solid var(--line-soft);
     background: var(--bg);
+    box-shadow: var(--shadow-card);
   }
 
   .contact-label {
     color: var(--text-2);
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 600;
   }
 
   .contact-value {
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 600;
+    letter-spacing: -0.015em;
     word-break: break-all;
   }
 
   .contact-tips {
     display: grid;
-    gap: 6px;
-    margin-top: 8px;
+    gap: 8px;
+    margin-top: 10px;
     padding-left: 1.2em;
     color: var(--text-2);
     font-size: 15px;
+    line-height: 1.6;
   }
 
   .legal-title {
-    margin-top: 40px;
+    margin-top: 44px;
   }
 
   .legal-list {
@@ -277,15 +293,20 @@ const legalDocs = [
     display: inline-flex;
     align-items: center;
     min-height: 40px;
-    padding: 6px 16px;
+    padding: 6px 18px;
     border-radius: 999px;
+    border: 1px solid var(--line-soft);
     background: var(--bg);
     color: var(--text);
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: 500;
     text-decoration: none;
+    transition: background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
   }
 
   .legal-list a:hover {
+    background: var(--accent-soft);
+    border-color: rgba(0, 113, 227, 0.25);
     color: var(--accent-ink);
   }
 
@@ -301,7 +322,7 @@ const legalDocs = [
 
   .site-privacy dl {
     display: grid;
-    gap: 18px;
+    gap: 20px;
   }
 
   .site-privacy dt {
@@ -310,7 +331,7 @@ const legalDocs = [
   }
 
   .site-privacy dd {
-    margin-top: 4px;
+    margin-top: 6px;
   }
 
   .site-privacy dd + dd {

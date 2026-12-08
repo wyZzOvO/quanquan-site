@@ -1,7 +1,6 @@
 ---
 /**
- * 主操作组（需求文档 5.3）：有已上线渠道时"下载半拍"，否则"查看获取方式"；
- * 网页版已开放时并排给出"进入网页版"，未开放时不显示（不展示不可用的按钮）。
+ * 主操作组（Apple 官网经典蓝色胶囊按钮 + 描边次级胶囊或蓝色箭头链接）。
  */
 import { content } from '../lib/content.ts'
 import { primaryCta } from '../lib/downloads.ts'
@@ -12,7 +11,7 @@ interface Props {
   webHref?: string | null
   webLabel?: string
   align?: 'start' | 'center'
-  /** 深色区块里用描边样式 */
+  /** 深色区块里用浅蓝描边或填充 */
   tone?: 'light' | 'dark'
 }
 
@@ -22,14 +21,11 @@ const web = webHref === undefined ? webEntryHref(content.releases) : webHref
 ---
 
 <div class:list={['actions', { center: align === 'center' }]}>
-  <a class:list={['btn', tone === 'dark' ? 'btn-secondary' : 'btn-primary']} href={cta.href}>{cta.label}</a>
+  <a class:list={['btn', 'btn-primary']} href={cta.href}>{cta.label}</a>
   {
     web ? (
-      <a class="link-more" href={web}>
+      <a class:list={['btn', 'btn-secondary', { 'btn-dark-secondary': tone === 'dark' }]} href={web}>
         {webLabel}
-        <span class="chev" aria-hidden="true">
-          ›
-        </span>
       </a>
     ) : null
   }

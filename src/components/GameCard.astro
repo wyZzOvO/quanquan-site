@@ -1,7 +1,7 @@
 ---
 /**
- * 游戏卡片（首页、游戏总览、相关游戏）：插画 + 正式游戏名 + 场景简介 + 查看详情。
- * 整张卡可点，可访问名称只取游戏名（标题里的链接向外扩展点击区域）。
+ * 游戏卡片（Apple Newsroom / App Store Today 编辑画廊卡片风格）：
+ * 整张卡可点，悬停时画面柔和缩放，保留正式游戏名、场景简介与平台开放清单。
  */
 import GameArt from './GameArt.astro'
 import type { GamePage } from '../lib/schema.ts'
@@ -22,7 +22,9 @@ const openTitles = game.titles.filter((t) => t.supportStatus === 'open')
 
 <article class:list={['game-card', `game-card-${size}`]} data-reveal>
   <div class="art">
-    <GameArt variant={game.art} uid={`card-${game.slug}`} />
+    <div class="art-zoom">
+      <GameArt variant={game.art} uid={`card-${game.slug}`} />
+    </div>
   </div>
   <div class="body">
     <p class="en">{game.englishName}</p>
@@ -52,34 +54,44 @@ const openTitles = game.titles.filter((t) => t.supportStatus === 'open')
     position: relative;
     display: flex;
     flex-direction: column;
+    border: 1px solid var(--line-soft);
     border-radius: var(--radius-card);
     background: var(--bg);
     overflow: hidden;
     box-shadow: var(--shadow-card);
     transition:
-      transform 240ms var(--ease),
-      box-shadow 240ms var(--ease);
+      transform 320ms var(--ease),
+      box-shadow 320ms var(--ease);
   }
 
   .game-card:hover {
-    transform: translateY(-3px);
-    box-shadow:
-      0 1px 2px rgba(22, 22, 30, 0.05),
-      0 20px 44px -16px rgba(22, 22, 30, 0.2);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
   }
 
   .game-card:focus-within {
-    outline: 3px solid var(--accent);
+    outline: 3px solid rgba(0, 113, 227, 0.55);
     outline-offset: 3px;
   }
 
   .art {
+    overflow: hidden;
     aspect-ratio: 16 / 9;
-    background: #ddd;
+    background: #1d1d1f;
   }
 
   .game-card-large .art {
     aspect-ratio: 16 / 10;
+  }
+
+  .art-zoom {
+    width: 100%;
+    height: 100%;
+    transition: transform 520ms var(--ease);
+  }
+
+  .game-card:hover .art-zoom {
+    transform: scale(1.03);
   }
 
   .body {
@@ -91,26 +103,28 @@ const openTitles = game.titles.filter((t) => t.supportStatus === 'open')
 
   @media (min-width: 734px) {
     .game-card-large .body {
-      padding: 32px 36px 24px;
+      padding: 30px 32px 22px;
     }
   }
 
   .en {
-    color: var(--text-2);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
+    color: var(--text-3);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
   .name {
-    margin-top: 2px;
+    margin-top: 4px;
     font-size: 24px;
-    font-weight: 600;
-    line-height: 1.3;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   .game-card-large .name {
-    font-size: clamp(26px, 3vw, 34px);
+    font-size: clamp(26px, 2.8vw, 32px);
   }
 
   .name a {
@@ -130,28 +144,31 @@ const openTitles = game.titles.filter((t) => t.supportStatus === 'open')
   }
 
   .tagline {
-    margin-top: 6px;
-    font-size: 17px;
+    margin-top: 8px;
+    color: var(--text);
+    font-size: 16px;
     font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   .summary {
     margin-top: 6px;
     color: var(--text-2);
-    font-size: 15px;
+    font-size: 14.5px;
+    line-height: 1.55;
   }
 
   .platforms {
-    margin-top: 12px;
+    margin-top: 14px;
     list-style: none;
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .platforms li {
     display: flex;
     flex-wrap: wrap;
     gap: 0 8px;
-    padding: 4px 0;
+    padding: 6px 0;
     border-top: 1px solid var(--line-soft);
   }
 
@@ -166,7 +183,8 @@ const openTitles = game.titles.filter((t) => t.supportStatus === 'open')
 
   .link-more {
     margin-top: auto;
-    padding-top: 10px;
+    padding-top: 12px;
     color: var(--accent-ink);
+    font-size: 15.5px;
   }
 </style>

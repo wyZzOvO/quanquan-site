@@ -1,8 +1,7 @@
 ---
 /**
- * 手机外框 + 产品截图（需求文档 10.3：自制简化轮廓，不用 Apple 的设备图）。
- * 截图在 src/assets/screens（430 × 878 逻辑像素的 3 倍图），构建时生成 AVIF / WebP 多尺寸；
- * 外框上方补一条自制状态栏，与截图合起来是 430 × 932 的屏幕比例。
+ * 手机外框 + 产品截图（深空钛金属极简轮廓 + 现代 iOS 灵动岛状态栏）。
+ * 截图在 src/assets/screens（430 × 878 逻辑像素 3x 图），构建时生成 AVIF / WebP 多尺寸。
  */
 import { Picture } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
@@ -15,7 +14,7 @@ interface Props {
   size?: 'lg' | 'md' | 'sm'
   /** 首屏主图：立即加载、提高优先级 */
   priority?: boolean
-  /** 需要突出详情内容时裁去截图底部导航。 */
+  /** 需要突出详情内容时裁去截图底部导航 */
   hideNavigation?: boolean
   class?: string
 }
@@ -26,9 +25,9 @@ if (!mod) {
   throw new Error(`没有找到截图 src/assets/screens/${screen}.png`)
 }
 const sizes = {
-  lg: '(min-width: 734px) 300px, 64vw',
-  md: '(min-width: 734px) 270px, 60vw',
-  sm: '(min-width: 734px) 230px, 52vw',
+  lg: '(min-width: 734px) 296px, 64vw',
+  md: '(min-width: 734px) 264px, 58vw',
+  sm: '(min-width: 734px) 224px, 50vw',
 }[size]
 ---
 
@@ -50,7 +49,7 @@ const sizes = {
             ></path></svg
           >
           <svg viewBox="0 0 27 13" class="battery"
-            ><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke-opacity="0.4"></rect><rect
+            ><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke-opacity="0.38"></rect><rect
               x="2.5"
               y="2.5"
               width="19"
@@ -66,7 +65,7 @@ const sizes = {
         sizes={sizes}
         formats={['avif', 'webp']}
         fallbackFormat="jpg"
-        quality={78}
+        quality={80}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : 'auto'}
         decoding="async"
@@ -77,36 +76,37 @@ const sizes = {
 
 <style>
   .phone {
-    --phone-w: min(270px, 60vw);
+    --phone-w: min(264px, 58vw);
     width: var(--phone-w);
     flex: 0 0 auto;
   }
 
   .phone-lg {
-    --phone-w: min(300px, 64vw);
+    --phone-w: min(296px, 64vw);
   }
 
   .phone-sm {
-    --phone-w: min(230px, 52vw);
+    --phone-w: min(224px, 50vw);
   }
 
   .frame {
     position: relative;
-    padding: calc(var(--phone-w) * 0.032);
-    border-radius: calc(var(--phone-w) * 0.165);
-    background: linear-gradient(150deg, #443a49 0%, #241f29 55%, #332d38 100%);
+    padding: calc(var(--phone-w) * 0.03);
+    border-radius: calc(var(--phone-w) * 0.168);
+    background: linear-gradient(155deg, #3c3c40 0%, #141416 46%, #2b2b2f 100%);
     box-shadow:
-      inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
-      0 2px 4px rgba(47, 41, 51, 0.1),
-      0 32px 64px -20px rgba(80, 58, 91, 0.32);
+      inset 0 0 0 1.25px rgba(255, 255, 255, 0.22),
+      inset 0 0 0 3px rgba(0, 0, 0, 0.55),
+      0 2px 6px rgba(0, 0, 0, 0.08),
+      0 36px 76px -22px rgba(0, 0, 0, 0.3);
   }
 
   .screen {
     position: relative;
     overflow: hidden;
     aspect-ratio: 430 / 932;
-    border-radius: calc(var(--phone-w) * 0.135);
-    background: #fcfaf8;
+    border-radius: calc(var(--phone-w) * 0.138);
+    background: #ffffff;
   }
 
   .hide-navigation::after {
@@ -128,7 +128,7 @@ const sizes = {
     justify-content: space-between;
     padding: 0 7.5% 0 9.5%;
     background: #fcfaf8;
-    color: #2f2933;
+    color: #1d1d1f;
   }
 
   .time {
@@ -142,11 +142,11 @@ const sizes = {
     position: absolute;
     top: 20%;
     left: 50%;
-    width: 29%;
-    height: 64%;
+    width: 28%;
+    height: 62%;
     transform: translateX(-50%);
     border-radius: 999px;
-    background: #050507;
+    background: #000000;
   }
 
   .icons {
@@ -167,7 +167,6 @@ const sizes = {
     stroke: none;
   }
 
-  /* 截图区：430 × 878，正好填满状态栏以下的部分 */
   .screen :global(picture) {
     position: absolute;
     top: 5.794%;

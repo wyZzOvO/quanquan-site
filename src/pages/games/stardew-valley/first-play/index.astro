@@ -78,9 +78,11 @@ const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${en
 
   .template {
     width: 100%;
-    padding: 16px;
+    padding: 24px 26px;
     border-radius: var(--radius-small);
-    background: white;
+    border: 1px solid var(--line-soft);
+    background: var(--bg);
+    box-shadow: var(--shadow-card);
   }
 
   .template p + p {

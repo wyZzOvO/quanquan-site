@@ -138,24 +138,25 @@ const contacts = company.contacts.filter((c) => c.verified)
 
 <style>
   .intro {
-    padding: 56px 0 48px;
+    padding: 64px 0 52px;
   }
 
   @media (min-width: 734px) {
     .intro {
-      padding: 88px 0 64px;
+      padding: 96px 0 72px;
     }
   }
 
   .intro-lede {
     max-width: 30em;
-    margin: 18px auto 0;
+    margin: 16px auto 0;
   }
 
   .relation {
     display: grid;
     gap: 16px;
     align-items: center;
+    justify-items: center;
   }
 
   @media (min-width: 734px) {
@@ -166,8 +167,10 @@ const contacts = company.contacts.filter((c) => c.verified)
   }
 
   .relation-card {
-    padding: 32px;
+    width: 100%;
+    padding: 36px 32px;
     border-radius: var(--radius-card);
+    border: 1px solid var(--line-soft);
     background: var(--bg);
     box-shadow: var(--shadow-card);
     text-align: center;
@@ -175,20 +178,28 @@ const contacts = company.contacts.filter((c) => c.verified)
 
   .label {
     color: var(--accent-ink);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   .name {
-    margin: 4px 0 6px;
+    margin: 6px 0 8px;
     font-size: clamp(28px, 3.4vw, 40px);
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.024em;
   }
 
   .relation-link {
-    color: var(--text-2);
-    font-size: 28px;
-    text-align: center;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 20px;
+    font-weight: 600;
   }
 
   @media (max-width: 733px) {
@@ -216,21 +227,22 @@ const contacts = company.contacts.filter((c) => c.verified)
 
   .facts div {
     display: grid;
-    grid-template-columns: 8.5em 1fr;
+    grid-template-columns: 9em 1fr;
     gap: 16px;
-    padding: 16px 0;
+    padding: 18px 0;
     border-bottom: 1px solid var(--line);
   }
 
   @media (max-width: 480px) {
     .facts div {
       grid-template-columns: 1fr;
-      gap: 2px;
+      gap: 4px;
     }
   }
 
   .facts dt {
     color: var(--text-2);
+    font-size: 15px;
   }
 
   .mono {
@@ -240,7 +252,7 @@ const contacts = company.contacts.filter((c) => c.verified)
 
   .verify {
     display: block;
-    margin-top: 2px;
+    margin-top: 4px;
   }
 
   .contacts {
@@ -259,20 +271,24 @@ const contacts = company.contacts.filter((c) => c.verified)
   .contacts li {
     display: grid;
     justify-items: start;
-    gap: 6px;
-    padding: 26px;
+    gap: 8px;
+    padding: 28px;
     border-radius: var(--radius-card);
+    border: 1px solid var(--line-soft);
     background: var(--bg);
+    box-shadow: var(--shadow-card);
   }
 
   .contact-label {
     color: var(--text-2);
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 600;
   }
 
   .contact-value {
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 600;
+    letter-spacing: -0.015em;
     word-break: break-all;
   }
 

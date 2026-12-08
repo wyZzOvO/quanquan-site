@@ -67,10 +67,16 @@ const web = webEntryHref(content.releases)?.replace(/\/?$/, '/')
 </script>
 
 <style>
-  .delta-recruitment { margin-top: 40px; }
+  .delta-recruitment {
+    margin-top: 32px;
+    padding: 28px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-card);
+    background: var(--bg-alt);
+  }
   h2 { margin-bottom: 10px; }
   [data-delta-supply]:not(:empty), .delta-actions { margin-top: 12px; }
-  small:not(:empty) { display: block; margin-top: 8px; color: var(--text-2); font-size: 0.875rem; }
+  small:not(:empty) { display: block; margin-top: 8px; color: var(--text-3); font-size: 13px; }
   .delta-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; }
   [data-bookings]:empty { display: none; }
   [data-bookings]:not(:empty) { margin: 12px 0; padding: 0; list-style: none; line-height: 1.9; }

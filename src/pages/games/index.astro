@@ -1,7 +1,7 @@
 ---
 /**
- * 游戏总览（需求文档 FR11）：顺序为星露谷物语、泰拉瑞亚、怪物猎人、双影奇境；
- * 卡片显示正式游戏名、场景简介与详情入口，作品与开放平台分开列出，不把各平台写成可以无条件互通。
+ * 游戏总览（Apple 编辑画廊 + 5 大类 Bento 目录）：
+ * 保留星露谷物语、泰拉瑞亚、怪物猎人、双影奇境专题卡、49 款游戏分类直达与 DeltaRecruitment 合规组件。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import GameCard from '../../components/GameCard.astro'
@@ -12,8 +12,85 @@ import { staticPages } from '../../lib/pages.ts'
 
 const page = staticPages(content).games
 const { publishedGames } = content
-const primary = publishedGames.filter((g) => g.tier === 'primary')
-const secondary = publishedGames.filter((g) => g.tier === 'secondary')
+const featuredGames = [
+  ...publishedGames.filter((g) => g.tier === 'primary'),
+  ...publishedGames.filter((g) => g.tier !== 'primary'),
+]
+const extraGameGroups = [
+  {
+    category: '战术射击与摸金撤离',
+    subtitle: '严格区分国服/国际服与手搓/模拟器池，提前对齐地图、战备与舔包规矩。',
+    games: [
+      { code: 'valorant', name: '无畏契约' },
+      { code: 'valorant_mobile', name: '无畏契约：源能行动' },
+      { code: 'delta_force', name: '三角洲行动' },
+      { code: 'arena_breakout', name: '暗区突围' },
+      { code: 'arena_breakout_infinite', name: '暗区突围：无限' },
+      { code: 'marvel_rivals', name: '漫威争锋' },
+      { code: 'overwatch', name: '守望先锋' },
+      { code: 'escape_from_tarkov', name: '逃离塔科夫' },
+      { code: 'ready_or_not', name: '严阵以待' },
+      { code: 'crossfire', name: '穿越火线' },
+      { code: 'cod_mobile', name: '使命召唤手游' },
+      { code: 'peacekeeper_elite', name: '和平精英' },
+    ],
+  },
+  {
+    category: '竞技对战与 MOBA',
+    subtitle: 'QQ/微信与大区严格隔离，分路互补、拒绝压力怪，一键约排位或娱乐局。',
+    games: [
+      { code: 'honor_of_kings', name: '王者荣耀' },
+      { code: 'league_of_legends', name: '英雄联盟' },
+      { code: 'lol_wild_rift', name: '英雄联盟手游' },
+      { code: 'naraka_mobile', name: '永劫无间手游' },
+      { code: 'golden_spatula', name: '金铲铲之战' },
+      { code: 'hearthstone', name: '炉石传说' },
+      { code: 'brawl_stars', name: '荒野乱斗' },
+      { code: 'onmyoji_arena', name: '决战！平安京' },
+      { code: 'battle_of_balls', name: '球球大作战' },
+      { code: 'splatoon3', name: '斯普拉遁 3' },
+      { code: 'super_smash_bros', name: '任天堂明星大乱斗 特别版' },
+    ],
+  },
+  {
+    category: '休闲社交与欢乐派对',
+    subtitle: '开麦整活不红温，约海钓、跑图、做饭或拍片，轻松找到合拍固玩。',
+    games: [
+      { code: 'heartopia', name: '心动小镇' },
+      { code: 'supernatural_squad', name: '超自然行动组' },
+      { code: 'chaotic_kitchen', name: '暴吵萌厨' },
+      { code: 'dream_star', name: '元梦之星' },
+      { code: 'eggy_party', name: '蛋仔派对' },
+      { code: 'sky', name: '光·遇' },
+      { code: 'content_warning', name: '内容警告' },
+      { code: 'chained_together', name: '链在一起' },
+      { code: 'mario_kart', name: '马力欧赛车 8 豪华版' },
+    ],
+  },
+  {
+    category: 'MMO 与合作冒险',
+    subtitle: '按大区、MT/ST/奶/输出职能与开荒进度精准补坑，告别野队坐牢。',
+    games: [
+      { code: 'where_winds_meet', name: '燕云十六声' },
+      { code: 'justice_mobile', name: '逆水寒手游' },
+      { code: 'jx3_unbound', name: '剑网 3 无界' },
+      { code: 'ff14', name: '最终幻想 14' },
+      { code: 'world_of_warcraft', name: '魔兽世界' },
+      { code: 'wuthering_waves', name: '鸣潮' },
+      { code: 'slay_the_spire2', name: '杀戮尖塔 2' },
+    ],
+  },
+  {
+    category: '沙盒联机与硬核生存',
+    subtitle: '原版/模组与版本分支硬隔离，清晰分工建家、挖矿与长期联机档。',
+    games: [
+      { code: 'core_keeper', name: '护核纪元' },
+      { code: 'barotrauma', name: '潜渊症' },
+      { code: 'project_zomboid', name: '僵尸毁灭工程' },
+      { code: 'seven_days_to_die', name: '七日杀' },
+    ],
+  },
+]
 ---
 
 <BaseLayout
@@ -36,23 +113,45 @@ const secondary = publishedGames.filter((g) => g.tier === 'secondary')
 >
   <section class="intro">
     <div class="container-text center">
-      <p class="eyebrow">游戏</p>
-      <h1 class="headline-page">喜欢的游戏，找人一起玩</h1>
+      <p class="eyebrow">支持游戏</p>
+      <h1 class="headline-page">喜欢的游戏，找人一起玩。</h1>
       <p class="lede intro-lede">
-        找农友、开荒搭子、猎友，或一起通关的伙伴。先选游戏，再把平台、时间、进度和玩法约定说清楚。
+        已全面覆盖 49 款热门联机游戏，一游一策。先选游戏，再把平台、时间、进度和玩法约定说清楚。
       </p>
     </div>
   </section>
 
   <section class="section-tight bg-alt">
     <div class="container">
-      <h2 class="visually-hidden">主推游戏</h2>
-      <div class="grid grid-primary">
-        {primary.map((g) => <GameCard game={g} size="large" showPlatforms />)}
+      <h2 class="visually-hidden">精选专题游戏</h2>
+      <div class="grid">
+        {featuredGames.map((g) => <GameCard game={g} size="large" showPlatforms />)}
       </div>
-      <h2 class="visually-hidden">更多游戏</h2>
-      <div class="grid grid-secondary">
-        {secondary.map((g) => <GameCard game={g} size="small" showPlatforms />)}
+
+      <div class="catalog-section" data-reveal>
+        <div class="catalog-head">
+          <p class="eyebrow">全部热门联机目录</p>
+          <h2 class="headline-section">一游一策，直达今晚车队。</h2>
+          <p class="lede catalog-desc">
+            每款游戏均已接入平台/区服分池、极简 2–3 项首屏流程与开放开麦大厅，点击任意游戏可直接前往网页版查看今晚车队。
+          </p>
+        </div>
+        <div class="catalog-groups">
+          {extraGameGroups.map((group) => (
+            <section class="catalog-card">
+              <div class="catalog-card-head">
+                <h3 class="catalog-group-title">{group.category}</h3>
+                <span class="catalog-count">{group.games.length} 款</span>
+              </div>
+              <p class="catalog-group-sub">{group.subtitle}</p>
+              <div class="catalog-pills">
+                {group.games.map((item) => (
+                  <a class="catalog-pill" href={`/web/tonight?game=${item.code}`}>{item.name}</a>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -60,7 +159,7 @@ const secondary = publishedGames.filter((g) => g.tier === 'secondary')
   <section class="section">
     <div class="container-text">
       <div class="note-block" data-reveal>
-        <h2 class="headline-card">关于跨平台</h2>
+        <h2 class="headline-card">关于跨平台与分池规则</h2>
         <p class="text-2">
           半拍按具体作品、平台和版本提供组队入口。游戏本身支持跨平台，也不代表半拍已经开放所有平台组合；请查看对应游戏页的当前范围，开玩前再核对游戏内条件。
         </p>
@@ -93,29 +192,116 @@ const secondary = publishedGames.filter((g) => g.tier === 'secondary')
     gap: 20px;
   }
 
-  .grid-secondary {
-    margin-top: 20px;
-  }
-
   @media (min-width: 734px) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 22px;
     }
 
-    .grid-secondary {
-      margin-top: 24px;
-    }
-  }
-
-  @media (min-width: 1068px) {
-    .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .grid > :global(:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
     }
   }
 
-  .note-block + .note-block {
-    margin-top: 40px;
+  .catalog-section {
+    margin-top: 72px;
+  }
+
+  .catalog-head {
+    max-width: 680px;
+  }
+
+  .catalog-desc {
+    margin-top: 14px;
+  }
+
+  .catalog-groups {
+    margin-top: 32px;
+    display: grid;
+    gap: 18px;
+  }
+
+  @media (min-width: 834px) {
+    .catalog-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .catalog-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .catalog-card {
+    padding: 28px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-card);
+    background: var(--bg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .catalog-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .catalog-group-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .catalog-count {
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .catalog-group-sub {
+    margin-top: 6px;
+    color: var(--text-2);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .catalog-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .catalog-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    background: var(--bg-alt);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 180ms var(--ease),
+      border-color 180ms var(--ease),
+      color 180ms var(--ease);
+  }
+
+  .catalog-pill:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .note-block {
+    padding: 28px;
+    border-radius: var(--radius-card);
+    background: var(--bg-alt);
   }
 
   .note-block h2 {
@@ -123,6 +309,6 @@ const secondary = publishedGames.filter((g) => g.tier === 'secondary')
   }
 
   .cta {
-    margin-top: 48px;
+    margin-top: 52px;
   }
 </style>

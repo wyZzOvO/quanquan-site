@@ -1,7 +1,7 @@
 ---
 /**
- * 页脚（需求文档 5.3）：公司全称、版权年份、协议与支持链接、有效的网站备案与公安备案；
- * 公安备案号前展示全国互联网安全管理服务平台提供的图标，备案号链接到平台查询页。
+ * 页脚（Apple 官网经典 #f5f5f7 目录与细线合规栏）：
+ * 完整保留公司全称、版权年份、协议与支持链接、ICP 与公安联网备案号及图标、可选官网统计开关。
  */
 import { content, copyrightYears } from '../lib/content.ts'
 import { footerFilings } from '../lib/filings.ts'
@@ -15,20 +15,20 @@ const filings = footerFilings(company.filings)
 
 const columns = [
   {
-    title: '半拍',
+    title: '探索半拍',
     links: [
       { href: '/', label: '产品首页' },
-      { href: '/features/', label: '功能' },
-      { href: '/download/', label: '下载' },
+      { href: '/features/', label: '核心功能' },
+      { href: '/download/', label: '下载与获取' },
       ...(web ? [{ href: web, label: '进入网页版' }] : []),
     ],
   },
   {
-    title: '游戏',
-    links: [{ href: '/games/', label: '全部游戏' }, ...publishedGames.map((g) => ({ href: gamePath(g), label: g.displayName }))],
+    title: '支持游戏',
+    links: [{ href: '/games/', label: '全部游戏（49 款）' }, ...publishedGames.map((g) => ({ href: gamePath(g), label: g.displayName }))],
   },
   {
-    title: '支持',
+    title: '帮助与支持',
     links: [
       { href: '/support/', label: '帮助中心' },
       { href: '/support/#contact', label: '联系我们' },
@@ -36,8 +36,8 @@ const columns = [
     ],
   },
   {
-    title: '关于',
-    links: [{ href: '/about/', label: '关于半亩晴空' }],
+    title: '关于半亩晴空',
+    links: [{ href: '/about/', label: '公司与产品介绍' }],
   },
 ]
 ---
@@ -45,8 +45,8 @@ const columns = [
 <footer class="site-footer">
   <div class="container">
     <div class="notes small">
-      <p>网站中的产品界面均为示意，展示的昵称、队伍、时间与消息为演示数据，功能以产品实际提供的为准。</p>
-      <p>{settings.trademarkNotice}</p>
+      <p>1. 网站中的产品界面均为示意，展示的昵称、队伍、时间与消息为演示数据，功能以产品实际提供的为准。</p>
+      <p>2. {settings.trademarkNotice}</p>
     </div>
 
     <nav class="directory" aria-label="网站目录">
@@ -105,16 +105,19 @@ const columns = [
 
 <style>
   .site-footer {
-    padding: 28px 0 32px;
+    padding: 32px 0 36px;
     background: var(--bg-alt);
     color: var(--text-2);
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.5;
   }
 
   .notes {
     padding-bottom: 18px;
     border-bottom: 1px solid var(--line);
-    font-size: 12.5px;
+    color: var(--text-3);
+    font-size: 12px;
+    line-height: 1.6;
   }
 
   .notes p + p {
@@ -138,7 +141,7 @@ const columns = [
   .col-title {
     margin-bottom: 8px;
     color: var(--text);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
   }
 
@@ -147,14 +150,15 @@ const columns = [
   }
 
   .col li + li {
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   .col a,
   .legal-links a {
     display: inline-block;
-    padding: 5px 0;
+    padding: 4px 0;
     color: var(--text-2);
+    font-size: 12px;
   }
 
   .col a:hover,
@@ -169,7 +173,8 @@ const columns = [
     justify-content: space-between;
     gap: 6px 24px;
     padding-top: 16px;
-    font-size: 12.5px;
+    color: var(--text-3);
+    font-size: 12px;
   }
 
   .operator {
@@ -179,6 +184,7 @@ const columns = [
   .legal-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0 18px;
     list-style: none;
   }
@@ -187,7 +193,8 @@ const columns = [
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 0;
+    padding: 4px 0;
+    color: var(--text-2);
     cursor: pointer;
   }
 
@@ -200,9 +207,11 @@ const columns = [
   }
 
   .filing-links {
-    display: grid;
-    justify-items: center;
-    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 20px;
+    margin-top: 14px;
     list-style: none;
     text-align: center;
     overflow-wrap: anywhere;
@@ -210,8 +219,14 @@ const columns = [
 
   .filing-links a {
     display: inline-block;
-    padding: 6px 0;
+    padding: 4px 0;
+    color: var(--text-3);
+    font-size: 12px;
     text-decoration: underline;
+  }
+
+  .filing-links a:hover {
+    color: var(--text);
   }
 
   /* 公安备案：图标与号码同一行、垂直居中 */

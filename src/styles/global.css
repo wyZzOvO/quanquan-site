@@ -1,40 +1,53 @@
-/* 与新版 App 同步：暖豆沙紫、奶油白与暖炭深色。
- * 小字号操作用较深暖紫，白字按钮和正文保持清楚对比；游戏插画与品牌原件保留。
+/* 半拍官网设计系统：Apple 官网极简编辑感与 Bento 网格体系。
+ * 纯白画布 #ffffff、浅灰分层 #f5f5f7、深邃黑舞台 #000000、Apple 交互蓝 #0071e3 与实时信号绿 #30d158；
+ * 全站严格外部样式（零内联 style），保持 WCAG AA 高对比与中英文精致排版。
  */
 :root {
-  --bg: #fcfaf8;
-  --bg-alt: #f7f3f2;
-  --bg-dark: #241f29;
-  --bg-dark-2: #332d38;
-  --text: #2f2933;
-  --text-2: #786f79;
-  --text-on-dark: #f7f3f2;
-  --text-on-dark-2: #c2b7c6;
-  --line: #d6ced6;
-  --line-soft: #ede5e9;
-  --accent: #84658f;
-  --accent-ink: #795d86;
-  --accent-ink-hover: #6c4d78;
-  --accent-soft: #f3ebf4;
-  --accent-on-dark: #dcc4e7;
-  --corn: #f5d547;
-  --success: #1f8a4c;
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --bg-elevated: #fbfbfd;
+  --bg-dark: #000000;
+  --bg-dark-2: #161617;
+  --bg-dark-3: #1d1d1f;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
+  --text-on-dark: #f5f5f7;
+  --text-on-dark-2: #a1a1a6;
+  --line: rgba(0, 0, 0, 0.12);
+  --line-soft: rgba(0, 0, 0, 0.06);
+  --line-dark: rgba(255, 255, 255, 0.12);
+  --accent: #0071e3;
+  --accent-ink: #0066cc;
+  --accent-ink-hover: #0077ed;
+  --accent-soft: rgba(0, 113, 227, 0.09);
+  --accent-on-dark: #2997ff;
+  --corn: #f5c400;
+  --success: #248a3d;
+  --signal: #30d158;
 
-  --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
-    'Source Han Sans SC', sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Helvetica Neue', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --mono: 'SF Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
 
-  --container: 1120px;
-  --container-wide: 1440px;
-  --gutter: 24px;
-  --nav-h: 52px;
+  --container: 1080px;
+  --container-wide: 1200px;
+  --gutter: 22px;
+  --nav-h: 44px;
   --radius-card: 28px;
-  --radius-small: 16px;
+  --radius-small: 18px;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgba(47, 41, 51, 0.04), 0 12px 32px -12px rgba(47, 41, 51, 0.12);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04), 0 18px 40px -20px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.06), 0 26px 54px -22px rgba(0, 0, 0, 0.16);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 
   color-scheme: light;
+}
+
+@media (max-width: 833px) {
+  :root {
+    --nav-h: 48px;
+  }
 }
 
 @media (min-width: 734px) {
@@ -45,7 +58,7 @@
 
 @media (min-width: 1068px) {
   :root {
-    --gutter: 48px;
+    --gutter: 44px;
   }
 }
 
@@ -66,7 +79,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--nav-h) + 16px);
+  scroll-padding-top: calc(var(--nav-h) + 20px);
 }
 
 body {
@@ -75,7 +88,8 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.52;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -119,7 +133,7 @@ ol {
 a {
   color: var(--accent-ink);
   text-decoration: none;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.16em;
 }
 
 a:hover {
@@ -127,13 +141,13 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid rgba(0, 113, 227, 0.55);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: rgba(132, 101, 143, 0.22);
+  background: rgba(0, 113, 227, 0.18);
 }
 
 .visually-hidden {
@@ -153,11 +167,12 @@ a:hover {
   left: 16px;
   top: -100px;
   z-index: 100;
-  padding: 10px 16px;
-  border-radius: 12px;
+  padding: 10px 18px;
+  border-radius: 999px;
   background: var(--text);
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .skip-link:focus {
@@ -178,23 +193,23 @@ a:hover {
 }
 
 .container-text {
-  width: min(100% - var(--gutter) * 2, 780px);
+  width: min(100% - var(--gutter) * 2, 760px);
   margin-inline: auto;
 }
 
 .section {
-  padding-block: 72px;
+  padding-block: 76px;
 }
 
 @media (min-width: 734px) {
   .section {
-    padding-block: 96px;
+    padding-block: 104px;
   }
 }
 
 @media (min-width: 1068px) {
   .section {
-    padding-block: 128px;
+    padding-block: 136px;
   }
 }
 
@@ -204,7 +219,7 @@ a:hover {
 
 @media (min-width: 1068px) {
   .section-tight {
-    padding-block: 80px;
+    padding-block: 84px;
   }
 }
 
@@ -225,15 +240,15 @@ a:hover {
   text-align: center;
 }
 
-/* ---------------------------- 文字层级 ---------------------------- */
+/* ---------------------------- 文字层级（Apple Display Typography） ---------------------------- */
 
 .eyebrow {
   display: block;
-  margin-bottom: 12px;
-  color: var(--accent-ink);
+  margin-bottom: 10px;
+  color: var(--text-2);
   font-size: 17px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
 @media (min-width: 734px) {
@@ -243,41 +258,46 @@ a:hover {
 }
 
 .bg-dark .eyebrow {
-  color: var(--accent-on-dark);
+  color: var(--text-on-dark-2);
 }
 
 .headline-hero {
-  font-size: clamp(36px, 7.2vw, 80px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.012em;
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
   text-wrap: balance;
+  color: var(--text);
 }
 
 .headline-section {
-  font-size: clamp(28px, 4.6vw, 56px);
-  font-weight: 600;
-  line-height: 1.14;
-  letter-spacing: -0.01em;
+  font-size: clamp(32px, 4.8vw, 56px);
+  font-weight: 700;
+  line-height: 1.09;
+  letter-spacing: -0.024em;
   text-wrap: balance;
 }
 
 .headline-card {
-  font-size: clamp(22px, 2.4vw, 28px);
+  font-size: clamp(22px, 2.3vw, 28px);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
 }
 
 .headline-small {
   font-size: 19px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
 }
 
 .lede {
   color: var(--text-2);
-  font-size: clamp(17px, 1.7vw, 21px);
-  line-height: 1.62;
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 400;
+  line-height: 1.52;
+  letter-spacing: -0.012em;
   text-wrap: pretty;
 }
 
@@ -291,7 +311,7 @@ a:hover {
 
 .small {
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .prose p + p {
@@ -307,13 +327,13 @@ a:hover {
   margin-top: 0.4em;
 }
 
-/* ---------------------------- 操作 ---------------------------- */
+/* ---------------------------- 操作（Apple Pill CTA & Chevron Links） ---------------------------- */
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 28px;
+  gap: 14px 24px;
 }
 
 .center .actions,
@@ -327,21 +347,22 @@ a:hover {
   justify-content: center;
   gap: 6px;
   min-height: 44px;
-  padding: 10px 22px;
+  padding: 11px 24px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font: inherit;
   font-size: 17px;
-  font-weight: 500;
-  line-height: 1.2;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    border-color 160ms ease,
-    transform 160ms ease;
+    background-color 180ms var(--ease),
+    color 180ms var(--ease),
+    border-color 180ms var(--ease),
+    transform 160ms var(--ease);
 }
 
 .btn:hover {
@@ -353,24 +374,34 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--accent-ink);
-  color: #fff;
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .btn-primary:hover {
   background: var(--accent-ink-hover);
-  color: #fff;
+  color: #ffffff;
 }
 
 .btn-secondary {
-  border-color: var(--accent-ink);
+  border-color: var(--accent);
   background: transparent;
   color: var(--accent-ink);
 }
 
 .btn-secondary:hover {
-  background: var(--accent-ink);
-  color: #fff;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.bg-dark .btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.bg-dark .btn-primary:hover {
+  background: var(--accent-on-dark);
+  color: #ffffff;
 }
 
 .bg-dark .btn-secondary {
@@ -380,30 +411,37 @@ a:hover {
 
 .bg-dark .btn-secondary:hover {
   background: var(--accent-on-dark);
-  color: var(--bg-dark);
+  color: #000000;
 }
 
 .btn-small {
-  min-height: 32px;
-  padding: 5px 14px;
-  font-size: 14px;
+  min-height: 28px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .btn[aria-disabled='true'],
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
   transform: none;
 }
 
-/* 文字链接 + 箭头（"了解更多 ›"） */
+/* Apple 经典蓝色文字链接 + 箭头（"进一步了解 ›"） */
 .link-more {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   min-height: 44px;
+  color: var(--accent-ink);
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.bg-dark .link-more {
+  color: var(--accent-on-dark);
 }
 
 @media (min-width: 734px) {
@@ -414,16 +452,17 @@ a:hover {
 
 .link-more .chev {
   display: inline-block;
-  transition: transform 160ms ease;
+  transition: transform 180ms var(--ease);
 }
 
 .link-more:hover .chev {
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
-/* ---------------------------- 卡片 ---------------------------- */
+/* ---------------------------- 卡片与标签 ---------------------------- */
 
 .card {
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius-card);
   background: var(--bg);
   overflow: hidden;
@@ -441,38 +480,38 @@ a:hover {
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent-ink);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.45;
   white-space: nowrap;
 }
 
 .badge-muted {
-  background: #ececf0;
+  background: rgba(0, 0, 0, 0.06);
   color: var(--text-2);
 }
 
 .badge-corn {
-  background: #fbefb0;
-  color: #5c4a00;
+  background: rgba(245, 196, 0, 0.16);
+  color: #7a5800;
 }
 
 .badge-success {
-  background: #e3f4ea;
-  color: #17683a;
+  background: rgba(36, 138, 61, 0.12);
+  color: #1a6d30;
 }
 
 /* "界面示意"标注 */
 .illustration-note {
   display: block;
-  margin-top: 14px;
-  color: var(--text-2);
-  font-size: 13px;
+  margin-top: 16px;
+  color: var(--text-3);
+  font-size: 12.5px;
   text-align: center;
 }
 
@@ -481,18 +520,17 @@ a:hover {
 }
 
 /* ---------------------------- 入场动效（需求文档 11.2） ---------------------------- */
-/* 只有脚本运行并确认元素在首屏之外时才加 .reveal-pending，禁用脚本或减弱动效时内容始终可见 */
 .reveal-pending {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(18px);
 }
 
 .reveal-in {
   opacity: 1;
   transform: none;
   transition:
-    opacity 480ms var(--ease),
-    transform 480ms var(--ease);
+    opacity 560ms var(--ease),
+    transform 560ms var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -528,7 +566,7 @@ a:hover {
 
 .table-scroll th,
 .table-scroll td {
-  padding: 12px 14px;
+  padding: 14px 14px;
   border-bottom: 1px solid var(--line-soft);
   text-align: left;
   vertical-align: top;
@@ -536,6 +574,7 @@ a:hover {
 
 .table-scroll th {
   color: var(--text-2);
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -550,7 +589,7 @@ main:focus {
   outline: none;
 }
 
-/* 中文标题优先在标点或 <wbr> 处换行（不把"决定"拆成两行）；一行放不下时仍可在任意位置断开，避免溢出 */
+/* 中文标题优先在标点或 <wbr> 处换行；一行放不下时仍可在任意位置断开，避免溢出 */
 .headline-hero,
 .headline-section,
 .headline-card,
@@ -559,7 +598,6 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
-/* 居中的导语在宽屏上也按标点换行并平衡行长；窄屏按普通中文排版，避免一句一行 */
 @media (min-width: 734px) {
   .center .lede,
   .lede.center {
@@ -571,15 +609,15 @@ main:focus {
 
 /* 内容页的主标题（首页以外） */
 .headline-page {
-  font-size: clamp(32px, 5.4vw, 64px);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-size: clamp(34px, 5.6vw, 64px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-/* 短句导语：只在标点处换行并平衡行长（首页首屏等） */
+/* 短句导语：只在标点处换行并平衡行长 */
 .keep-lines {
   word-break: keep-all;
   overflow-wrap: anywhere;

@@ -227,11 +227,12 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
     display: grid;
     justify-items: center;
     gap: 10px;
-    margin-top: 20px;
-    padding: 16px 18px;
+    margin-top: 22px;
+    padding: 18px 20px;
+    border: 1px solid rgba(217, 130, 0, 0.22);
     border-radius: var(--radius-small);
-    background: #fff7d6;
-    color: #4d3d00;
+    background: #fffbeb;
+    color: #5c3d00;
     text-align: left;
   }
 
@@ -253,15 +254,17 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
   }
 
   .platform {
-    padding: 28px;
-    border: 2px solid transparent;
+    padding: 30px;
+    border: 1.5px solid var(--line-soft);
     border-radius: var(--radius-card);
     background: var(--bg);
     box-shadow: var(--shadow-card);
+    transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
   }
 
   .platform.suggested {
     border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1), var(--shadow-card);
   }
 
   .platform-head {

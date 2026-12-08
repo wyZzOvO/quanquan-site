@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "半拍",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-07",
   "channels": [
     {
       "id": "ios-app-store",
@@ -10,8 +10,8 @@
       "label": "App Store",
       "status": "available",
       "url": "https://apps.apple.com/cn/app/id6824775532",
-      "version": "1.1.0",
-      "releasedAt": "2026-11-21",
+      "version": "1.3.0",
+      "releasedAt": "2026-12-07",
       "requirement": "iOS 17.0 或 iPadOS 17.0 及以上",
       "note": "已在中国大陆 App Store 上线，可免费下载。",
       "betaScope": null,
