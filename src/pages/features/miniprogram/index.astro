@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets'
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import mark from '../../../assets/brand/mark.png'
+import { content } from '../../../lib/content.ts'
+import { staticPages } from '../../../lib/pages.ts'
+
+const { features, miniprogram: page } = staticPages(content)
+const { company } = content
+---
+
+<BaseLayout
+  seo={{
+    path: page.path,
+    title: page.title,
+    description: page.description,
+    keywords: page.keywords,
+    ogImage: page.ogImage,
+    ogImageAlt: page.ogImageAlt,
+    breadcrumbs: [{ name: features.name, path: features.path }, { name: page.name, path: page.path }],
+    dateModified: page.updatedAt,
+  }}
+>
+  <section class="section">
+    <div class="container-text">
+      <Image src={mark} alt="" width={64} height={64} densities={[2]} class="mini-mark" />
+      <p class="eyebrow">微信小程序</p>
+      <h1 class="headline-page">半拍拍</h1>
+      <p class="lede">{page.description}</p>
+    </div>
+  </section>
+
+  <section class="section bg-alt" aria-labelledby="mini-features">
+    <div class="container-text mini-guide">
+      <h2 class="headline-section" id="mini-features">从找搭子到约好这一局</h2>
+      <ol>
+        <li><strong>选游戏</strong> 从「今晚」进入想玩的游戏，查看同游玩家和正在招募的小队。</li>
+        <li><strong>看名片</strong> 了解玩家使用的平台、常在线时间和联机偏好。</li>
+        <li><strong>发邀约或找队</strong> 邀请搭子一起玩、申请加入小队，或自己发起招募。</li>
+      </ol>
+      <p>在小程序内可查看用户服务协议与隐私说明。</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="mini-support">
+    <div class="container-text mini-guide">
+      <h2 class="headline-section" id="mini-support">运营与支持</h2>
+      <p>半拍拍由{company.legalName}提供。</p>
+      <p><a class="link-more" href="/support/#contact">联系半拍用户支持 <span class="chev" aria-hidden="true">›</span></a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mini-mark {
+    display: block;
+    margin-bottom: 20px;
+    border-radius: 16px;
+  }
+
+  .lede {
+    margin-top: 20px;
+  }
+
+  .mini-guide {
+    display: grid;
+    gap: 16px;
+  }
+
+  .mini-guide ol {
+    display: grid;
+    gap: 12px;
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+</style>

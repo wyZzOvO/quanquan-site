@@ -18,6 +18,7 @@ const page = staticPages(content).download
 const { releases, company, product } = content
 const summaries = platformSummaries(releases)
 const web = webEntryHref(releases)
+const webDiscover = web ? (web.endsWith('/') ? `${web}discover` : `${web}/discover`) : null
 const downloadUrl = absoluteUrl(siteEnv.siteUrl, '/download/')
 const faqs = visibleFaqs.filter((f) => ['download', 'web', 'age'].includes(f.id))
 const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-muted', maintenance: 'badge-corn', unsupported: 'badge-muted' } as const
@@ -112,10 +113,15 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
                 </div>
               )
             })}
-            {s.status !== 'available' && web ? (
-              <p class="fallback">
-                现在可以先使用<a href={web}>网页版</a>，和 App 是同一个账号。
-              </p>
+            {s.status !== 'available' && webDiscover ? (
+              <div class="fallback-cta">
+                <a class="btn btn-primary" href={webDiscover}>
+                  安卓免安装 · 先逛网页版
+                </a>
+                <p class="fallback">
+                  无需下载即可先看真实搭子，登录与 App 共用同一账号。
+                </p>
+              </div>
             ) : null}
           </article>
         ))
@@ -131,13 +137,13 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
         <div class="channel">
           <p class="text-2">{releases.web.enabled ? releases.web.note : '网页版暂未开放，开放后会在这里提供入口。'}</p>
           {
-            web ? (
-              <a class="btn btn-primary" href={web}>
-                进入网页版
+            webDiscover ? (
+              <a class="btn btn-primary" href={webDiscover}>
+                免登录先逛网页版
               </a>
             ) : null
           }
-          {web ? <p class="text-2 small">适用于电脑和手机浏览器，用手机号和验证码登录。</p> : null}
+          {web ? <p class="text-2 small">适用于安卓手机、iPhone 和电脑浏览器，支持先逛搭子墙再验证码登录（已有账号可<a href={web}>直接登录</a>）。</p> : null}
         </div>
       </article>
     </div>
@@ -328,10 +334,18 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
     word-break: break-all;
   }
 
-  .fallback {
+  .fallback-cta {
     margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .fallback {
+    margin-top: 0;
     color: var(--text-2);
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .qr-section {

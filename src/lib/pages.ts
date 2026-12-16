@@ -6,7 +6,7 @@ import type { SiteContent } from './loadContent.ts'
 import type { GamePage } from './schema.ts'
 
 export interface StaticPage {
-  key: 'home' | 'features' | 'games' | 'download' | 'about' | 'support'
+  key: 'home' | 'features' | 'miniprogram' | 'games' | 'download' | 'about' | 'support'
   path: string
   /** 导航与面包屑里的名字 */
   name: string
@@ -25,13 +25,13 @@ export function staticPages(content: SiteContent): Record<StaticPage['key'], Sta
       key: 'home',
       path: '/',
       name: '半拍',
-      title: '半拍官网 - 找到合拍的人，一起玩',
+      title: '半拍官网 - 游戏找搭子与网页版开黑',
       description:
-        '半拍是游戏组队与约玩应用，帮你找到时间和节奏合拍的搭子。找星露谷农友、泰拉瑞亚开荒搭子、怪猎队伍或双人通关伙伴，组队开麦，玩得合拍就约下一场。',
-      keywords: ['半拍', '游戏搭子', '找队伍', '游戏约玩', '语音开黑'],
+        '半拍是游戏组队与找搭子应用，支持星露谷、三角洲、金铲铲等热门联机游戏。iPhone 可下载 App，安卓与电脑免安装直接用网页版找同频搭子、组队开麦。',
+      keywords: ['半拍', '半拍网页版', '游戏搭子', '星露谷找农友', '三角洲行动组队', '金铲铲搭子', '游戏约玩', '语音开黑'],
       ogImage: '/og/home.jpg',
       ogImageAlt: '半拍：找到合拍的人，一起玩',
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-12-14',
     },
     features: {
       key: 'features',
@@ -44,6 +44,17 @@ export function staticPages(content: SiteContent): Record<StaticPage['key'], Sta
       ogImage: '/og/features.jpg',
       ogImageAlt: '半拍功能：找队组队、游戏搭子、语音开黑、继续约玩',
       updatedAt: '2026-11-05',
+    },
+    miniprogram: {
+      key: 'miniprogram',
+      path: '/features/miniprogram/',
+      name: '半拍拍微信小程序',
+      title: '半拍拍微信小程序 - 半拍官网',
+      description: '半拍拍是半拍的微信小程序，提供游戏搭子查找、小队招募、队友邀约和联机时间协调。',
+      keywords: ['半拍拍', '半拍微信小程序', '游戏找搭子', '游戏组队'],
+      ogImage: '/og/home.jpg',
+      ogImageAlt: '半拍品牌标识',
+      updatedAt: '2026-12-14',
     },
     games: {
       key: 'games',
@@ -61,13 +72,13 @@ export function staticPages(content: SiteContent): Record<StaticPage['key'], Sta
       key: 'download',
       path: '/download/',
       name: '下载',
-      title: '半拍官方下载与获取方式',
+      title: '半拍官方下载与网页版入口（iPhone / 安卓 / 电脑）',
       description:
-        '查看半拍 iPhone 与 Android 版的当前获取方式、版本和运营者信息，或直接进入网页版。只从这里列出的官方渠道获取半拍。',
-      keywords: ['半拍下载', '半拍官方下载', '半拍网页版'],
+        '获取半拍 iPhone 版，或安卓与电脑免安装直接进入半拍网页版找搭子、约局开麦，与 App 账号互通。',
+      keywords: ['半拍下载', '半拍官方下载', '半拍网页版', '半拍安卓'],
       ogImage: '/og/download.jpg',
       ogImageAlt: '半拍官方下载与获取方式',
-      updatedAt: '2026-12-07',
+      updatedAt: '2026-12-13',
     },
     about: {
       key: 'about',
