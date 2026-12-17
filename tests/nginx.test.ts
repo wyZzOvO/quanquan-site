@@ -52,6 +52,9 @@ test('业务路由不会被官网接管', () => {
     '/im',
     '/web/',
     '/web/tonight',
+    '/web-gateway/api/v2/tonight',
+    '/web-gateway/im',
+    '/admin/',
     '/web',
     '/legal/index.html',
     '/legal/privacy-policy.html',
@@ -75,6 +78,8 @@ test('官网自己的页面与资源都有对应的 location', () => {
   for (const uri of [
     '/',
     '/features/',
+    '/features/miniprogram/',
+    '/games/stardew-valley/first-play/',
     '/games/',
     '/games/terraria/',
     '/games/terraria',

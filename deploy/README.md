@@ -1,7 +1,7 @@
 # 官网部署与回滚
 
 官网是纯静态文件，放在与后端、网页版同一台服务器（`ubuntu@62.234.35.78`）的 `/var/www/quanquan-site/`，
-由 `www.monster-ovo.cn` 的 nginx 直接提供；不需要 Node 进程，不改后端和网页版。
+由 `app.monster-ovo.cn` 的 nginx 直接提供；不需要 Node 进程，不改后端和网页版。
 
 ```text
 /var/www/quanquan-site/
@@ -28,9 +28,9 @@ DEPLOY_SKIP_SMOKE=1 ./deploy/deploy.sh   # 单测 → 正式构建与检查 → 
 
 `install-nginx.sh` 做的事：
 
-1. 第一次执行时备份站点配置和网页版片段：`/etc/nginx/www.monster-ovo.cn.conf.bak-before-site`、`/etc/nginx/quanquan-web.conf.bak-before-site`。
+1. 第一次执行时备份站点配置和网页版片段：`/etc/nginx/zz-quanquan-app.conf.bak-before-site`、`/etc/nginx/zz-quanquan-app.conf.web.bak-before-site`。
 2. 装上 `/etc/nginx/snippets/quanquan-site.conf`（路由）与 `quanquan-site-headers.conf`（安全响应头）。
-3. 删掉 `/etc/nginx/snippets/quanquan-web.conf` 里"根地址 302 到 /web/"那一段（`/web` → `/web/` 的跳转保留）。
+3. 删掉 `zz-quanquan-app.conf` 及 `/etc/nginx/snippets/quanquan-web.conf` 中原有的根地址跳转（`/web` → `/web/` 的跳转保留）。
 4. 在 443 server 里网页版 include 的下一行加 `include snippets/quanquan-site.conf;`。
 
 官网只接管明确列出的路径（`/`、`/features/`、`/games/`、`/download/`、`/about/`、`/support/`、`/_site/`、`/og/`、`/robots.txt`、`/sitemap.xml`、`/llms.txt`、图标），
@@ -57,8 +57,8 @@ quanquan 仓库的 `deploy/nginx/quanquan-web.conf` 已经用 `# >>> root-redire
 - 撤销根地址接管（恢复成根地址跳 `/web/`）：
 
   ```bash
-  ssh ubuntu@62.234.35.78 'sudo cp -p /etc/nginx/www.monster-ovo.cn.conf.bak-before-site /etc/nginx/conf.d/www.monster-ovo.cn.conf \
-    && sudo cp -p /etc/nginx/quanquan-web.conf.bak-before-site /etc/nginx/snippets/quanquan-web.conf \
+  ssh ubuntu@62.234.35.78 'sudo cp -p /etc/nginx/zz-quanquan-app.conf.bak-before-site /etc/nginx/conf.d/zz-quanquan-app.conf \
+    && sudo cp -p /etc/nginx/zz-quanquan-app.conf.web.bak-before-site /etc/nginx/snippets/quanquan-web.conf \
     && sudo nginx -t && sudo systemctl reload nginx'
   ```
 
@@ -67,5 +67,4 @@ quanquan 仓库的 `deploy/nginx/quanquan-web.conf` 已经用 `# >>> root-redire
 ## 换域名
 
 如果改用公司名下的新域名：设置 `SITE_URL=https://新域名` 构建发布；新域名单独一个 nginx server（证书、备案就绪），
-把 `quanquan-site.conf` include 进去即可（新域名上没有业务路由时，可以把其余路径统一 404）。旧域名的官网页面按页面一一 301 到新域名，
-至少保留一年；同时更新搜索平台、站点地图提交和对外资料。网页版若也要迁移，要另外验证 Cookie、CSRF、WebSocket Origin、App 关联文件与第三方回调。
+把 `quanquan-site.conf` include 进去即可（新域名上没有业务路由时，可以把其余路径统一 404）。根域和 www 由其他站点提供服务，不依赖旧域名转发。迁移时同步更新搜索平台、站点地图提交和对外资料。网页版若也要迁移，要另外验证 Cookie、CSRF、WebSocket Origin、App 关联文件与第三方回调。

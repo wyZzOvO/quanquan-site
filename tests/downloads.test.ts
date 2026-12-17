@@ -51,7 +51,7 @@ test('只有 available / beta 的渠道给可点的按钮', () => {
     '加入 TestFlight 测试',
   )
   assert.equal(
-    channelAction(channel({ platform: 'android', kind: 'apk', status: 'available', url: 'https://www.monster-ovo.cn/a.apk' })).label,
+    channelAction(channel({ platform: 'android', kind: 'apk', status: 'available', url: 'https://app.monster-ovo.cn/a.apk' })).label,
     '下载官方安装包',
   )
 })

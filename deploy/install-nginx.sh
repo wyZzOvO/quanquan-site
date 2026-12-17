@@ -6,15 +6,15 @@
 # 做的事：
 #   1. 第一次执行时备份站点配置和网页版片段（*.bak-before-site）
 #   2. 装上 /etc/nginx/snippets/quanquan-site.conf 与 quanquan-site-headers.conf
-#   3. 去掉网页版片段里"根地址 302 到 /web/"的那一段（根地址改由官网提供；/web/ 本身不变）
+#   3. 去掉站点配置或网页版片段里的根地址跳转（根地址改由官网提供；/web/ 本身不变）
 #   4. 在 443 server 里网页版 include 的下一行加上官网的 include
 #   5. nginx -t 通过才重载；没通过就把站点配置和网页版片段都还原
 # 可以重复执行。撤销见 deploy/README.md「回滚」。
-# 可用环境变量覆盖：DEPLOY_HOST（默认 ubuntu@62.234.35.78）、SITE_CONF（默认 /etc/nginx/conf.d/www.monster-ovo.cn.conf）
+# 可用环境变量覆盖：DEPLOY_HOST（默认 ubuntu@62.234.35.78）、SITE_CONF（默认 /etc/nginx/conf.d/zz-quanquan-app.conf）
 set -euo pipefail
 
 HOST="${DEPLOY_HOST:-ubuntu@62.234.35.78}"
-SITE_CONF="${SITE_CONF:-/etc/nginx/conf.d/www.monster-ovo.cn.conf}"
+SITE_CONF="${SITE_CONF:-/etc/nginx/conf.d/zz-quanquan-app.conf}"
 SSH_OPTS=(-o ConnectTimeout=10 -o BatchMode=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=4)
 
 cd "$(dirname "$0")/.."
@@ -47,7 +47,7 @@ REMOTE_SCRIPT+=$(cat <<'REMOTE'
 
 SITE_BACKUP="/etc/nginx/$(basename "$SITE").bak-before-site"
 WEB_SNIPPET=/etc/nginx/snippets/quanquan-web.conf
-WEB_BACKUP=/etc/nginx/quanquan-web.conf.bak-before-site
+WEB_BACKUP="/etc/nginx/$(basename "$SITE").web.bak-before-site"
 SNIPPET=/etc/nginx/snippets/quanquan-site.conf
 HEADERS=/etc/nginx/snippets/quanquan-site-headers.conf
 WEB_INCLUDE='include snippets/quanquan-web.conf;'
@@ -79,6 +79,9 @@ rm -f /tmp/quanquan-site.nginx.conf /tmp/quanquan-site-headers.nginx.conf
 if [ -f "$WEB_SNIPPET" ]; then
   sudo perl -0pi -e 's/# >>> root-redirect.*?# <<< root-redirect\n?//s; s/location = \/ \{\s*return 302 \/web\/;\s*\}\n?//s' "$WEB_SNIPPET"
 fi
+
+# 独立业务域也可能直接在 server 内写了保留查询参数的根地址跳转，不能与官网首页重复定义。
+sudo perl -0pi -e 's{^[ \t]*location\s+=\s+/\s*\{\s*return\s+302\s+/web/(?:\$is_args\$args)?;\s*\}[ \t]*\n?}{}gm' "$SITE"
 
 if ! grep -qF "$SITE_INCLUDE" "$SITE"; then
   if grep -qF "$WEB_INCLUDE" "$SITE"; then

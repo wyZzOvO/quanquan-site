@@ -5,7 +5,7 @@
 - **技术栈**：Astro 7（静态生成）+ TypeScript（strict）+ 原生 CSS。产物是纯静态 HTML，没有常驻服务、数据库和第三方脚本。
 - **页面**：首页、功能、游戏总览、四个游戏专题（双影奇境、星露谷物语、泰拉瑞亚、怪物猎人）、下载、关于半亩晴空、支持、404，
   以及 `robots.txt`、`sitemap.xml`、`llms.txt`。协议沿用现有的 `/legal/*.html`（由 App 协议源导出，见 quanquan 仓库），官网只链接不另写。
-- **部署**：现有域名根路径（`https://www.monster-ovo.cn/`），`/web/`、`/api/`、`/im`、`/legal/`、`/s/`、`/r/`、`/t/`、`/creator`、`/.well-known/` 继续由原来的服务处理。详见 [deploy/README.md](deploy/README.md)。
+- **部署**：现有域名根路径（`https://app.monster-ovo.cn/`），`/web/`、`/api/`、`/im`、`/legal/`、`/s/`、`/r/`、`/t/`、`/creator`、`/.well-known/` 继续由原来的服务处理。详见 [deploy/README.md](deploy/README.md)。
 - **备案**：App 备案已于 2026-10-26 确认通过，完整号为 `湘ICP备2026048999号-1A`。官网与网页版按用户要求统一使用网站备案号 `湘ICP备2026048999号-2`。没有网站 ICP 备案号时正式构建会被拦下，见 [docs/filing-plan.md](docs/filing-plan.md)。
 
 ## 常用命令
@@ -26,7 +26,7 @@ Node 版本见 `.node-version`（≥ 22.22）。
 | 变量 | 说明 |
 | --- | --- |
 | `SITE_ENV` | `production` / `preview` / `development`。只有 `production` 允许收录；`npm run build` 默认 `preview` |
-| `SITE_URL` | 站点根地址，默认 `https://www.monster-ovo.cn`。换域名时设置它，规范地址、站点地图、OG、JSON-LD 一起变 |
+| `SITE_URL` | 站点根地址，默认 `https://app.monster-ovo.cn`。换域名时设置它，规范地址、站点地图、OG、JSON-LD 一起变 |
 
 ## 内容在哪里改
 
@@ -84,7 +84,7 @@ docs/               运营手册、验收记录
 
 ## 上线前必须完成
 
-1. **网站 ICP 备案**：`www.monster-ovo.cn` 使用 `湘ICP备2026048999号-2`，官网 `company.yaml → filings.icp` 与网页版 `SITE_ICP_NUMBER` 已同步。
+1. **网站 ICP 备案**：官网页脚展示 `湘ICP备2026048999号-2`，官网 `company.yaml → filings.icp` 与网页版 `SITE_ICP_NUMBER` 已同步。
    App 使用 `湘ICP备2026048999号-1A`，不能填入网站字段。办理历史见 [docs/filing-plan.md](docs/filing-plan.md)。
 2. **公安联网备案**：按属地公安机关的要求办理（通常要求网站开通后 30 日内，填报指南见 quanquan 仓库 `docs/psb-filing/README.md`），
    取得后填 `filings.psb` 的 `text`（完整文字）与 `code`（14 位编号），页脚自动显示公安备案图标并链接到查询页；没填时正式发布检查只提醒。

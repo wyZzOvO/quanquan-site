@@ -2,7 +2,7 @@
 /**
  * 构建入口：类型检查 → 构建 → 产物检查；--production 时再跑正式发布检查（备案号、联系渠道、素材审核等）。
  *   node scripts/build.mjs                # 预览构建（noindex，robots 禁止抓取）
- *   node scripts/build.mjs --production   # 正式构建，SITE_URL 默认 https://www.monster-ovo.cn
+ *   node scripts/build.mjs --production   # 正式构建，SITE_URL 默认 https://app.monster-ovo.cn
  * 三个步骤使用同一个 SITE_ENV / SITE_URL。
  */
 import { spawnSync } from 'node:child_process'

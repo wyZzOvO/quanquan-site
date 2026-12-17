@@ -6,7 +6,7 @@
 # → 原子切换软链接 current → 只保留最近 DEPLOY_KEEP 个版本 → 记录发布日志 → 冒烟检查。
 # 静态文件，nginx 不用重载；首次接管根地址另外执行 ./deploy/install-nginx.sh。
 # 可用环境变量覆盖：DEPLOY_HOST（默认 ubuntu@62.234.35.78）、DEPLOY_SITE_ROOT（默认 /var/www/quanquan-site）、
-#   DEPLOY_KEEP（默认 5）、SITE_URL（默认 https://www.monster-ovo.cn）、DEPLOY_SKIP_SMOKE=1（首次发布时跳过冒烟检查）
+#   DEPLOY_KEEP（默认 5）、SITE_URL（默认 https://app.monster-ovo.cn）、DEPLOY_SKIP_SMOKE=1（首次发布时跳过冒烟检查）
 # 回滚：./deploy/rollback.sh
 set -euo pipefail
 

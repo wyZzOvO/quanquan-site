@@ -11,10 +11,10 @@ describe('anonymous website analytics', () => {
   })
 
   it('keeps only hostnames and validated campaign codes', () => {
-    assert.deepEqual(siteAttribution('?utm_source=xhs&utm_medium=social&utm_campaign=launch_1&phone=13800000000', 'https://example.com/search?q=private#token', 'www.monster-ovo.cn'), {
+    assert.deepEqual(siteAttribution('?utm_source=xhs&utm_medium=social&utm_campaign=launch_1&phone=13800000000', 'https://example.com/search?q=private#token', 'app.monster-ovo.cn'), {
       source: 'xhs', medium: 'social', campaign: 'launch_1', referrer: 'example.com',
     })
-    const bad = siteAttribution('?utm_source=13800000000&utm_medium=private%20text&utm_campaign=user@example.com', 'https://www.monster-ovo.cn/about/?secret=x', 'www.monster-ovo.cn')
+    const bad = siteAttribution('?utm_source=13800000000&utm_medium=private%20text&utm_campaign=user@example.com', 'https://app.monster-ovo.cn/about/?secret=x', 'app.monster-ovo.cn')
     assert.deepEqual(bad, { source: 'direct', medium: 'none', campaign: undefined, referrer: undefined })
     assert.equal(siteAttribution('', 'javascript:alert(1)', 'self').referrer, undefined)
     assert.equal(siteAttribution(`?utm_campaign=${'a'.repeat(49)}`, '', 'self').campaign, undefined)

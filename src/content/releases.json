@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "半拍",
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-17",
   "channels": [
     {
       "id": "ios-app-store",
@@ -40,6 +40,6 @@
   "allowedHosts": [
     "apps.apple.com",
     "testflight.apple.com",
-    "www.monster-ovo.cn"
+    "app.monster-ovo.cn"
   ]
 }

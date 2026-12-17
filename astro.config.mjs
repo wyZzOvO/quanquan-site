@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config'
 import { resolveSiteEnv } from './src/lib/env.ts'
 
 // 正式域名、环境由环境变量决定（见 README「环境变量」）：
-//   SITE_URL  正式站点根地址，不带结尾斜杠，默认 https://www.monster-ovo.cn
+//   SITE_URL  正式站点根地址，不带结尾斜杠，默认 https://app.monster-ovo.cn
 //   SITE_ENV  production | preview | development；只有 production 允许搜索引擎收录
 const env = resolveSiteEnv(process.env)
 

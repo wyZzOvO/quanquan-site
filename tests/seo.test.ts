@@ -7,7 +7,7 @@ import { sitemapEntries, staticPages } from '../src/lib/pages.ts'
 import { normalizeSiteUrl, resolveSiteEnv } from '../src/lib/env.ts'
 import { load } from './helpers.ts'
 
-const SITE = 'https://www.monster-ovo.cn'
+const SITE = 'https://app.monster-ovo.cn'
 
 function ctx(effective: boolean): JsonLdContext {
   const c = load()
@@ -97,10 +97,22 @@ test('站点地图只列可收录页面，lastmod 用内容日期', () => {
   assert.deepEqual([...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]), entries.map((entry) => entry.lastmod))
 })
 
+test('正式站与下载链接使用独立业务域，旧环境变量不能把域名改回去', () => {
+  const env = resolveSiteEnv({ SITE_ENV: 'production' })
+  assert.equal(env.siteUrl, SITE)
+  const hosts = load().releases.allowedHosts
+  assert.ok(hosts.includes(new URL(SITE).hostname))
+  for (const host of ['www.monster-ovo.cn', 'monster-ovo.cn']) {
+    assert.ok(!hosts.includes(host))
+    assert.throws(() => resolveSiteEnv({ SITE_ENV: 'production', SITE_URL: 'https://' + host }), /已停用/)
+  }
+  assert.throws(() => normalizeSiteUrl('https://WWW.MONSTER-OVO.CN./'), /已停用/)
+})
+
 test('站点地址：只接受 https 根地址；正式构建不能用本机地址', () => {
-  assert.equal(normalizeSiteUrl('https://www.monster-ovo.cn/'), SITE)
-  assert.throws(() => normalizeSiteUrl('http://www.monster-ovo.cn'))
-  assert.throws(() => normalizeSiteUrl('https://www.monster-ovo.cn/site/'))
+  assert.equal(normalizeSiteUrl('https://app.monster-ovo.cn/'), SITE)
+  assert.throws(() => normalizeSiteUrl('http://app.monster-ovo.cn'))
+  assert.throws(() => normalizeSiteUrl('https://app.monster-ovo.cn/site/'))
   assert.equal(resolveSiteEnv({}).name, 'development')
   assert.equal(resolveSiteEnv({ SITE_ENV: 'production' }).indexable, true)
   assert.throws(() => resolveSiteEnv({ SITE_ENV: 'production', SITE_URL: 'http://localhost:4321' }))

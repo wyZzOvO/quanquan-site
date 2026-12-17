@@ -9,13 +9,13 @@ export type SiteEnvName = 'production' | 'preview' | 'development'
 
 export interface SiteEnv {
   name: SiteEnvName
-  /** 站点根地址，不带结尾斜杠，例如 https://www.monster-ovo.cn */
+  /** 站点根地址，不带结尾斜杠，例如 https://app.monster-ovo.cn */
   siteUrl: string
   /** 只有正式站允许收录 */
   indexable: boolean
 }
 
-export const DEFAULT_SITE_URL = 'https://www.monster-ovo.cn'
+export const DEFAULT_SITE_URL = 'https://app.monster-ovo.cn'
 
 const NAMES: readonly SiteEnvName[] = ['production', 'preview', 'development']
 
@@ -45,6 +45,10 @@ export function normalizeSiteUrl(input: string): string {
     throw new Error(`SITE_URL 不是合法地址：${input}`)
   }
   const local = isLocalHost(url.hostname)
+  // 根域与 www 已交给其他站点，旧的构建环境变量不能再写进下载二维码或规范链接。
+  if (/^(?:www\.)?monster-ovo\.cn\.?$/.test(url.hostname)) {
+    throw new Error('SITE_URL 使用了已停用的业务入口，请使用 ' + DEFAULT_SITE_URL)
+  }
   if (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) {
     throw new Error(`SITE_URL 必须是 https 地址：${input}`)
   }

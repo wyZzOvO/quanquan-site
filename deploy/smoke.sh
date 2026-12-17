@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # 线上冒烟检查（需求文档 AC08、AC10、AC12、20.2）：官网页面与状态码、安全响应头，以及官网接管根地址后
 # 业务路由没有被吞掉（/web/、/api/、/legal/、/s/、/.well-known/、/im）。发布后、改 nginx 后都执行一次。
-#   ./deploy/smoke.sh                       # 默认 https://www.monster-ovo.cn
+#   ./deploy/smoke.sh                       # 默认 https://app.monster-ovo.cn
 #   SITE_URL=https://example.cn ./deploy/smoke.sh
 set -uo pipefail
 
-BASE="${SITE_URL:-https://www.monster-ovo.cn}"
+BASE="${SITE_URL:-https://app.monster-ovo.cn}"
 FAIL=0
 
 status() { curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$@"; }
@@ -49,7 +49,7 @@ contains '首页主标题' "$HOME_HTML" '找到合拍的人，一起玩'
 lacks '正式站不应 noindex' "$HOME_HTML" 'noindex'
 contains '首页 CSP' "$(header "$BASE/" content-security-policy)" "script-src 'self'"
 contains '首页禁用麦克风' "$(header "$BASE/" permissions-policy)" 'microphone=()'
-for p in /features/ /games/ /games/split-fiction/ /games/stardew-valley/ /games/terraria/ /games/monster-hunter/ /download/ /about/ /support/; do
+for p in /features/ /features/miniprogram/ /games/ /games/split-fiction/ /games/stardew-valley/ /games/stardew-valley/first-play/ /games/terraria/ /games/monster-hunter/ /download/ /about/ /support/; do
   check "$p" 200 "$(status "$BASE$p")"
 done
 check '无结尾斜杠 301' 301 "$(status "$BASE/games/terraria")"
