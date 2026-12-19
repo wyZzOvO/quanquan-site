@@ -17,10 +17,7 @@ interface Props {
 
 const { webHref, webLabel = '免安装逛网页版', align = 'start', tone = 'light' } = Astro.props
 const cta = primaryCta(content.releases)
-const defaultWeb = webEntryHref(content.releases)
-const web = webHref === undefined
-  ? (defaultWeb ? (defaultWeb.endsWith('/') ? `${defaultWeb}discover` : `${defaultWeb}/discover`) : null)
-  : webHref
+const web = webHref === undefined ? webEntryHref(content.releases) : webHref
 ---
 
 <div class:list={['actions', { center: align === 'center' }]}>

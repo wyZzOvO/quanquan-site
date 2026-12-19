@@ -211,6 +211,17 @@ for (const rel of htmlFiles) {
   }
 
   // ---- 链接 ----
+  if (content.releases.web.enabled && ['/', '/features/', '/games/', '/download/'].includes(route)) {
+    const web = content.releases.web.url
+    const selector = route === '/download/' ? '[data-platform="web"] a.btn, .fallback-cta a.btn' : '.actions a.btn-secondary'
+    const entries = root.querySelectorAll(selector)
+    if (!entries.length || entries.some((link) => link.getAttribute('href') !== web)) {
+      err(where, `免安装入口须与网页版主入口一致（${web}）`)
+    }
+    if (route === '/download/' && root.querySelector('[data-platform="web"] p a')?.getAttribute('href') !== web.replace(/\/?$/, '/') + 'login') {
+      err(where, '直接登录链接须指向网页版登录页')
+    }
+  }
   if (route === '/games/' && content.releases.web.enabled) {
     const webRoot = content.releases.web.url.replace(/\/?$/, '/')
     const delta = root.querySelector('#delta-force')

@@ -18,7 +18,7 @@ const page = staticPages(content).download
 const { releases, company, product } = content
 const summaries = platformSummaries(releases)
 const web = webEntryHref(releases)
-const webDiscover = web ? (web.endsWith('/') ? `${web}discover` : `${web}/discover`) : null
+const webLogin = web ? web.replace(/\/?$/, '/') + 'login' : null
 const downloadUrl = absoluteUrl(siteEnv.siteUrl, '/download/')
 const faqs = visibleFaqs.filter((f) => ['download', 'web', 'age'].includes(f.id))
 const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-muted', maintenance: 'badge-corn', unsupported: 'badge-muted' } as const
@@ -113,13 +113,13 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
                 </div>
               )
             })}
-            {s.status !== 'available' && webDiscover ? (
+            {s.status !== 'available' && web ? (
               <div class="fallback-cta">
-                <a class="btn btn-primary" href={webDiscover}>
-                  安卓免安装 · 先逛网页版
+                <a class="btn btn-primary" href={web}>
+                  免安装逛网页版
                 </a>
                 <p class="fallback">
-                  无需下载即可先看真实搭子，登录与 App 共用同一账号。
+                  可以先看同游搭子，再用 App 账号登录。
                 </p>
               </div>
             ) : null}
@@ -137,13 +137,13 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
         <div class="channel">
           <p class="text-2">{releases.web.enabled ? releases.web.note : '网页版暂未开放，开放后会在这里提供入口。'}</p>
           {
-            webDiscover ? (
-              <a class="btn btn-primary" href={webDiscover}>
-                免登录先逛网页版
+            web ? (
+              <a class="btn btn-primary" href={web}>
+                免安装逛网页版
               </a>
             ) : null
           }
-          {web ? <p class="text-2 small">适用于安卓手机、iPhone 和电脑浏览器，支持先逛搭子墙再验证码登录（已有账号可<a href={web}>直接登录</a>）。</p> : null}
+          {webLogin ? <p class="text-2 small">手机和电脑都能先逛逛，已有账号可<a href={webLogin}>直接登录</a>。</p> : null}
         </div>
       </article>
     </div>
