@@ -27,11 +27,11 @@ export function staticPages(content: SiteContent): Record<StaticPage['key'], Sta
       name: '半拍',
       title: '半拍官网 - 游戏找搭子与网页版开黑',
       description:
-        '半拍是游戏组队与找搭子应用，支持星露谷、三角洲、金铲铲等热门联机游戏。iPhone 可下载 App，安卓与电脑免安装直接用网页版找同频搭子、组队开麦。',
+        '半拍是游戏组队与找搭子应用，支持星露谷、三角洲、金铲铲等热门联机游戏。iPhone、Android 均可下载 App，电脑也可免安装直接用网页版找同频搭子、组队开麦。',
       keywords: ['半拍', '半拍网页版', '游戏搭子', '星露谷找农友', '三角洲行动组队', '金铲铲搭子', '游戏约玩', '语音开黑'],
       ogImage: '/og/home.jpg',
       ogImageAlt: '半拍：找到合拍的人，一起玩',
-      updatedAt: '2026-12-14',
+      updatedAt: '2026-12-20',
     },
     features: {
       key: 'features',
@@ -74,11 +74,11 @@ export function staticPages(content: SiteContent): Record<StaticPage['key'], Sta
       name: '下载',
       title: '半拍官方下载与网页版入口（iPhone / 安卓 / 电脑）',
       description:
-        '获取半拍 iPhone 版，或安卓与电脑免安装直接进入半拍网页版找搭子、约局开麦，与 App 账号互通。',
+        '获取半拍 iPhone（App Store）与 Android（应用宝、OPPO 软件商店）官方 App，或免安装直接进入半拍网页版找搭子、约局开麦，与 App 账号互通。',
       keywords: ['半拍下载', '半拍官方下载', '半拍网页版', '半拍安卓'],
       ogImage: '/og/download.jpg',
       ogImageAlt: '半拍官方下载与获取方式',
-      updatedAt: '2026-12-13',
+      updatedAt: '2026-12-20',
     },
     about: {
       key: 'about',
