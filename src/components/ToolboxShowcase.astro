@@ -1,0 +1,554 @@
+---
+/**
+ * 随身游戏工具箱 Bento 秀场（深邃黑舞台）：
+ * 展示 6 大已上线游戏专属工具台 + 下一站「怪物猎人狩猎工具箱（筹备中）」+ 3 项通用搭子工坊。
+ * 严格零内联样式、扁平卡片交互、窄屏多列紧凑指标与功能胶囊布局。
+ */
+import { content } from '../lib/content.ts'
+import { webEntryHref } from '../lib/entries.ts'
+import { GAME_TOOLBOXES, UNIVERSAL_TOOLS, UPCOMING_MH_TOOLBOX } from '../lib/toolboxes.ts'
+
+interface Props {
+  id?: string
+  headingLevel?: 'h2' | 'h3'
+  eyebrow?: string
+  title?: string
+  lede?: string
+}
+
+const {
+  id = 'tools',
+  headingLevel = 'h2',
+  eyebrow = '随身游戏工具箱 · 免登录即查',
+  title = '不组队，也每天想打开半拍。',
+  lede = '进图查密码不用翻十几个帖子，种田不用手抄维基，打瓦开铲不用切屏算糊涂账——6 款热门游戏深度工具台 + 通用搭子工坊，手机 App 与电脑副屏数据全同步。',
+} = Astro.props
+
+const webBase = webEntryHref(content.releases)?.replace(/\/?$/, '/') ?? null
+const Heading = headingLevel
+const CardHeading = headingLevel === 'h2' ? 'h3' : 'h4'
+---
+
+<section class="section bg-dark tools-stage" id={id}>
+  <div class="container">
+    <div class="tools-head center" data-reveal>
+      <p class="eyebrow">{eyebrow}</p>
+      <Heading class="headline-section tools-headline">{title}</Heading>
+      <p class="lede tools-lede">{lede}</p>
+      <ul class="tools-metrics" aria-label="工具箱概览">
+        <li>
+          <strong>6 款</strong>
+          <span>专属工具台</span>
+        </li>
+        <li>
+          <strong>免登录</strong>
+          <span>打开直接查</span>
+        </li>
+        <li>
+          <strong>下一站</strong>
+          <span>怪猎筹备中</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="toolbox-grid">
+      {
+        GAME_TOOLBOXES.map((box, index) => {
+          const href = webBase ? `${webBase}${box.webSubpath}` : null
+          return (
+            <article class:list={['tb-card', `accent-${box.accent}`]} data-reveal={String((index % 3) + 1)}>
+              <div class="tb-top">
+                <span class="tb-game">{box.gameName}</span>
+                <span class="tb-badge">{box.badge}</span>
+              </div>
+              <CardHeading class="tb-title">{box.toolName}</CardHeading>
+              <p class="tb-tagline">{box.tagline}</p>
+              <p class="tb-summary">{box.summary}</p>
+              <ul class="tb-features">
+                {box.features.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
+              <div class="tb-foot">
+                {href ? (
+                  <a class="tb-link" href={href}>
+                    免登录直接用 <span class="chev" aria-hidden="true">›</span>
+                  </a>
+                ) : (
+                  <a class="tb-link" href="/download/">
+                    下载半拍体验 <span class="chev" aria-hidden="true">›</span>
+                  </a>
+                )}
+                {box.gameSlug ? (
+                  <a class="tb-sublink" href={`/games/${box.gameSlug}/`}>
+                    组队攻略
+                  </a>
+                ) : null}
+              </div>
+            </article>
+          )
+        })
+      }
+    </div>
+
+    <!-- 下一站剧透：怪物猎人狩猎工具箱（诚实标注筹备中，绝不冒充已上线） -->
+    <article class="upcoming-card" data-reveal>
+      <div class="upcoming-copy">
+        <div class="upcoming-tags">
+          <span class="upcoming-pill">{UPCOMING_MH_TOOLBOX.statusLabel}</span>
+          <span class="upcoming-game">{UPCOMING_MH_TOOLBOX.gameName}</span>
+        </div>
+        <CardHeading class="upcoming-title">{UPCOMING_MH_TOOLBOX.headline}</CardHeading>
+        <p class="upcoming-desc">{UPCOMING_MH_TOOLBOX.summary}</p>
+      </div>
+      <div class="upcoming-side">
+        <ul class="upcoming-points">
+          {UPCOMING_MH_TOOLBOX.plannedHighlights.map((item) => <li>{item}</li>)}
+        </ul>
+        <a class="link-more upcoming-link" href={`/games/${UPCOMING_MH_TOOLBOX.gameSlug}/`}>
+          先看怪物猎人找猎友页 <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- 通用搭子工坊 -->
+    <div class="workshop-wrap" data-reveal>
+      <div class="workshop-head">
+        <CardHeading class="workshop-title">通用搭子工坊 · 全 49 款游戏都能玩</CardHeading>
+        {
+          webBase ? (
+            <a class="workshop-all" href={`${webBase}tools?view=all`}>
+              逛全部工具台 <span class="chev" aria-hidden="true">›</span>
+            </a>
+          ) : null
+        }
+      </div>
+      <div class="workshop-grid">
+        {
+          UNIVERSAL_TOOLS.map((tool) => {
+            const href = webBase ? `${webBase}${tool.webSubpath}` : '/download/'
+            return (
+              <a class="ws-card" href={href}>
+                <span class="ws-badge">{tool.badge}</span>
+                <strong class="ws-name">{tool.title}</strong>
+                <span class="ws-desc">{tool.desc}</span>
+              </a>
+            )
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tools-stage {
+    background:
+      radial-gradient(62% 32% at 50% 0%, rgba(41, 151, 255, 0.16), transparent 72%),
+      #000000;
+  }
+
+  .tools-head {
+    max-width: 780px;
+    margin-inline: auto;
+  }
+
+  .tools-headline {
+    background: linear-gradient(180deg, #ffffff 0%, #b4b4bc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tools-lede {
+    max-width: 38em;
+    margin: 18px auto 0;
+  }
+
+  /* 3 列核心速览：哪怕 320px 窄屏也稳稳保持 3 列紧凑节奏 */
+  .tools-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 580px;
+    margin: 28px auto 0;
+    list-style: none;
+  }
+
+  .tools-metrics li {
+    padding: 13px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    background: #141416;
+  }
+
+  .tools-metrics strong {
+    display: block;
+    color: #ffffff;
+    font-size: clamp(17px, 2.6vw, 22px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .tools-metrics span {
+    display: block;
+    margin-top: 3px;
+    color: #a1a1a6;
+    font-size: clamp(11.5px, 1.5vw, 13px);
+    line-height: 1.35;
+  }
+
+  /* 6 大专属工具台 Bento 网格 */
+  .toolbox-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 44px;
+  }
+
+  @media (min-width: 640px) {
+    .toolbox-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .toolbox-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  .tb-card {
+    --tb-accent: #2997ff;
+    --tb-tint: rgba(41, 151, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 26px;
+    background: #141416;
+    transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+  }
+
+  .tb-card:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #19191c;
+  }
+
+  .accent-mint {
+    --tb-accent: #38d996;
+    --tb-tint: rgba(56, 217, 150, 0.14);
+  }
+
+  .accent-amber {
+    --tb-accent: #f5b95b;
+    --tb-tint: rgba(245, 185, 91, 0.15);
+  }
+
+  .accent-crimson {
+    --tb-accent: #ff6b78;
+    --tb-tint: rgba(255, 107, 120, 0.14);
+  }
+
+  .accent-gold {
+    --tb-accent: #f4d03f;
+    --tb-tint: rgba(244, 208, 63, 0.14);
+  }
+
+  .accent-cobalt {
+    --tb-accent: #5cb0ff;
+    --tb-tint: rgba(92, 176, 255, 0.15);
+  }
+
+  .accent-emerald {
+    --tb-accent: #6ce07c;
+    --tb-tint: rgba(108, 224, 124, 0.14);
+  }
+
+  .tb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .tb-game {
+    color: #d2d2d7;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .tb-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--tb-tint);
+    color: var(--tb-accent);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .tb-title {
+    margin-top: 10px;
+    color: #f5f5f7;
+    font-size: clamp(22px, 2.2vw, 25px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .tb-tagline {
+    margin-top: 6px;
+    color: var(--tb-accent);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .tb-summary {
+    margin-top: 10px;
+    color: #a1a1a6;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  /* 2 列微胶囊：全屏宽保持紧凑两列，不堆长条 */
+  .tb-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 16px;
+    list-style: none;
+  }
+
+  .tb-features li {
+    padding: 6px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #e5e5ea;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .tb-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+  }
+
+  .tb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 36px;
+    color: var(--tb-accent);
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .tb-link:hover {
+    text-decoration: underline;
+  }
+
+  .tb-sublink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: #a1a1a6;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .tb-sublink:hover {
+    color: #f5f5f7;
+  }
+
+  /* 下一站：怪物猎人狩猎工具箱预告卡 */
+  .upcoming-card {
+    margin-top: 20px;
+    padding: 26px 24px;
+    border: 1px solid rgba(245, 185, 91, 0.34);
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(245, 185, 91, 0.13), rgba(20, 20, 22, 0.96) 56%);
+    display: grid;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @media (min-width: 834px) {
+    .upcoming-card {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      padding: 32px 36px;
+      gap: 32px;
+    }
+  }
+
+  .upcoming-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .upcoming-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(245, 185, 91, 0.22);
+    color: #ffd082;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .upcoming-game {
+    color: #d2d2d7;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .upcoming-title {
+    margin-top: 10px;
+    color: #ffffff;
+    font-size: clamp(21px, 2.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+  }
+
+  .upcoming-desc {
+    margin-top: 10px;
+    color: #c7c7cc;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .upcoming-side {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+
+  .upcoming-points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    list-style: none;
+  }
+
+  @media (min-width: 834px) {
+    .upcoming-points {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .upcoming-points li {
+    padding: 9px 11px;
+    border: 1px solid rgba(245, 185, 91, 0.22);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #f5f5f7;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .upcoming-link {
+    color: #ffd082;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  /* 通用搭子工坊 */
+  .workshop-wrap {
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 26px;
+    background: #141416;
+  }
+
+  @media (min-width: 734px) {
+    .workshop-wrap {
+      padding: 28px 32px;
+    }
+  }
+
+  .workshop-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+
+  .workshop-title {
+    color: #f5f5f7;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .workshop-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 36px;
+    color: var(--accent-on-dark);
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .workshop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .ws-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    background: #1c1c1f;
+    color: #f5f5f7;
+    text-decoration: none;
+    transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+  }
+
+  .ws-card:hover {
+    border-color: rgba(41, 151, 255, 0.5);
+    background: #222226;
+    text-decoration: none;
+  }
+
+  .ws-badge {
+    align-self: flex-start;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(41, 151, 255, 0.16);
+    color: #6cb8ff;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .ws-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .ws-desc {
+    color: #a1a1a6;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+</style>

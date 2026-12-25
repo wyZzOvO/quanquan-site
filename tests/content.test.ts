@@ -20,11 +20,11 @@ test('当前内容可以通过校验', () => {
   assert.equal(c.company.legalName, '长沙半亩晴空信息科技有限公司')
   assert.deepEqual(
     c.publishedGames.map((g) => g.slug),
-    ['stardew-valley', 'terraria', 'monster-hunter', 'split-fiction'],
+    ['delta-force', 'valorant', 'stardew-valley', 'terraria', 'monster-hunter', 'split-fiction'],
   )
   assert.deepEqual(
     c.publishedGames.filter((g) => g.tier === 'primary').map((g) => g.slug),
-    ['stardew-valley', 'terraria', 'monster-hunter'],
+    ['delta-force', 'valorant', 'stardew-valley'],
   )
   // 当前四个专题中的作品都已接入；实际平台范围由各专题说明。
   const planned = c.games.flatMap((g) => g.titles.filter((t) => t.supportStatus === 'planned').map((t) => t.code))

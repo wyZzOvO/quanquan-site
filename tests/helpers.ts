@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { loadContent, type SiteContent } from '../src/lib/loadContent.ts'
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-export const TODAY = '2026-11-20'
+export const TODAY = '2026-12-24'
 
 /** 读取真实的 src/content 文件（测试里可以覆盖其中几个） */
 export function contentFiles(): Record<string, string> {

@@ -4,8 +4,8 @@ siteName: 半拍
 # 搜索平台的站点验证码（在百度搜索资源平台、Google Search Console、Bing Webmaster Tools 等后台获取，不是密钥）。
 # 拿到后填在这里，页面 <head> 会输出对应的 meta 标签；没有就保持 null。
 verification:
-  baidu: null
-  google: null
+  baidu: codeva-sMiDFyp2Bb
+  google: LK5czA7nxsfTXCfIXlES8a4cRC2H_jLs6kP97-7k5c8
   bing: null
   so360: null
   sogou: null

@@ -16,6 +16,7 @@ import { gameOgImage, gamePath, staticPages } from '../../../lib/pages.ts'
 import { webGameHref } from '../../../lib/entries.ts'
 import { formatDateZh } from '../../../lib/format.ts'
 import { withBreaks } from '../../../lib/links.ts'
+import { TOOLBOX_BY_SLUG, UNIVERSAL_TOOLS, UPCOMING_MH_TOOLBOX } from '../../../lib/toolboxes.ts'
 import type { GamePage } from '../../../lib/schema.ts'
 
 export function getStaticPaths() {
@@ -31,7 +32,11 @@ const { releases, publishedGames } = content
 const gamesPage = staticPages(content).games
 const openTitles = game.titles.filter((t) => t.supportStatus === 'open')
 const primaryTitle = openTitles[0]!
+const webBase = releases.web.enabled ? releases.web.url.replace(/\/?$/, '/') : null
 const webHref = webGameHref(releases, primaryTitle.code, gameCodeWhitelist)
+const toolbox = TOOLBOX_BY_SLUG.get(game.slug) ?? null
+const isMonsterHunter = game.slug === 'monster-hunter'
+const quizTool = UNIVERSAL_TOOLS[0]!
 const related = game.related.map((slug) => publishedGames.find((g) => g.slug === slug)).filter((g): g is GamePage => !!g)
 const multiTitle = game.titles.length > 1
 ---
@@ -76,6 +81,83 @@ const multiTitle = game.titles.length > 1
         </div>
       </div>
     </header>
+
+    {
+      toolbox ? (
+        <section class="section-tight bg-dark game-toolbox" aria-labelledby="game-tool-title">
+          <div class="container tool-banner">
+            <div class="tool-banner-copy" data-reveal>
+              <p class="tool-kicker">半拍内置随身工具 · 免登录即查</p>
+              <h2 class="headline-card tool-banner-title" id="game-tool-title">
+                {game.displayName} · {toolbox.toolName}
+              </h2>
+              <p class="tool-banner-lead">{toolbox.tagline}——{toolbox.summary}</p>
+              <div class="tool-banner-actions">
+                {webBase ? (
+                  <a class="btn btn-primary" href={`${webBase}${toolbox.webSubpath}`}>
+                    免登录打开 {toolbox.toolName}
+                  </a>
+                ) : null}
+                <a class="link-more" href="/features/#tools">
+                  查看全部 6 大工具箱 <span class="chev" aria-hidden="true">›</span>
+                </a>
+              </div>
+            </div>
+            <ul class="tool-banner-grid" data-reveal="1">
+              {toolbox.features.map((feat) => <li>{feat}</li>)}
+            </ul>
+          </div>
+        </section>
+      ) : isMonsterHunter ? (
+        <section class="section-tight bg-dark game-toolbox mh-upcoming" aria-labelledby="game-tool-title">
+          <div class="container tool-banner">
+            <div class="tool-banner-copy" data-reveal>
+              <p class="tool-kicker mh-kicker">{UPCOMING_MH_TOOLBOX.statusLabel}</p>
+              <h2 class="headline-card tool-banner-title" id="game-tool-title">
+                {UPCOMING_MH_TOOLBOX.headline}
+              </h2>
+              <p class="tool-banner-lead">{UPCOMING_MH_TOOLBOX.summary}</p>
+              <div class="tool-banner-actions">
+                <a class="link-more mh-more" href="/features/#tools">
+                  先逛已上线的 6 大游戏工具箱 <span class="chev" aria-hidden="true">›</span>
+                </a>
+              </div>
+            </div>
+            <ul class="tool-banner-grid mh-grid" data-reveal="1">
+              {UPCOMING_MH_TOOLBOX.plannedHighlights.map((feat) => <li>{feat}</li>)}
+            </ul>
+          </div>
+        </section>
+      ) : (
+        <section class="section-tight bg-dark game-toolbox" aria-labelledby="game-tool-title">
+          <div class="container tool-banner">
+            <div class="tool-banner-copy" data-reveal>
+              <p class="tool-kicker">通用搭子工坊 · 免登录速测</p>
+              <h2 class="headline-card tool-banner-title" id="game-tool-title">
+                先测 30 秒搭子人格，再找陪你通关的人
+              </h2>
+              <p class="tool-banner-lead">{quizTool.desc}</p>
+              <div class="tool-banner-actions">
+                {webBase ? (
+                  <a class="btn btn-primary" href={`${webBase}${quizTool.webSubpath}`}>
+                    立刻测搭子人格
+                  </a>
+                ) : null}
+                <a class="link-more" href="/features/#tools">
+                  逛逛全部工具箱 <span class="chev" aria-hidden="true">›</span>
+                </a>
+              </div>
+            </div>
+            <ul class="tool-banner-grid" data-reveal="1">
+              <li>30 秒搭子人格鉴定</li>
+              <li>掌机卡带风 3:4 报告图</li>
+              <li>6 维开黑雷达图</li>
+              <li>找搭子长图制图</li>
+            </ul>
+          </div>
+        </section>
+      )
+    }
 
     <section class="section bg-alt" aria-labelledby="scenes-title">
       <div class="container">
@@ -603,5 +685,88 @@ const multiTitle = game.titles.length > 1
 
   .cta-title {
     margin-bottom: 24px;
+  }
+
+  .game-toolbox {
+    background:
+      radial-gradient(55% 65% at 85% 20%, rgba(41, 151, 255, 0.16), transparent 72%),
+      #000000;
+  }
+
+  .mh-upcoming {
+    background:
+      radial-gradient(55% 65% at 85% 20%, rgba(245, 185, 91, 0.18), transparent 72%),
+      #000000;
+  }
+
+  .tool-banner {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .tool-banner {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+    }
+  }
+
+  .tool-kicker {
+    color: var(--accent-on-dark);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .mh-kicker,
+  .mh-more {
+    color: #ffd082;
+  }
+
+  .tool-banner-title {
+    margin-top: 8px;
+    color: #ffffff;
+  }
+
+  .tool-banner-lead {
+    margin-top: 10px;
+    color: #c7c7cc;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  .tool-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    margin-top: 20px;
+  }
+
+  .tool-banner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    list-style: none;
+  }
+
+  .tool-banner-grid li {
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: #161618;
+    color: #f5f5f7;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .mh-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mh-grid li {
+    border-color: rgba(245, 185, 91, 0.28);
   }
 </style>

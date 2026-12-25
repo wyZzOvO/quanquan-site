@@ -1,7 +1,7 @@
 ---
 /**
- * 游戏总览（Apple 编辑画廊 + 5 大类 Bento 目录）：
- * 保留星露谷物语、泰拉瑞亚、怪物猎人、双影奇境专题卡、49 款游戏分类直达与 DeltaRecruitment 合规组件。
+ * 游戏总览（Apple 编辑画廊 + 专属工具箱直达 + 5 大类 49 款游戏目录）：
+ * 保留六大专题卡、专属工具箱直达、49 款游戏分类直达与 DeltaRecruitment 合规组件。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import GameCard from '../../components/GameCard.astro'
@@ -9,9 +9,12 @@ import DeltaRecruitment from '../../components/DeltaRecruitment.astro'
 import CtaGroup from '../../components/CtaGroup.astro'
 import { content } from '../../lib/content.ts'
 import { staticPages } from '../../lib/pages.ts'
+import { webEntryHref } from '../../lib/entries.ts'
+import { GAME_TOOLBOXES, TOOLBOX_BY_CODE, UPCOMING_MH_TOOLBOX } from '../../lib/toolboxes.ts'
 
 const page = staticPages(content).games
-const { publishedGames } = content
+const { publishedGames, releases } = content
+const webBase = webEntryHref(releases)?.replace(/\/?$/, '/') ?? null
 const featuredGames = [
   ...publishedGames.filter((g) => g.tier === 'primary'),
   ...publishedGames.filter((g) => g.tier !== 'primary'),
@@ -19,7 +22,7 @@ const featuredGames = [
 const extraGameGroups = [
   {
     category: '战术射击与摸金撤离',
-    subtitle: '严格区分国服/国际服与手搓/模拟器池，提前对齐地图、战备与舔包规矩。',
+    subtitle: '严格区分国服 / 国际服与 PC / 手游池，提前对齐地图、跑刀猛攻与开麦习惯。',
     games: [
       { code: 'valorant', name: '无畏契约' },
       { code: 'valorant_mobile', name: '无畏契约：源能行动' },
@@ -37,7 +40,7 @@ const extraGameGroups = [
   },
   {
     category: '竞技对战与 MOBA',
-    subtitle: 'QQ/微信与大区严格隔离，分路互补、拒绝压力怪，一键约排位或娱乐局。',
+    subtitle: 'QQ / 微信与大区严格隔离，分路互补、拒绝压力怪，一键约排位或娱乐局。',
     games: [
       { code: 'honor_of_kings', name: '王者荣耀' },
       { code: 'league_of_legends', name: '英雄联盟' },
@@ -69,7 +72,7 @@ const extraGameGroups = [
   },
   {
     category: 'MMO 与合作冒险',
-    subtitle: '按大区、MT/ST/奶/输出职能与开荒进度精准补坑，告别野队坐牢。',
+    subtitle: '按大区、MT / ST / 奶 / 输出职能与开荒进度精准补坑，告别野队坐牢。',
     games: [
       { code: 'where_winds_meet', name: '燕云十六声' },
       { code: 'justice_mobile', name: '逆水寒手游' },
@@ -82,7 +85,7 @@ const extraGameGroups = [
   },
   {
     category: '沙盒联机与硬核生存',
-    subtitle: '原版/模组与版本分支硬隔离，清晰分工建家、挖矿与长期联机档。',
+    subtitle: '原版 / 模组与版本分支硬隔离，清晰分工建家、挖矿与长期联机档。',
     games: [
       { code: 'core_keeper', name: '护核纪元' },
       { code: 'barotrauma', name: '潜渊症' },
@@ -113,16 +116,48 @@ const extraGameGroups = [
 >
   <section class="intro">
     <div class="container-text center">
-      <p class="eyebrow">支持游戏</p>
-      <h1 class="headline-page">喜欢的游戏，找人一起玩。</h1>
+      <p class="eyebrow">支持游戏与工具箱</p>
+      <h1 class="headline-page">喜欢的游戏，<wbr />查工具找搭子一站齐活。</h1>
       <p class="lede intro-lede">
-        已全面覆盖 49 款热门联机游戏，一游一策。先选游戏，再把平台、时间、进度和玩法约定说清楚。
+        49 款热门联机游戏一游一策、严守端服分池；三角洲、星露谷、无畏契约、金铲铲、和平精英与泰拉瑞亚更配有全套免登录工具箱，怪物猎人工具箱也在紧锣密鼓筹备中！
       </p>
     </div>
   </section>
 
+  <!-- 6 大专属工具箱快速直达条 -->
   <section class="section-tight bg-alt">
     <div class="container">
+      <div class="tools-strip" data-reveal>
+        <div class="tools-strip-head">
+          <div>
+            <p class="eyebrow">免登录即查</p>
+            <h2 class="headline-card">6 大游戏专属工具箱直达</h2>
+          </div>
+          <a class="link-more" href="/features/#tools">
+            看完整工具介绍 <span class="chev" aria-hidden="true">›</span>
+          </a>
+        </div>
+        <div class="tools-strip-grid">
+          {
+            GAME_TOOLBOXES.map((box) => {
+              const href = webBase ? `${webBase}${box.webSubpath}` : '/download/'
+              return (
+                <a class="strip-tile" href={href}>
+                  <span class="strip-game">{box.gameName}</span>
+                  <strong class="strip-name">{box.toolName}</strong>
+                  <span class="strip-tag">{box.badge}</span>
+                </a>
+              )
+            })
+          }
+          <a class="strip-tile strip-upcoming" href={`/games/${UPCOMING_MH_TOOLBOX.gameSlug}/`}>
+            <span class="strip-game">怪物猎人系列</span>
+            <strong class="strip-name">{UPCOMING_MH_TOOLBOX.toolName}</strong>
+            <span class="strip-tag strip-tag-warm">{UPCOMING_MH_TOOLBOX.statusLabel}</span>
+          </a>
+        </div>
+      </div>
+
       <h2 class="visually-hidden">精选专题游戏</h2>
       <div class="grid">
         {featuredGames.map((g) => <GameCard game={g} size="large" showPlatforms />)}
@@ -131,9 +166,9 @@ const extraGameGroups = [
       <div class="catalog-section" data-reveal>
         <div class="catalog-head">
           <p class="eyebrow">全部热门联机目录</p>
-          <h2 class="headline-section">一游一策，直达今晚车队。</h2>
+          <h2 class="headline-section">49 款游戏一游一策，直达今晚搭子。</h2>
           <p class="lede catalog-desc">
-            每款游戏均已接入平台/区服分池、极简 2–3 项首屏流程与开放开麦大厅，点击任意游戏可直接前往网页版查看今晚车队。
+            每款游戏都按真实联机习惯定制了端服分池与 2–3 项极简首屏流程；带「工具箱」标记的游戏还配有专属随身工具台，点一下就能免安装体验。
           </p>
         </div>
         <div class="catalog-groups">
@@ -145,9 +180,15 @@ const extraGameGroups = [
               </div>
               <p class="catalog-group-sub">{group.subtitle}</p>
               <div class="catalog-pills">
-                {group.games.map((item) => (
-                  <a class="catalog-pill" href={`/web/tonight?game=${item.code}`}>{item.name}</a>
-                ))}
+                {group.games.map((item) => {
+                  const hasTool = TOOLBOX_BY_CODE.has(item.code)
+                  return (
+                    <a class:list={['catalog-pill', { 'has-tool': hasTool }]} href={`/web/tonight?game=${item.code}`}>
+                      <span>{item.name}</span>
+                      {hasTool ? <span class="pill-mark">工具箱</span> : null}
+                    </a>
+                  )
+                })}
               </div>
             </section>
           ))}
@@ -185,6 +226,117 @@ const extraGameGroups = [
 
   .intro-lede {
     margin-top: 18px;
+  }
+
+  .tools-strip {
+    margin-bottom: 44px;
+    padding: 24px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-card);
+    background: var(--bg);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (min-width: 734px) {
+    .tools-strip {
+      padding: 28px 32px;
+    }
+  }
+
+  .tools-strip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+
+  .tools-strip-head .eyebrow {
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+
+  /* 窄屏保持 2 列紧凑网格，桌面自动铺展 */
+  .tools-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  @media (min-width: 734px) {
+    .tools-strip-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .tools-strip-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .strip-upcoming {
+      grid-column: span 2;
+    }
+  }
+
+  .strip-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 15px;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    background: var(--bg-alt);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+  }
+
+  .strip-tile:hover {
+    border-color: var(--accent);
+    background: var(--bg);
+    text-decoration: none;
+  }
+
+  .strip-upcoming {
+    border-color: rgba(217, 130, 0, 0.28);
+    background: #fffbeb;
+  }
+
+  .strip-upcoming:hover {
+    border-color: #d98200;
+    background: #fff7d6;
+  }
+
+  .strip-game {
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .strip-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+  }
+
+  .strip-tag {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .strip-tag-warm {
+    background: rgba(217, 130, 0, 0.16);
+    color: #8f5600;
   }
 
   .grid {
@@ -277,6 +429,7 @@ const extraGameGroups = [
   .catalog-pill {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     padding: 7px 14px;
     border: 1px solid var(--line-soft);
     border-radius: 999px;
@@ -291,11 +444,30 @@ const extraGameGroups = [
       color 180ms var(--ease);
   }
 
+  .catalog-pill.has-tool {
+    border-color: rgba(0, 113, 227, 0.28);
+    background: rgba(0, 113, 227, 0.06);
+  }
+
+  .pill-mark {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
   .catalog-pill:hover {
     background: var(--accent);
     border-color: var(--accent);
     color: #ffffff;
     text-decoration: none;
+  }
+
+  .catalog-pill:hover .pill-mark {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
   }
 
   .note-block {

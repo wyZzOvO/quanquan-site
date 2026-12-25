@@ -10,6 +10,9 @@ export const CONTENT_LINK_HOSTS: ReadonlySet<string> = new Set([
   'beian.mps.gov.cn',
   'www.gsxt.gov.cn',
   // 游戏官方
+  'df.qq.com',
+  'val.qq.com',
+  'playvalorant.com',
   'www.ea.com',
   'help.ea.com',
   'www.hazelight.se',

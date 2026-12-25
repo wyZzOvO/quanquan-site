@@ -1,12 +1,16 @@
 ---
 /**
- * 下载与获取（需求文档第 8 章、FR04、FR13）：全部渠道来自 releases.json；
- * 只有 available 的渠道给"下载 / 前往商店"，其他状态写明说明与替代途径。设备识别只做标注，不自动跳转、不自动下载。
+ * 半拍 App 官方获取与下载页（需求文档第 8 章、FR04、FR13）：
+ * 全部渠道来自 releases.json；展示最新 1.6.0 App 界面预览、App 专属体验、iPhone / Android / 电脑副屏入口、
+ * 微信「半拍拍」小程序衔接、扫码获取与官方来源核对。设备识别只做标注，不自动跳转、不自动下载。
  */
+import { Image } from 'astro:assets'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import Phone from '../../components/Phone.astro'
 import QrCode from '../../components/QrCode.astro'
 import CopyButton from '../../components/CopyButton.astro'
 import FaqList from '../../components/FaqList.astro'
+import mark from '../../assets/brand/mark.png'
 import { content, siteEnv, visibleFaqs } from '../../lib/content.ts'
 import { staticPages } from '../../lib/pages.ts'
 import { absoluteUrl } from '../../lib/seo.ts'
@@ -14,14 +18,37 @@ import { STATUS_LABELS, channelAction, formatBytes, platformSummaries } from '..
 import { webEntryHref } from '../../lib/entries.ts'
 import { formatDateZh } from '../../lib/format.ts'
 
-const page = staticPages(content).download
+const { download: page, miniprogram } = staticPages(content)
 const { releases, company, product } = content
 const summaries = platformSummaries(releases)
 const web = webEntryHref(releases)
 const webLogin = web ? web.replace(/\/?$/, '/') + 'login' : null
 const downloadUrl = absoluteUrl(siteEnv.siteUrl, '/download/')
-const faqs = visibleFaqs.filter((f) => ['download', 'web', 'age'].includes(f.id))
+const faqs = visibleFaqs.filter((f) => ['download', 'game-tools', 'web', 'age'].includes(f.id))
 const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-muted', maintenance: 'badge-corn', unsupported: 'badge-muted' } as const
+
+const appPerks = [
+  {
+    kicker: '6 大随身工具箱',
+    title: '等匹配也能随手翻攻略',
+    text: '打洲密码海报、星露谷读档体检、打瓦战术板、金铲铲开铲小抄、和平码库、泰拉冒险手册装进口袋，免登录直接查。',
+  },
+  {
+    kicker: '手机 × 电脑副屏',
+    title: '三端同一账号云同步',
+    text: '手机上收藏的改枪码、星露谷手账、皮肤心愿单与游戏名片，打开电脑副屏网页版自动同步，打游戏不用切屏。',
+  },
+  {
+    kicker: '开黑提醒不漏接',
+    title: '约好开打准点喊你',
+    text: '搭子私聊、车队人齐、固定队开麦都能及时收到手机提醒，一键直达队伍语音，不再错过今晚这局。',
+  },
+  {
+    kicker: '下一站打铁预告',
+    title: '怪物猎人工具箱筹备中',
+    text: '现在先用 App 按荒野 / 世界 / 崛起找固定猎友，下一步怪物猎人专属狩猎工具箱上线就能第一时间用上。',
+  },
+]
 ---
 
 <BaseLayout
@@ -38,130 +65,226 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
   }}
 >
   <section class="intro">
-    <div class="container-text center">
-      <p class="eyebrow">下载</p>
-      <h1 class="headline-page">获取{product.name}</h1>
-      <p class="lede intro-lede">在这里查看 iPhone 和 Android 版的当前获取方式。请只从本页列出的官方渠道获取{product.name}。</p>
-      <p class="device-hint" data-device-hint hidden></p>
-      <div class="wechat-hint" data-wechat-hint hidden>
-        <p>在微信或 QQ 里可能无法直接下载。请点右上角"···"，选择"在浏览器打开"；也可以复制本页网址，到浏览器里打开。</p>
-        <CopyButton value={downloadUrl} label="复制网址" />
+    <div class="container app-hero">
+      <div class="app-hero-copy">
+        <p class="app-badge-row">
+          <Image src={mark} alt="" width={28} height={28} densities={[2, 3]} loading="eager" class="app-mark" />
+          <span class="app-name">{product.name} App</span>
+          <span class="badge">iPhone · Android · 电脑副屏</span>
+        </p>
+        <h1 class="headline-page">把游戏工具箱和合拍搭子，<wbr />全装进口袋。</h1>
+        <p class="lede intro-lede">
+          手机 App 随时查工具、收开黑提醒、进队伍语音；电脑开游戏直接用网页版当副屏，同一账号数据互通。请只从本页官方渠道获取{product.name}。
+        </p>
+        <ul class="hero-pills" aria-label="App 核心亮点">
+          <li><strong>6 款</strong><span>游戏工具箱</span></li>
+          <li><strong>49 款</strong><span>联机找搭子</span></li>
+          <li><strong>免安装</strong><span>电脑副屏</span></li>
+        </ul>
+        <p class="device-hint" data-device-hint hidden></p>
+        <div class="wechat-hint" data-wechat-hint hidden>
+          <p>在微信或 QQ 里可能无法直接下载。请点右上角"···"，选择"在浏览器打开"；也可以复制本页网址，到浏览器里打开。</p>
+          <CopyButton value={downloadUrl} label="复制网址" />
+        </div>
+      </div>
+      <div class="app-hero-visual">
+        <Phone
+          screen="tools-spatula"
+          alt="半拍开铲小抄界面示意：金铲铲热门阵容、装备合成与一键抄码"
+          size="sm"
+          class="hero-back"
+        />
+        <Phone
+          screen="tools-hub"
+          alt="半拍游戏工具与搭子工坊界面示意：6 大热门游戏专属工具台与 30 秒人格鉴定"
+          size="md"
+          priority
+          class="hero-front"
+        />
+        <p class="illustration-note">界面示意，展示内容为演示数据</p>
       </div>
     </div>
   </section>
 
-  <section class="section-tight bg-alt">
-    <div class="container platforms">
-      {
-        summaries.map((s) => (
-          <article class="platform" data-platform={s.platform}>
-            <div class="platform-head">
-              <h2 class="headline-card">{s.label}</h2>
-              <span class:list={['badge', statusTone[s.status]]}>{STATUS_LABELS[s.status]}</span>
-              <span class="badge badge-corn suggested-badge" data-suggested-badge hidden>
-                你的设备
-              </span>
-            </div>
-            {s.channels.map((c) => {
-              const action = channelAction(c)
-              return (
-                <div class="channel">
-                  <h3 class="channel-name">{c.label}</h3>
-                  {action.label && action.href ? (
-                    <a class="btn btn-primary" href={action.href} data-analytics-download={c.id}>
-                      {action.label}
-                    </a>
-                  ) : null}
-                  {c.note ? <p class="text-2">{c.note}</p> : null}
-                  {c.betaScope ? <p class="text-2">测试范围：{c.betaScope}</p> : null}
-                  {c.version || c.releasedAt || c.requirement || c.apk ? (
-                    <dl class="specs">
-                      {c.version ? (
-                        <div>
-                          <dt>版本</dt>
-                          <dd>{c.version}</dd>
-                        </div>
-                      ) : null}
-                      {c.releasedAt ? (
-                        <div>
-                          <dt>发布日期</dt>
-                          <dd>{formatDateZh(c.releasedAt)}</dd>
-                        </div>
-                      ) : null}
-                      {c.requirement ? (
-                        <div>
-                          <dt>系统要求</dt>
-                          <dd>{c.requirement}</dd>
-                        </div>
-                      ) : null}
-                      {c.apk ? (
-                        <div>
-                          <dt>文件大小</dt>
-                          <dd>{formatBytes(c.apk.sizeBytes)}</dd>
-                        </div>
-                      ) : null}
-                      {c.apk ? (
-                        <div class="sha">
-                          <dt>SHA-256</dt>
-                          <dd>
-                            <code>{c.apk.sha256}</code>
-                          </dd>
-                        </div>
-                      ) : null}
-                    </dl>
-                  ) : null}
+  <section class="section-tight bg-alt" id="channels">
+    <div class="container">
+      <div class="channels-head">
+        <p class="eyebrow">官方获取渠道</p>
+        <h2 class="headline-section">选你顺手的那一端，立刻开玩。</h2>
+      </div>
+      <div class="platforms">
+        {
+          summaries.map((s) => (
+            <article class="platform" data-platform={s.platform}>
+              <div class="platform-head">
+                <h3 class="headline-card">{s.label}</h3>
+                <span class:list={['badge', statusTone[s.status]]}>{STATUS_LABELS[s.status]}</span>
+                <span class="badge badge-corn suggested-badge" data-suggested-badge hidden>
+                  你的设备
+                </span>
+              </div>
+              {s.channels.map((c) => {
+                const action = channelAction(c)
+                return (
+                  <div class="channel">
+                    <h4 class="channel-name">{c.label}</h4>
+                    {action.label && action.href ? (
+                      <a class="btn btn-primary" href={action.href} data-analytics-download={c.id}>
+                        {action.label}
+                      </a>
+                    ) : null}
+                    {c.note ? <p class="text-2">{c.note}</p> : null}
+                    {c.betaScope ? <p class="text-2">测试范围：{c.betaScope}</p> : null}
+                    {c.version || c.releasedAt || c.requirement || c.apk ? (
+                      <dl class="specs">
+                        {c.version ? (
+                          <div>
+                            <dt>版本</dt>
+                            <dd>{c.version}</dd>
+                          </div>
+                        ) : null}
+                        {c.releasedAt ? (
+                          <div>
+                            <dt>发布日期</dt>
+                            <dd>{formatDateZh(c.releasedAt)}</dd>
+                          </div>
+                        ) : null}
+                        {c.requirement ? (
+                          <div>
+                            <dt>系统要求</dt>
+                            <dd>{c.requirement}</dd>
+                          </div>
+                        ) : null}
+                        {c.apk ? (
+                          <div>
+                            <dt>文件大小</dt>
+                            <dd>{formatBytes(c.apk.sizeBytes)}</dd>
+                          </div>
+                        ) : null}
+                        {c.apk ? (
+                          <div class="sha">
+                            <dt>SHA-256</dt>
+                            <dd>
+                              <code>{c.apk.sha256}</code>
+                            </dd>
+                          </div>
+                        ) : null}
+                      </dl>
+                    ) : null}
+                  </div>
+                )
+              })}
+              {s.status !== 'available' && web ? (
+                <div class="fallback-cta">
+                  <a class="btn btn-primary" href={web}>
+                    免安装逛网页版
+                  </a>
+                  <p class="fallback">
+                    免安装就能直接翻 6 大游戏工具箱和今晚搭子，已有账号直接登录同步。
+                  </p>
                 </div>
-              )
-            })}
-            {s.status !== 'available' && web ? (
-              <div class="fallback-cta">
+              ) : null}
+            </article>
+          ))
+        }
+
+        <article class="platform" data-platform="web">
+          <div class="platform-head">
+            <h3 class="headline-card">电脑副屏 · 网页版</h3>
+            <span class:list={['badge', releases.web.enabled ? 'badge-success' : 'badge-muted']}>
+              {releases.web.enabled ? '已开放' : '暂未开放'}
+            </span>
+          </div>
+          <div class="channel">
+            <p class="text-2">{releases.web.enabled ? releases.web.note : '网页版暂未开放，开放后会在这里提供入口。'}</p>
+            {
+              web ? (
                 <a class="btn btn-primary" href={web}>
                   免安装逛网页版
                 </a>
-                <p class="fallback">
-                  可以先看同游搭子，再用 App 账号登录。
-                </p>
-              </div>
-            ) : null}
-          </article>
-        ))
-      }
+              ) : null
+            }
+            {webLogin ? <p class="text-2 small">手机和电脑都能先逛逛，已有账号可<a href={webLogin}>直接登录</a>。</p> : null}
+          </div>
+        </article>
+      </div>
 
-      <article class="platform" data-platform="web">
-        <div class="platform-head">
-          <h2 class="headline-card">网页版</h2>
-          <span class:list={['badge', releases.web.enabled ? 'badge-success' : 'badge-muted']}>
-            {releases.web.enabled ? '已开放' : '暂未开放'}
-          </span>
+      <aside class="mini-banner" data-reveal>
+        <div>
+          <p class="mini-kicker">微信里也能随手用</p>
+          <p class="mini-text">微信搜「<strong>半拍拍</strong>」小程序，和 App / 电脑网页版共用同一账号，群里约局顺手点开。</p>
         </div>
-        <div class="channel">
-          <p class="text-2">{releases.web.enabled ? releases.web.note : '网页版暂未开放，开放后会在这里提供入口。'}</p>
-          {
-            web ? (
-              <a class="btn btn-primary" href={web}>
-                免安装逛网页版
-              </a>
-            ) : null
-          }
-          {webLogin ? <p class="text-2 small">手机和电脑都能先逛逛，已有账号可<a href={webLogin}>直接登录</a>。</p> : null}
-        </div>
-      </article>
+        <a class="link-more" href={miniprogram.path}>
+          了解半拍拍小程序 <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </aside>
     </div>
   </section>
 
-  <section class="section-tight qr-section">
+  <!-- App 实机界面画廊与核心体验 -->
+  <section class="section app-showcase">
+    <div class="container">
+      <div class="center showcase-head" data-reveal>
+        <p class="eyebrow">App 内实景一览</p>
+        <h2 class="headline-section">装上半拍 App，单刷开黑都顺手。</h2>
+        <p class="lede">工具箱免登录直接翻，找搭子按端服严分池，手机和电脑副屏同一套进度。</p>
+      </div>
+
+      <div class="gallery-phones" data-reveal="1">
+        <figure class="gallery-item">
+          <Phone screen="tools-stardew" alt="星露谷 1.6 种田助手界面示意：读档、天气绿雨预测与荣誉墙" size="sm" />
+          <figcaption>星露谷 1.6 种田助手</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <Phone screen="tools-valorant" alt="打瓦工具箱界面示意：地图与战术板、特工选人、准星灵敏度与夜市皮肤" size="sm" />
+          <figcaption>无畏契约 · 打瓦工具箱</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <Phone screen="tools-terraria" alt="泰拉冒险手册界面示意：原版与灾厄 Mod、Steam 云存档与 Boss 路线" size="sm" />
+          <figcaption>泰拉瑞亚 · 冒险手册</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <Phone screen="buddy-quiz" alt="半拍 30 秒搭子人格鉴定界面示意：速测开黑人格标签" size="sm" />
+          <figcaption>30 秒搭子人格鉴定</figcaption>
+        </figure>
+      </div>
+      <p class="illustration-note">界面示意，展示内容为演示数据</p>
+
+      <ul class="perks-grid" data-reveal>
+        {
+          appPerks.map((item) => (
+            <li>
+              <p class="perk-kicker">{item.kicker}</p>
+              <h3 class="headline-small">{item.title}</h3>
+              <p class="text-2">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="center showcase-links">
+        <a class="link-more" href="/features/#tools">
+          浏览全部 6 大游戏工具箱 <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="link-more" href="/games/monster-hunter/">
+          看看怪物猎人工具箱预告 <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight bg-alt qr-section">
     <div class="container qr-wrap">
       <QrCode value={downloadUrl} label="本页网址的二维码" size={148} />
       <div>
-        <h2 class="headline-small">在手机上打开本页</h2>
-        <p class="text-2">用手机相机扫描二维码，或在手机浏览器里输入下面的网址。</p>
+        <h2 class="headline-small">用手机扫码打开本页</h2>
+        <p class="text-2">手机相机直接扫描二维码，或在手机浏览器里输入下面的官方网址。</p>
         <p class="url"><code>{downloadUrl}</code></p>
         <CopyButton value={downloadUrl} label="复制网址" />
       </div>
     </div>
   </section>
 
-  <section class="section bg-alt">
+  <section class="section">
     <div class="container-text">
       <h2 class="headline-section">核对下载来源</h2>
       <dl class="facts">
@@ -210,17 +333,116 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
 
 <style>
   .intro {
-    padding: 56px 0 40px;
+    padding: 44px 0 56px;
   }
 
   @media (min-width: 734px) {
     .intro {
-      padding: 88px 0 56px;
+      padding: 68px 0 72px;
     }
   }
 
+  .app-hero {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .app-hero {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 56px;
+    }
+  }
+
+  .app-badge-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-bottom: 14px;
+  }
+
+  .app-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+
+  .app-name {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
   .intro-lede {
-    margin-top: 18px;
+    margin-top: 16px;
+    max-width: 34em;
+  }
+
+  /* 3 列紧凑速览：窄屏保持 3 列 */
+  .hero-pills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 440px;
+    margin-top: 24px;
+    list-style: none;
+  }
+
+  .hero-pills li {
+    padding: 12px 10px;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    background: var(--bg-alt);
+    text-align: center;
+  }
+
+  .hero-pills strong {
+    display: block;
+    color: var(--text);
+    font-size: clamp(16px, 2.2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-pills span {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-2);
+    font-size: 12px;
+  }
+
+  .app-hero-visual {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: end;
+    justify-content: center;
+  }
+
+  .app-hero-visual :global(.hero-back) {
+    margin-right: -34px;
+    transform: translateY(-18px) rotate(-2.5deg);
+    opacity: 0.94;
+  }
+
+  .app-hero-visual :global(.hero-front) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-hero-visual .illustration-note {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 520px) {
+    .app-hero-visual {
+      grid-template-columns: auto;
+    }
+
+    .app-hero-visual :global(.hero-back) {
+      display: none;
+    }
   }
 
   .device-hint {
@@ -231,9 +453,9 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
 
   .wechat-hint {
     display: grid;
-    justify-items: center;
+    justify-items: start;
     gap: 10px;
-    margin-top: 22px;
+    margin-top: 20px;
     padding: 18px 20px;
     border: 1px solid rgba(217, 130, 0, 0.22);
     border-radius: var(--radius-small);
@@ -245,6 +467,10 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
   .wechat-hint[hidden],
   .device-hint[hidden] {
     display: none;
+  }
+
+  .channels-head {
+    margin-bottom: 28px;
   }
 
   .platforms {
@@ -281,7 +507,7 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
     margin-bottom: 16px;
   }
 
-  .platform-head h2 {
+  .platform-head h3 {
     margin-right: auto;
   }
 
@@ -346,6 +572,118 @@ const statusTone = { available: 'badge-success', beta: '', coming_soon: 'badge-m
     margin-top: 0;
     color: var(--text-2);
     font-size: 14px;
+  }
+
+  .mini-banner {
+    margin-top: 22px;
+    padding: 20px 24px;
+    border: 1px solid var(--line-soft);
+    border-radius: 20px;
+    background: var(--bg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+  }
+
+  .mini-kicker {
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .mini-text {
+    margin-top: 3px;
+    color: var(--text-2);
+    font-size: 15px;
+  }
+
+  .showcase-head .lede {
+    max-width: 34em;
+    margin: 14px auto 0;
+  }
+
+  /* 4 张新版 1.6.0 实机界面画廊：移动端 2 列紧凑，桌面 4 列平铺 */
+  .gallery-phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+    margin-top: 44px;
+    justify-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .gallery-phones {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  .gallery-item {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .gallery-item :global(.phone) {
+    --phone-w: min(210px, 41vw);
+  }
+
+  .gallery-item figcaption {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .perks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 44px;
+    list-style: none;
+  }
+
+  @media (max-width: 520px) {
+    .perks-grid {
+      gap: 10px;
+    }
+
+    .perks-grid li {
+      padding: 18px 14px;
+    }
+  }
+
+  .perks-grid li {
+    padding: 24px;
+    border: 1px solid var(--line-soft);
+    border-radius: 22px;
+    background: var(--bg-alt);
+  }
+
+  .perk-kicker {
+    color: var(--accent-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .perks-grid h3 {
+    margin: 6px 0 6px;
+  }
+
+  .perks-grid .text-2 {
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .showcase-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 28px;
+    margin-top: 28px;
   }
 
   .qr-section {

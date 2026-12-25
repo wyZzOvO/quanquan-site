@@ -1,7 +1,7 @@
 ---
 /**
- * 半拍产品首页（Apple Keynote 极简叙事 + Pro 深色 Bento 网格）：
- * 首屏三机舞台 → 49 款游戏与新能力深色 Bento 亮点 → 找队组队 → 找搭子 → 队伍语音黑舞台 → 游戏场景画廊 → 三步开始 → 运营主体。
+ * 半拍产品首页（Apple Keynote 极简叙事 + 随身游戏工具箱 Bento 秀场）：
+ * 首屏三机舞台 → 6 大游戏工具箱 & 怪物猎人预告深邃黑舞台 → 49 款游戏精准找队 → 游戏名片与搭子 → 跨端队伍语音 → 游戏场景画廊 → 三步上车 → 运营主体。
  */
 import { Image } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
@@ -10,6 +10,7 @@ import CtaGroup from '../components/CtaGroup.astro'
 import GameCard from '../components/GameCard.astro'
 import VoiceRoom from '../components/VoiceRoom.astro'
 import PartyCardDemo from '../components/PartyCardDemo.astro'
+import ToolboxShowcase from '../components/ToolboxShowcase.astro'
 import mark from '../assets/brand/mark.png'
 import { webEntryHref } from '../lib/entries.ts'
 import { content } from '../lib/content.ts'
@@ -23,21 +24,6 @@ const finderUrl = webBase ? webBase.replace(/\/?$/, '/') + 'party-finder' : null
 const featuredGames = [
   ...publishedGames.filter((g) => g.tier === 'primary'),
   ...publishedGames.filter((g) => g.tier !== 'primary'),
-]
-
-const featuredSpotlightGames = [
-  '无畏契约',
-  '暗区突围',
-  '星露谷物语',
-  '泰拉瑞亚',
-  '三角洲行动',
-  '王者荣耀',
-  '和平精英',
-  '英雄联盟',
-  '最终幻想 14',
-  '心动小镇',
-  '燕云十六声',
-  '斯普拉遁 3',
 ]
 ---
 
@@ -53,38 +39,48 @@ const featuredSpotlightGames = [
     dateModified: page.updatedAt,
   }}
 >
-  <!-- 1. Keynote 首屏：纯白画布 + 紧凑大标题 + 三机立体舞台 -->
+  <!-- 1. Keynote 首屏：纯白画布 + 活力主标题 + 三机立体舞台 -->
   <section class="hero">
     <div class="container center hero-copy">
       <p class="product-name">
         <Image src={mark} alt="" width={28} height={28} densities={[2, 3]} loading="eager" class="product-mark" />
         <span>{product.name}</span>
+        <span class="hero-tag">6 大游戏工具箱 · 49 款联机找搭子</span>
       </p>
-      <h1 class="headline-hero hero-title">找到合拍的人，一起玩</h1>
+      <h1 class="headline-hero hero-title">工具趁手，搭子合拍，<wbr />今晚直接开玩</h1>
       <p class="lede hero-lede keep-lines">{product.shortDescription}</p>
       <CtaGroup align="center" />
-      <p class="hero-miniprogram">
-        <a class="link-more" href={miniprogram.path}>微信小程序「半拍拍」 <span class="chev" aria-hidden="true">›</span></a>
-      </p>
+      <div class="hero-sublinks">
+        {
+          cap.gameTools ? (
+            <a class="link-more" href="#tools">
+              先看 6 大游戏工具箱 <span class="chev" aria-hidden="true">›</span>
+            </a>
+          ) : null
+        }
+        <a class="link-more" href={miniprogram.path}>
+          微信小程序「半拍拍」 <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </div>
     </div>
     <div class="container hero-stage">
       <div class="hero-visual">
         <Phone
-          screen="find"
-          alt="半拍找搭子条件界面示意：首屏聚焦核心条件快速匹配"
+          screen="tools-stardew"
+          alt="半拍星露谷 1.6 种田助手界面示意：支持读档体检、天气绿雨预测与像素荣誉墙"
           size="sm"
           class="hero-side hero-left"
         />
         <Phone
-          screen="team-list"
-          alt="半拍队伍列表界面示意：查看游戏、开始时间和招募条件"
+          screen="tools-hub"
+          alt="半拍游戏工具与搭子工坊界面示意：6 大热门游戏专属工具台与 30 秒搭子人格鉴定"
           size="lg"
           priority
           class="hero-center"
         />
         <Phone
-          screen="game-card"
-          alt="半拍游戏名片界面示意：展示常玩游戏平台与语音习惯"
+          screen="team-list"
+          alt="半拍开黑大厅界面示意：查看正在进行的队伍、固定队语音与搭子招募"
           size="sm"
           class="hero-side hero-right"
         />
@@ -93,138 +89,44 @@ const featuredSpotlightGames = [
     </div>
   </section>
 
-  <!-- 2. Apple Pro 深邃黑 Bento 亮点总览 -->
-  <section class="section bg-dark bento-section" id="highlights">
-    <div class="container">
-      <div class="bento-head center" data-reveal>
-        <p class="eyebrow">全新体验</p>
-        <h2 class="headline-section bento-headline">为开黑找搭子，重新设计每一步。</h2>
-        <p class="lede bento-lede">从选游戏、听声音到约好下一场，去掉多余步骤，把注意力留给真正合拍的队友。</p>
-      </div>
+  <!-- 2. 重头戏：6 大游戏随身工具箱 + 下一站怪物猎人预告 + 通用搭子工坊 -->
+  {cap.gameTools ? <ToolboxShowcase id="tools" /> : null}
 
-      <div class="bento-grid">
-        <!-- 宽卡 1：49 款游戏一游一策 -->
-        <article class="bento-card bento-wide" data-reveal="1">
-          <div class="bento-wide-copy">
-            <p class="bento-kicker">一游一策 · 严格分池</p>
-            <h3 class="bento-title">49 款热门联机游戏，各有专属流程</h3>
-            <p class="bento-desc">
-              每款游戏都按真实玩法习惯定制区服分池、段位进度与开黑约定——摸金先约舔包规矩，MOBA 严守 QQ/微信分池，合作生存看清版本与主持。
-            </p>
-            <a class="link-more bento-link" href="/games/">
-              探索全部游戏 <span class="chev" aria-hidden="true">›</span>
-            </a>
-          </div>
-          <div class="bento-stat-panel" aria-hidden="true">
-            <span class="bento-big-num">49</span>
-            <span class="bento-big-label">款定制开黑游戏</span>
-            <ul class="bento-pills">
-              {featuredSpotlightGames.map((name) => <li>{name}</li>)}
-            </ul>
-          </div>
-        </article>
-
-        <!-- 半宽卡 2：开放开麦大厅 -->
-        <article class="bento-card bento-half" data-reveal="2">
-          <p class="bento-kicker">实时语音厅</p>
-          <h3 class="bento-title">开放开麦大厅，先听后上车</h3>
-          <p class="bento-desc">
-            不必盲选进队。先围观试听声音和氛围，合拍再一键上麦，人齐后直接转为正式车队。
-          </p>
-          <div class="bento-mini-stage wave-stage" aria-hidden="true">
-            <span class="mini-live"><span class="mini-dot"></span>热聊语音厅</span>
-            <div class="wave-bars">
-              <span class="wb wb-1"></span>
-              <span class="wb wb-2"></span>
-              <span class="wb wb-3"></span>
-              <span class="wb wb-4"></span>
-              <span class="wb wb-5"></span>
-              <span class="wb wb-6"></span>
-              <span class="wb wb-7"></span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 半宽卡 3：此刻空闲雷达 -->
-        <article class="bento-card bento-half" data-reveal="3">
-          <p class="bento-kicker">即时在线信号</p>
-          <h3 class="bento-title">此刻空闲雷达，亮灯 30 分钟</h3>
-          <p class="bento-desc">
-            下班或睡前临时有空？一键挂出在线绿灯，让同款游戏的搭子立刻看见你，拍一拍马上开局。
-          </p>
-          <div class="bento-mini-stage radar-stage" aria-hidden="true">
-            <div class="radar-ring r1"></div>
-            <div class="radar-ring r2"></div>
-            <span class="radar-core">现在有空 · 30m</span>
-          </div>
-        </article>
-
-        <!-- 宽卡 4：极简表单 -->
-        <article class="bento-card bento-wide bento-slim" data-reveal="4">
-          <div class="bento-wide-copy">
-            <p class="bento-kicker">轻快成车</p>
-            <h3 class="bento-title">首屏只需 2–3 项，10 秒发起约玩</h3>
-            <p class="bento-desc">
-              首屏只保留决定能否联机的 2–3 个核心问题，其余细分偏好自动收进「更多偏好（选填）」，想快就快，想细也全。
-            </p>
-          </div>
-          <div class="bento-flow-preview" aria-hidden="true">
-            <div class="flow-row">
-              <span class="flow-step">01</span>
-              <span class="flow-name">选择区服 / 平台</span>
-              <span class="flow-val">国服 · 严格分池</span>
-            </div>
-            <div class="flow-row">
-              <span class="flow-step">02</span>
-              <span class="flow-name">确认目标与段位</span>
-              <span class="flow-val">排位 / 摸金 / 养老</span>
-            </div>
-            <div class="flow-row flow-muted">
-              <span class="flow-step">+</span>
-              <span class="flow-name">更多偏好（选填）</span>
-              <span class="flow-val">按需展开</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. 找队组队（浅灰画布 #f5f5f7） -->
+  <!-- 3. 49 款游戏精准找队（浅灰画布 #f5f5f7） -->
   {
     cap.teamList ? (
       <section class="section bg-alt" id="teams">
         <div class="container split">
           <div class="split-copy" data-reveal>
-            <p class="eyebrow">找队组队</p>
-            <h2 class="headline-section">想玩什么，就找怎样的队伍。</h2>
+            <p class="eyebrow">49 款游戏 · 一游一策</p>
+            <h2 class="headline-section">查完攻略顺手摇人，上车绝不踩雷。</h2>
             <p class="lede">
-              今晚种地、周末开荒，还是下班后打两把排位？按游戏查看正在招募的队伍，把平台、目标和时间说清楚，再决定要不要一起玩。
+              跑刀不想碰猛攻哥？种地怕遇拆家侠？打瓦只想找不红温的五排？半拍为 49 款热门联机游戏定制专属流程，端服严分池，首屏只填 2–3 项，10 秒就能发车。
             </p>
             <ul class="points">
-              <li>先看玩法、时间和联机条件，再报名加入</li>
-              <li>自己发起招募，把这一局的目标和约定写清楚</li>
-              <li>开局前确认成员和加入方式，组好队再出发</li>
+              <li>PC / 手游、国服 / 外服、微信 / QQ、原版 / Mod 严守分池，不白约</li>
+              <li>玩法目标、开麦层级与在线档期一张卡说透，告别野队开盲盒</li>
+              <li>从工具箱一键衔接约玩，查完密码、配完装顺手拉齐今晚队友</li>
             </ul>
             {finderUrl && (
               <aside class="finder-entry">
                 <a class="link-more" href={finderUrl}>无畏契约 · 找双排、补队友 <span class="chev" aria-hidden="true">›</span></a>
-                <p>安卓和 iPhone 都可以用浏览器先看队伍。拿到群里的招募短号后，在找队页输入短号，登录后申请加入。</p>
-                <p>登录页会显示当前支持的手机号区号。游戏区服可以另选。<a href="/support/">遇到问题</a></p>
+                <p>电脑副屏和手机都能直接逛招募；拿到群里的招募短号，在找队页输入短号登录后即可申请上车。</p>
+                <p>登录页会显示当前支持的手机号区号，游戏大区可按需另选。<a href="/support/">遇到问题</a></p>
               </aside>
             )}
             <a class="link-more" href="/features/#teams">
-              看看怎样组队 <span class="chev" aria-hidden="true">›</span>
+              看看怎么 10 秒组队 <span class="chev" aria-hidden="true">›</span>
             </a>
           </div>
           <div class="split-visual stack" data-reveal="1">
             <PartyCardDemo
-              initial="瓦"
-              title="今晚 21:00 五排冲分｜开麦报点不压力"
-              meta="无畏契约 · PC · 竞技五排"
+              initial="洲"
+              title="今晚 21:00 零号大坝跑刀｜不抢包稳撤离"
+              meta="三角洲行动 · 国服 PC · 关键时报点"
               tags={[
-                { text: '国服 / 港服均可', tone: 'violet' },
-                { text: '还差 1 人', tone: 'green' },
+                { text: '跑刀摸金', tone: 'green' },
+                { text: '还差 1 人', tone: 'amber' },
                 { text: '今晚 21:00' },
               ]}
               host="阿澈"
@@ -232,11 +134,11 @@ const featuredSpotlightGames = [
             />
             <PartyCardDemo
               initial="星"
-              title="周五晚上种地｜PC｜慢慢玩"
-              meta="星露谷物语 · PC · 只听也行"
+              title="周五慢节奏种地｜PC 原版｜一起冲献祭"
+              meta="星露谷物语 · PC · 可开麦可听麦"
               tags={[
-                { text: 'PC', tone: 'green' },
-                { text: '新农场招募', tone: 'amber' },
+                { text: 'PC 长期档', tone: 'green' },
+                { text: '新农场招农友', tone: 'amber' },
                 { text: '周五 21:00' },
               ]}
               host="咕咕"
@@ -249,28 +151,30 @@ const featuredSpotlightGames = [
     ) : null
   }
 
-  <!-- 4. 找搭子（纯白画布 #ffffff） -->
+  <!-- 4. 找搭子与游戏名片（纯白画布 #ffffff） -->
   {
     cap.companions ? (
       <section class="section" id="companions">
         <div class="container split split-reverse">
           <div class="split-copy" data-reveal>
-            <p class="eyebrow">找搭子</p>
-            <h2 class="headline-section">聊得来，也玩得到一起。</h2>
+            <p class="eyebrow">游戏名片 · 同频搭子</p>
+            <h2 class="headline-section">脾气合得来，才玩得到一起。</h2>
             <p class="lede">
-              不只看玩同一款游戏，也看看时间能不能凑上、进度和节奏合不合。用游戏名片介绍自己，认识愿意一起慢慢玩的搭子。
+              把常玩游戏、平台大区、在线时段和开麦习惯装进一张名片，顺手测出你的 30 秒开黑人格标签。合拍的搭子一键私聊约局、发群晒名片卡，玩得开心就收进玩伴列表下次接着玩！
             </p>
             <ul class="points">
-              <li>游戏名片记下平台、进度和语音习惯，告别反复自我介绍</li>
+              <li>5 秒填好游戏名片，告别每进一个群都从头自我介绍</li>
+              <li>30 秒搭子人格鉴定 + 6 维开黑雷达图，气场合不合一眼看穿</li>
               {cap.findAssistant ? <li>“帮我找队”写下条件，有合适的队伍会提醒你</li> : null}
-              <li>一起玩过的人留在玩伴记录里，合拍就再约下一场</li>
+              <li>一起玩过的队友自动记进玩伴列表，合拍就组固定队或养长期档</li>
             </ul>
             <a class="link-more" href="/features/#companions">
-              进一步了解 <span class="chev" aria-hidden="true">›</span>
+              解锁搭子名片玩法 <span class="chev" aria-hidden="true">›</span>
             </a>
           </div>
-          <div class="split-visual" data-reveal="1">
-            <Phone screen="game-card" alt="半拍游戏名片界面示意：展示平台、游戏进度和游玩偏好" size="lg" />
+          <div class="split-visual pair" data-reveal="1">
+            <Phone screen="buddy-quiz" alt="半拍 30 秒搭子人格鉴定界面示意：免登录速测开黑人格标签" size="md" class="pair-back" />
+            <Phone screen="game-card" alt="半拍游戏名片界面示意：展示像素横幅名片、平台与语音习惯" size="md" class="pair-front" />
             <p class="illustration-note">界面示意，展示内容为演示数据</p>
           </div>
         </div>
@@ -284,10 +188,10 @@ const featuredSpotlightGames = [
       <section class="section bg-dark voice" id="voice">
         <div class="container center">
           <div class="voice-copy" data-reveal>
-            <p class="eyebrow">语音开黑</p>
-            <h2 class="headline-section voice-title">约好以后，一起开麦。</h2>
+            <p class="eyebrow">跨端语音 · 开黑更顺口</p>
+            <h2 class="headline-section voice-title">人齐直接开麦，手机电脑都能进。</h2>
             <p class="lede">
-              加入队伍后，在 App{cap.webVoice ? ' 或网页版' : ''}里一键进入队伍语音，开不开麦由你决定，谁在说话一目了然。
+              组好队伍后，在 App{cap.webVoice ? ' 或电脑网页版' : ''}里一键进入同一间队伍语音，默认静音进房、想说再开麦，谁在报点一眼看清。
             </p>
           </div>
           <div class="voice-visual">
@@ -297,23 +201,23 @@ const featuredSpotlightGames = [
           <ul class="voice-points" data-reveal="1">
             {cap.webVoice ? (
               <li>
-                <strong>App 与网页版互通</strong>
-                <span>同一个账号、同一个队伍、同一个语音房，用手机或电脑都能进。</span>
+                <strong>App 与电脑网页版互通</strong>
+                <span>同一个账号、同一间语音房，电脑打游戏直接开副屏连麦，零安装折腾。</span>
               </li>
             ) : null}
             {cap.squads ? (
               <li>
-                <strong>固定队随时开语音</strong>
-                <span>和合拍的玩伴组成固定队，有自己的群聊、语音和常玩时间。</span>
+                <strong>固定队随时开麦</strong>
+                <span>和合拍的玩伴组成固定队，拥有专属群聊、语音和每周常玩档期。</span>
               </li>
             ) : null}
             <li>
               <strong>不录音、不保存</strong>
-              <span>语音实时传输，半拍不录制、不保存语音内容。</span>
+              <span>语音实时传输，半拍不录制、不保存任何语音内容，开麦更安心。</span>
             </li>
           </ul>
           <a class="link-more" href="/features/#voice">
-            查看使用方式 <span class="chev" aria-hidden="true">›</span>
+            看看语音怎么用 <span class="chev" aria-hidden="true">›</span>
           </a>
         </div>
       </section>
@@ -324,16 +228,18 @@ const featuredSpotlightGames = [
   <section class="section bg-alt" id="games">
     <div class="container">
       <div class="center section-head" data-reveal>
-        <p class="eyebrow">游戏场景</p>
-        <h2 class="headline-section">从最受欢迎的游戏开始。</h2>
-        <p class="lede">找农友、一起开荒、组队狩猎，或者约一场默契排位。不同游戏，有专属的组队约定。</p>
+        <p class="eyebrow">热门游戏阵地</p>
+        <h2 class="headline-section">从你最常肝的那一款开始。</h2>
+        <p class="lede">
+          打洲摸金、打瓦冲分、星露谷种田、泰拉开荒、怪猎共斗、双影奇境通关——每款都有专属约定，热门作品更配齐随身工具箱。
+        </p>
       </div>
       <div class="games-grid">
         {featuredGames.map((g) => <GameCard game={g} size="large" />)}
       </div>
       <div class="center more">
         <a class="link-more" href="/games/">
-          查看全部 49 款游戏 <span class="chev" aria-hidden="true">›</span>
+          查看全部 49 款游戏与工具直达 <span class="chev" aria-hidden="true">›</span>
         </a>
       </div>
     </div>
@@ -343,24 +249,24 @@ const featuredSpotlightGames = [
   <section class="section" id="start">
     <div class="container">
       <div class="center section-head" data-reveal>
-        <p class="eyebrow">开始使用</p>
-        <h2 class="headline-section">三步，开始一起玩。</h2>
+        <p class="eyebrow">轻松上手</p>
+        <h2 class="headline-section">三步，把今晚安排得明明白白。</h2>
       </div>
       <ol class="steps">
         <li data-reveal="1">
           <span class="num" aria-hidden="true">01</span>
-          <h3 class="headline-small">选游戏和玩法</h3>
-          <p class="text-2">想从头开荒、接着存档玩，还是只打几场？首屏选清 2–3 项核心条件即可出发。</p>
+          <h3 class="headline-small">先翻趁手工具箱</h3>
+          <p class="text-2">不用登录也能直接逛 6 大游戏工具台，查密码、读存档、画战术板、算 D 牌，单刷也超香。</p>
         </li>
         <li data-reveal="2">
           <span class="num" aria-hidden="true">02</span>
-          <h3 class="headline-small">找到合拍的队伍</h3>
-          <p class="text-2">浏览招募、进开麦大厅试听，或挂上空闲雷达绿灯，确认平台、进度和共同空档。</p>
+          <h3 class="headline-small">顺手约合拍搭子</h3>
+          <p class="text-2">49 款游戏端服严分池，首屏选清 2–3 项核心习惯，10 秒发车或一键邀约同频玩伴。</p>
         </li>
         <li data-reveal="3">
           <span class="num" aria-hidden="true">03</span>
-          <h3 class="headline-small">开麦玩，下次再约</h3>
-          <p class="text-2">在 App{content.releases.web.enabled ? ' 或网页版' : ''}里进入队伍语音。玩得合拍，就约下一场或组成固定队。</p>
+          <h3 class="headline-small">开麦开玩，下次继续</h3>
+          <p class="text-2">手机 App{content.releases.web.enabled ? ' 与电脑副屏网页版' : ''}无缝互通，合拍就约下一场、组固定队，把长期档一直养下去。</p>
         </li>
       </ol>
       <div class="final-cta">
@@ -389,7 +295,8 @@ const featuredSpotlightGames = [
   .finder-entry {
     margin: 18px 0;
     padding: 18px 20px;
-    background: #f5f5f7;
+    background: var(--bg);
+    border: 1px solid var(--line-soft);
     border-radius: 18px;
     color: var(--text);
   }
@@ -421,9 +328,11 @@ const featuredSpotlightGames = [
 
   .product-name {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
+    justify-content: center;
+    gap: 8px 10px;
+    margin-bottom: 16px;
     color: var(--text);
     font-size: 20px;
     font-weight: 600;
@@ -436,6 +345,16 @@ const featuredSpotlightGames = [
     border-radius: 7px;
   }
 
+  .hero-tag {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
   .hero-title {
     background: linear-gradient(180deg, #1d1d1f 0%, #434347 100%);
     -webkit-background-clip: text;
@@ -444,16 +363,20 @@ const featuredSpotlightGames = [
   }
 
   .hero-lede {
-    max-width: 30em;
+    max-width: 34em;
     margin: 18px auto 32px;
   }
 
-  .hero-miniprogram {
-    margin-top: 16px;
+  .hero-sublinks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 26px;
+    margin-top: 14px;
   }
 
   .hero-stage {
-    margin-top: 52px;
+    margin-top: 48px;
   }
 
   .hero-visual {
@@ -498,300 +421,6 @@ const featuredSpotlightGames = [
     .hero-visual :global(.hero-right) {
       margin-left: 22px;
     }
-  }
-
-  /* ---------------- 2. 深邃黑 Pro Bento 网格 ---------------- */
-  .bento-section {
-    background:
-      radial-gradient(60% 34% at 50% 0%, rgba(41, 151, 255, 0.14), transparent 72%),
-      #000000;
-  }
-
-  .bento-head {
-    max-width: 740px;
-    margin-inline: auto;
-  }
-
-  .bento-headline {
-    background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .bento-lede {
-    max-width: 34em;
-    margin: 18px auto 0;
-  }
-
-  .bento-grid {
-    display: grid;
-    gap: 18px;
-    margin-top: 52px;
-  }
-
-  @media (min-width: 834px) {
-    .bento-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .bento-wide {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 32px;
-      align-items: center;
-    }
-  }
-
-  .bento-card {
-    position: relative;
-    overflow: hidden;
-    padding: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 30px;
-    background: #161617;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  @media (min-width: 734px) {
-    .bento-card {
-      padding: 40px;
-    }
-  }
-
-  .bento-kicker {
-    color: var(--accent-on-dark);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
-  .bento-title {
-    margin-top: 8px;
-    color: #f5f5f7;
-    font-size: clamp(24px, 2.8vw, 34px);
-    font-weight: 700;
-    line-height: 1.16;
-    letter-spacing: -0.022em;
-  }
-
-  .bento-desc {
-    margin-top: 12px;
-    color: #a1a1a6;
-    font-size: 16px;
-    line-height: 1.56;
-  }
-
-  .bento-link {
-    margin-top: 10px;
-    font-size: 17px;
-  }
-
-  .bento-stat-panel {
-    margin-top: 24px;
-    padding: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 22px;
-    background: linear-gradient(145deg, rgba(41, 151, 255, 0.12), rgba(29, 29, 31, 0.9) 55%);
-  }
-
-  @media (min-width: 834px) {
-    .bento-stat-panel {
-      margin-top: 0;
-    }
-  }
-
-  .bento-big-num {
-    display: block;
-    font-size: clamp(56px, 7vw, 84px);
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    background: linear-gradient(180deg, #ffffff 10%, #7ec2ff 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .bento-big-label {
-    display: block;
-    margin-top: 6px;
-    color: #d2d2d7;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .bento-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 18px;
-    list-style: none;
-  }
-
-  .bento-pills li {
-    padding: 4px 11px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.05);
-    color: #e5e5ea;
-    font-size: 12.5px;
-    font-weight: 500;
-  }
-
-  .bento-mini-stage {
-    position: relative;
-    margin-top: 28px;
-    min-height: 124px;
-    padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 22px;
-    background: #1d1d1f;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    overflow: hidden;
-  }
-
-  .mini-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: rgba(48, 209, 88, 0.14);
-    color: #5ce27c;
-    font-size: 12.5px;
-    font-weight: 600;
-  }
-
-  .mini-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #30d158;
-  }
-
-  .wave-bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 7px;
-    height: 36px;
-  }
-
-  .wb {
-    width: 6px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #5ce27c, #2997ff);
-  }
-
-  .wb-1 { height: 14px; }
-  .wb-2 { height: 26px; }
-  .wb-3 { height: 34px; }
-  .wb-4 { height: 20px; }
-  .wb-5 { height: 32px; }
-  .wb-6 { height: 24px; }
-  .wb-7 { height: 12px; }
-
-  .radar-stage {
-    background: radial-gradient(circle at 50% 50%, rgba(48, 209, 88, 0.16), #1d1d1f 68%);
-  }
-
-  .radar-ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(48, 209, 88, 0.24);
-  }
-
-  .r1 {
-    width: 112px;
-    height: 112px;
-  }
-
-  .r2 {
-    width: 176px;
-    height: 176px;
-    border-color: rgba(48, 209, 88, 0.14);
-  }
-
-  .radar-core {
-    position: relative;
-    z-index: 1;
-    padding: 7px 16px;
-    border-radius: 999px;
-    background: #30d158;
-    color: #05220e;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .bento-flow-preview {
-    margin-top: 24px;
-    display: grid;
-    gap: 10px;
-  }
-
-  @media (min-width: 834px) {
-    .bento-flow-preview {
-      margin-top: 0;
-    }
-  }
-
-  .flow-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    background: #1d1d1f;
-  }
-
-  .flow-muted {
-    border-style: dashed;
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  .flow-step {
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 999px;
-    background: rgba(41, 151, 255, 0.18);
-    color: #2997ff;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  .flow-muted .flow-step {
-    background: rgba(255, 255, 255, 0.08);
-    color: #a1a1a6;
-  }
-
-  .flow-name {
-    color: #f5f5f7;
-    font-size: 14.5px;
-    font-weight: 600;
-  }
-
-  .flow-muted .flow-name {
-    color: #a1a1a6;
-    font-weight: 500;
-  }
-
-  .flow-val {
-    margin-left: auto;
-    color: #86868b;
-    font-size: 12.5px;
   }
 
   /* ---------------- 3 & 4. 左右分栏编辑展示 ---------------- */
@@ -845,6 +474,36 @@ const featuredSpotlightGames = [
   .split-visual {
     display: grid;
     justify-items: center;
+  }
+
+  .pair {
+    grid-template-columns: auto auto;
+    align-items: end;
+    justify-content: center;
+  }
+
+  .pair :global(.pair-back) {
+    margin-right: -34px;
+    transform: translateY(-18px) rotate(-2.5deg);
+  }
+
+  .pair :global(.pair-front) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pair .illustration-note {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 520px) {
+    .pair {
+      grid-template-columns: auto;
+    }
+
+    .pair :global(.pair-back) {
+      display: none;
+    }
   }
 
   .stack {
@@ -928,7 +587,7 @@ const featuredSpotlightGames = [
 
   /* ---------------- 6. 游戏画廊 ---------------- */
   .section-head .lede {
-    max-width: 32em;
+    max-width: 34em;
     margin: 14px auto 0;
   }
 

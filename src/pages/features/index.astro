@@ -1,12 +1,13 @@
 ---
 /**
- * 功能总览（Apple 风格章节锚点 + 交替纯白/浅灰/深邃黑舞台）：
- * 涵盖找队组队、找搭子、开放开麦大厅与语音房、此刻空闲雷达、继续约玩。
+ * 功能总览（Apple 风格章节锚点 + 交替纯白/深邃黑/浅灰舞台）：
+ * 涵盖 6 大游戏工具箱（含怪物猎人工具筹备预告）、49 款游戏精准找队、搭子名片与人格工坊、跨端队伍语音、固定队与长期档。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Phone from '../../components/Phone.astro'
 import CtaGroup from '../../components/CtaGroup.astro'
 import VoiceRoom from '../../components/VoiceRoom.astro'
+import ToolboxShowcase from '../../components/ToolboxShowcase.astro'
 import { content } from '../../lib/content.ts'
 import { gamePath, staticPages } from '../../lib/pages.ts'
 import { webEntryHref } from '../../lib/entries.ts'
@@ -15,15 +16,16 @@ const page = staticPages(content).features
 const { product, publishedGames, releases } = content
 const cap = product.capabilities
 const web = webEntryHref(releases)
-const where = releases.web.enabled ? ' App 或网页版' : ' App '
+const where = releases.web.enabled ? ' App 或电脑网页版' : ' App '
 const stardew = publishedGames.find((g) => g.slug === 'stardew-valley')
 const terraria = publishedGames.find((g) => g.slug === 'terraria')
 
 const topics = [
+  cap.gameTools ? { id: 'tools', label: '游戏工具箱' } : null,
   cap.teamList ? { id: 'teams', label: '找队组队' } : null,
-  cap.companions ? { id: 'companions', label: '找搭子' } : null,
-  cap.teamVoice ? { id: 'voice', label: '语音大厅与开黑' } : null,
-  cap.squads || cap.nextPlans || cap.campaigns ? { id: 'continue', label: '继续约玩' } : null,
+  cap.companions ? { id: 'companions', label: '搭子与名片' } : null,
+  cap.teamVoice ? { id: 'voice', label: '跨端语音' } : null,
+  cap.squads || cap.nextPlans || cap.campaigns ? { id: 'continue', label: '固定队与长期档' } : null,
 ].filter((t): t is { id: string; label: string } => t !== null)
 ---
 
@@ -42,9 +44,9 @@ const topics = [
   <section class="intro">
     <div class="container-text center">
       <p class="eyebrow">功能总览</p>
-      <h1 class="headline-page">从找到搭子，到下次还一起。</h1>
+      <h1 class="headline-page">工具趁手，搭子合拍，<wbr />从单刷到固队全包圆。</h1>
       <p class="lede intro-lede">
-        选游戏、找队伍，把平台、时间和玩法约定说清楚。在{where}里试听开麦或亮灯约局，玩得合拍，就约下一场。
+        一个人玩有 6 大游戏专属工具箱免登录随手查；想找人开黑有 49 款游戏端服分池精准约局。在{where}里一套账号无缝衔接，玩得合拍就约下一场！
       </p>
       <nav class="topics" aria-label="本页主题">
         <ul>
@@ -61,31 +63,42 @@ const topics = [
   </section>
 
   {
+    cap.gameTools ? (
+      <ToolboxShowcase
+        id="tools"
+        eyebrow="游戏工具箱 · 免登录即用"
+        title="6 大游戏随身工具台，电脑副屏更顺手。"
+        lede="查密码、读存档、画战术板、算 D 牌概率、记地铁摸金账、翻灾厄合成树——免登录即查即用，登录账号手机和电脑自动云同步。下一站，怪物猎人狩猎工具箱也在加紧打磨！"
+      />
+    ) : null
+  }
+
+  {
     cap.teamList ? (
       <section class="section bg-alt" id="teams">
         <div class="container feature">
           <div class="feature-copy" data-reveal>
-            <p class="eyebrow">找队组队</p>
-            <h2 class="headline-section">先说清怎么玩，再一起出发。</h2>
-            <p class="lede">浏览正在招募的队伍，或自己发起一局。首屏只问 2–3 个关键问题，把目标、区服和时间放在同一张队伍卡里。</p>
+            <p class="eyebrow">49 款游戏 · 一游一策</p>
+            <h2 class="headline-section">上车前把玩法说透，组队不踩雷。</h2>
+            <p class="lede">首屏只问 2–3 个决定合不合拍的关键问题，端服严分池，10 秒就能发一条清晰的今晚计划。</p>
             <ul class="caps">
               <li>
-                <strong>49 款游戏一游一策</strong>
-                <span>摸金先对齐地图与舔包规矩，竞技严守大区与分路，合作生存明确版本与主持。</span>
+                <strong>49 款热门联机游戏专属流程</strong>
+                <span>摸金对齐跑刀 / 猛攻与舔包规矩，竞技严守国服 / 外服与分路，合作生存写清版本、模组与房主时间。</span>
               </li>
               <li>
                 <strong>极简首屏 · 选填折叠</strong>
-                <span>不强迫填写一长串参数，进阶偏好收进「更多偏好（选填）」，10 秒快速发车。</span>
+                <span>告别冗长问卷，进阶偏好收进「更多偏好（选填）」，想快 10 秒成车，想细也能写明白。</span>
               </li>
               <li>
-                <strong>报名或发起招募</strong>
-                <span>看清要求再申请加入，也可以自己带队，约好时间后一起开麦出发。</span>
+                <strong>工具箱一键衔接约队友</strong>
+                <span>在打洲工具箱抄完密码、在种田助手理完献祭，随时一键发邀约，私聊确认游戏 ID 与可复制联机码。</span>
               </li>
             </ul>
             {
               web ? (
                 <a class="link-more" href={web}>
-                  在网页版找队伍 <span class="chev" aria-hidden="true">›</span>
+                  在网页版找今晚搭子 <span class="chev" aria-hidden="true">›</span>
                 </a>
               ) : null
             }
@@ -104,17 +117,17 @@ const topics = [
       <section class="section" id="companions">
         <div class="container feature feature-reverse">
           <div class="feature-copy" data-reveal>
-            <p class="eyebrow">找搭子与空闲雷达</p>
-            <h2 class="headline-section">按游戏习惯与此刻空档找人。</h2>
-            <p class="lede">想认真推进度，也想下班后轻松玩一会儿。用游戏名片和此刻空闲雷达，找到更容易玩到一起的人。</p>
+            <p class="eyebrow">搭子名片 · 趣味工坊</p>
+            <h2 class="headline-section">名片自带气场，合不合拍一眼懂。</h2>
+            <p class="lede">5 秒填好游戏名片，再顺手测出你的开黑人格标签，找到真正玩得到一起的长期玩伴。</p>
             <ul class="caps">
               <li>
-                <strong>此刻空闲雷达</strong>
-                <span>一键挂出 30 分钟在线绿灯，展示回复速度与声音名片，让同款游戏的搭子直接拍一拍约你。</span>
+                <strong>5 秒游戏名片 & 一键晒群图</strong>
+                <span>写清平台大区、常在线时段和开麦习惯，支持导出掌机卡带风名片卡与干员通行证，告别反复自我介绍。</span>
               </li>
               <li>
-                <strong>游戏名片与截图轻核验</strong>
-                <span>记下常玩游戏、平台、段位和语音习惯，组队时告别反复自我介绍。</span>
+                <strong>30 秒搭子人格 & 6 维开黑雷达</strong>
+                <span>免登录速测你是指挥脑、猛攻王还是佛系摸鱼人，趣味微题实时点亮你的 6 维开黑画像。</span>
               </li>
               {cap.findAssistant ? (
                 <li>
@@ -123,14 +136,14 @@ const topics = [
                 </li>
               ) : null}
               <li>
-                <strong>玩伴与再约</strong>
-                <span>查看一起玩过的人和玩伴记录，合拍的队友，下次还可以继续约。</span>
+                <strong>玩伴记录与一键再约</strong>
+                <span>一起打过、聊得来的队友自动留在玩伴里，下次上线顺手一拍接着玩。</span>
               </li>
             </ul>
           </div>
           <div class="feature-visual pair" data-reveal="1">
-            <Phone screen="game-card" alt="半拍游戏名片界面示意：填写游戏平台、等级和语音习惯" size="md" class="pair-back" />
-            <Phone screen="party-detail" alt="半拍队伍详情界面示意：核对队伍条件和成员" size="md" class="pair-front" />
+            <Phone screen="buddy-quiz" alt="半拍 30 秒搭子人格鉴定界面示意：速测你的开黑人格标签" size="md" class="pair-back" />
+            <Phone screen="game-card" alt="半拍游戏名片界面示意：像素横幅名片、游戏平台与语音习惯" size="md" class="pair-front" />
             <p class="illustration-note">界面示意，展示内容为演示数据</p>
           </div>
         </div>
@@ -143,25 +156,25 @@ const topics = [
       <section class="section bg-dark voice-section" id="voice">
         <div class="container feature">
           <div class="feature-copy" data-reveal>
-            <p class="eyebrow">开放开麦大厅 · 队伍语音</p>
-            <h2 class="headline-section voice-title">先听合不合拍，再一起开麦。</h2>
-            <p class="lede">加入开放式开麦大厅围观试听，人齐一键转正式车队；在{where}里随时切换麦克风，谁在说话一目了然。</p>
+            <p class="eyebrow">跨端队伍语音</p>
+            <h2 class="headline-section voice-title">人齐直接开麦，手机电脑都能进。</h2>
+            <p class="lede">在{where}里一键进入同一间队伍语音，默认静音进房、随时切换麦克风，谁在说话一目了然。</p>
             <ul class="caps">
               {cap.webVoice ? (
                 <li>
-                  <strong>App 与网页版互通</strong>
-                  <span>同一个账号、同一个队伍、同一个语音房，打游戏时用电脑也能进语音。</span>
+                  <strong>App 与电脑网页版实时互通</strong>
+                  <span>同一个账号、同一间语音房，PC 打游戏直接在副屏网页版连麦，不用额外装语音软件。</span>
                 </li>
               ) : null}
               <li>
-                <strong>需要时才用麦克风</strong>
+                <strong>按需才开麦克风</strong>
                 <span>
-                  只听不说也可以；开麦说话时才会用到麦克风，详见<a href="/legal/permission-list.html">《设备权限调用说明》</a>。
+                  闭麦听指挥也完全 OK；开麦说话时才申请麦克风权限，详见<a href="/legal/permission-list.html">《设备权限调用说明》</a>。
                 </span>
               </li>
               <li>
                 <strong>不录音、不保存</strong>
-                <span>语音实时传输，半拍不录制、不保存语音内容。</span>
+                <span>语音实时传输，半拍不录制、不保存语音内容，开麦放心聊。</span>
               </li>
             </ul>
             <p class="note small">队伍语音供成员开黑交流使用，不改变游戏本身的联机与语音功能。</p>
@@ -180,28 +193,28 @@ const topics = [
       <section class="section bg-alt" id="continue">
         <div class="container feature feature-reverse">
           <div class="feature-copy" data-reveal>
-            <p class="eyebrow">继续约玩</p>
-            <h2 class="headline-section">玩得开心，下次还一起。</h2>
-            <p class="lede">这一场玩得开心，就把下一次也约好。固定队、长期农场和世界，帮你把人、时间和共同进度留在一起。</p>
+            <p class="eyebrow">固定队与长期档</p>
+            <h2 class="headline-section">这把打得爽，把下周也提前锁好。</h2>
+            <p class="lede">好不容易碰上同频队友，当然要留下来！固定队、下一场约玩、长期农场与世界，把人、时间和共同进度串在一起。</p>
             <ul class="caps">
               {cap.squads ? (
                 <li>
-                  <strong>固定队</strong>
-                  <span>和常玩的朋友有自己的群聊和语音，想玩时直接叫上大家。</span>
+                  <strong>专属固定队空间</strong>
+                  <span>和合拍的玩伴组起固定队，有自己的群聊、语音和每周常玩时间，摇人一句就到齐。</span>
                 </li>
               ) : null}
               {cap.nextPlans ? (
                 <li>
                   <strong>约下一场</strong>
-                  <span>给出几个时间让大家选，确认后再开；固定队也可以约每周常玩的时段。</span>
+                  <span>扔出几个空档时间让大家投票确认，告别「下次一定」变成杳无音信。</span>
                 </li>
               ) : null}
               {cap.campaigns ? (
                 <li>
-                  <strong>长期档</strong>
+                  <strong>长期农场 & 长期世界</strong>
                   <span>
                     {stardew ? <a href={gamePath(stardew)}>星露谷物语</a> : '星露谷物语'}的长期农场、
-                    {terraria ? <a href={gamePath(terraria)}>泰拉瑞亚</a> : '泰拉瑞亚'}的长期世界，记下共同进度、下一次的目标和时间。
+                    {terraria ? <a href={gamePath(terraria)}>泰拉瑞亚</a> : '泰拉瑞亚'}的长期世界，共同记录进度、目标与下一次上线时间。
                   </span>
                 </li>
               ) : null}
@@ -218,7 +231,7 @@ const topics = [
 
   <section class="section">
     <div class="container center">
-      <h2 class="headline-section" data-reveal>找个搭子，玩喜欢的游戏。</h2>
+      <h2 class="headline-section" data-reveal>挑一款你常玩的游戏，直接上手。</h2>
       <ul class="game-links" data-reveal="1">
         {
           publishedGames.map((g) => (

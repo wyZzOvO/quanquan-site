@@ -15,6 +15,7 @@ interface Props {
 
 const { currentPath } = Astro.props
 const links = [
+  { href: '/features/#tools', label: '工具箱' },
   { href: '/games/', label: '游戏' },
   { href: '/features/', label: '功能' },
   { href: '/download/', label: '下载' },
@@ -27,6 +28,7 @@ const cta = primaryCta(content.releases)
 const ctaShort = navCtaLabel(content.releases)
 
 function isCurrent(href: string): boolean {
+  if (href.includes('#')) return false
   return href === '/' ? currentPath === '/' : currentPath.startsWith(href)
 }
 ---

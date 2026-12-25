@@ -9,6 +9,7 @@ import { absoluteUrl } from '../lib/seo.ts'
 import { STATUS_LABELS, platformSummaries } from '../lib/downloads.ts'
 import { webEntryHref } from '../lib/entries.ts'
 import { formatDateZh } from '../lib/format.ts'
+import { GAME_TOOLBOXES, UNIVERSAL_TOOLS, UPCOMING_MH_TOOLBOX } from '../lib/toolboxes.ts'
 
 export const GET: APIRoute = () => {
   const site = siteEnv.siteUrl
@@ -16,6 +17,7 @@ export const GET: APIRoute = () => {
   const { company, product, releases, publishedGames } = content
   const pages = staticPages(content)
   const web = webEntryHref(releases)
+  const webRoot = web ? web.replace(/\/?$/, '/') : null
 
   const lines: string[] = [
     `# ${product.name}`,
@@ -26,9 +28,20 @@ export const GET: APIRoute = () => {
     '',
     '## 产品',
     `- [${product.name}官网首页](${url('/')})：${pages.home.description}`,
-    `- [功能](${url(pages.features.path)})：${pages.features.description}`,
-    `- [下载与获取](${url(pages.download.path)})：${pages.download.description}`,
+    `- [功能与工具箱](${url(pages.features.path)})：${pages.features.description}`,
+    `- [下载与副屏网页版](${url(pages.download.path)})：${pages.download.description}`,
     ...(web ? [`- [网页版](${url(web)})：${releases.web.note}`] : []),
+    '',
+    '## 游戏工具箱',
+    ...GAME_TOOLBOXES.map((box) => {
+      const target = webRoot ? url(`${webRoot}${box.webSubpath}`) : url('/features/#tools')
+      return `- [${box.gameName} · ${box.toolName}](${target})：${box.summary}（包含：${box.features.join('、')}）`
+    }),
+    ...UNIVERSAL_TOOLS.map((tool) => {
+      const target = webRoot ? url(`${webRoot}${tool.webSubpath}`) : url('/features/#tools')
+      return `- [${tool.title}](${target})：${tool.desc}`
+    }),
+    `- [${UPCOMING_MH_TOOLBOX.toolName}（筹备中）](${url(`/games/${UPCOMING_MH_TOOLBOX.gameSlug}/`)})：${UPCOMING_MH_TOOLBOX.summary}`,
     '',
     '## 游戏',
     `- [支持的游戏](${url(pages.games.path)})：${pages.games.description}`,

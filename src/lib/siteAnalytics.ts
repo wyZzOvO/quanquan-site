@@ -1,7 +1,23 @@
 import type { BusinessEvent } from './businessAnalytics.ts'
 
-const STATIC_PAGES = new Set(['/', '/games/', '/features/', '/download/', '/support/', '/about/',
-  '/games/monster-hunter/', '/games/split-fiction/', '/games/stardew-valley/', '/games/terraria/'])
+const STATIC_PAGES = new Set([
+  '/',
+  '/games/',
+  '/features/',
+  '/features/miniprogram/',
+  '/download/',
+  '/support/',
+  '/about/',
+  '/games/delta-force/',
+  '/games/valorant/',
+  '/games/stardew-valley/',
+  '/games/stardew-valley/first-play/',
+  '/games/terraria/',
+  '/games/monster-hunter/',
+  '/games/split-fiction/',
+])
+
+export const SITE_ANALYTICS_OPT_OUT_KEY = 'banpai_site_analytics_opt_out'
 
 /** Unknown URLs are grouped, never copied into telemetry (including 404 paths). */
 export function siteAnalyticsPage(pathname: string): string {
@@ -77,4 +93,17 @@ export function clearAnonymousSiteSession(storage: Pick<Storage, 'removeItem'> |
 
 export function siteAnalyticsOptOut(navigator: { doNotTrack?: string | null; globalPrivacyControl?: boolean }): boolean {
   return navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' || navigator.globalPrivacyControl === true
+}
+
+/** 匿名无 Cookie 会话统计默认开启；用户主动关闭或浏览器发送 DNT / GPC 信号时停止。 */
+export function siteAnalyticsAllowed(
+  preferences: Pick<Storage, 'getItem'> | null,
+  navigator: { doNotTrack?: string | null; globalPrivacyControl?: boolean },
+): boolean {
+  if (siteAnalyticsOptOut(navigator)) return false
+  try {
+    return preferences?.getItem(SITE_ANALYTICS_OPT_OUT_KEY) !== '1'
+  } catch {
+    return true
+  }
 }

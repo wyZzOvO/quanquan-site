@@ -25,59 +25,108 @@ assets:
     approvalState: approved
     demoDataOnly: false
 
-  - path: screens/team-list.png
-    alt: 半拍找队页界面示意：按游戏查看正在招人的队伍，卡片上显示平台、开始时间、空位和推荐理由
+  - path: screens/tools-hub.png
+    alt: 半拍游戏工具与搭子工坊界面示意：展示 6 大热门游戏专属工具台与 30 秒搭子人格鉴定、趣味问答及制图工坊
     width: 1290
     height: 2634
-    rightsSource: 自制：半拍网页版演示模式截图（演示数据）
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
+    approvalState: approved
+    demoDataOnly: true
+  - path: screens/tools-stardew.png
+    alt: 半拍星露谷 1.6 种田助手界面示意：支持读档同步、山谷天气与绿雨预测、荣誉墙、献祭备料与村民送礼
+    width: 1290
+    height: 2634
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
+    approvalState: approved
+    demoDataOnly: true
+  - path: screens/tools-valorant.png
+    alt: 半拍打瓦工具箱界面示意：包含地图与战术板、特工与选人、准星与灵敏度、皮肤与夜市、枪械与经济五大实战工具
+    width: 1290
+    height: 2634
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
+    approvalState: approved
+    demoDataOnly: true
+  - path: screens/tools-spatula.png
+    alt: 半拍开铲小抄界面示意：展示金铲铲热门上分阵容、装备合成表、背包试合、搜牌算率与一键抄码
+    width: 1290
+    height: 2634
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
+    approvalState: approved
+    demoDataOnly: true
+  - path: screens/tools-terraria.png
+    alt: 半拍泰拉冒险手册界面示意：支持原版与灾厄 Mod 切换、Steam 云存档读取、Boss 路线、职业配装与合成备料
+    width: 1290
+    height: 2634
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
+    approvalState: approved
+    demoDataOnly: true
+  - path: screens/tools-peacekeeper.png
+    alt: 半拍和平精英备战工具箱界面示意：展示今日打不打进度试算、灵敏度键位码库、地铁逃生账本与双区 ID 预存
+    width: 1290
+    height: 2634
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
+    approvalState: approved
+    demoDataOnly: true
+  - path: screens/buddy-quiz.png
+    alt: 半拍 30 秒搭子人格鉴定界面示意：免登录速测开黑人格标签，生成掌机卡带风报告卡
+    width: 1290
+    height: 2634
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
+    approvalState: approved
+    demoDataOnly: true
+  - path: screens/team-list.png
+    alt: 半拍开黑大厅界面示意：按游戏查看进行中的队伍、固定队语音与正在招募的搭子车队
+    width: 1290
+    height: 2634
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
     approvalState: approved
     demoDataOnly: true
   - path: screens/party-detail.png
-    alt: 半拍队伍页界面示意：队伍的平台、开始时间、人数和语音习惯，以及查看加入信息与"准备好了"
+    alt: 半拍队伍详情界面示意：显示游戏平台、集合时间、空位人数、开麦状态与准备就绪按钮
     width: 1290
     height: 2634
-    rightsSource: 自制：半拍网页版演示模式截图（演示数据）
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
     approvalState: approved
     demoDataOnly: true
   - path: screens/find.png
-    alt: 半拍"帮我找队"界面示意：选好游戏后填写平台、想打什么等找队条件
+    alt: 半拍找队条件界面示意：选好游戏后快速设置平台、玩法目标与任务偏好
     width: 1290
     height: 2634
-    rightsSource: 自制：半拍网页版演示模式截图（演示数据）
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
     approvalState: approved
     demoDataOnly: true
   - path: screens/game-card.png
-    alt: 半拍游戏名片界面示意：填写游戏平台、等级和语音习惯
+    alt: 半拍游戏名片界面示意：展示像素横幅名片、平台、等级、语音习惯与常在线时间
     width: 1290
     height: 2634
-    rightsSource: 自制：半拍网页版演示模式截图（演示数据）
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
     approvalState: approved
     demoDataOnly: true
   - path: screens/campaigns-stardew.png
     alt: 半拍长期农场界面示意：星露谷物语正在招募的长期农场，显示平台、进度和空位
     width: 1290
     height: 2634
-    rightsSource: 自制：半拍网页版演示模式截图（演示数据）
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
     approvalState: approved
     demoDataOnly: true
   - path: screens/campaigns-terraria.png
     alt: 半拍长期世界界面示意：泰拉瑞亚长期世界按平台筛选，未开放的平台单独标注
     width: 1290
     height: 2634
-    rightsSource: 自制：半拍网页版演示模式截图（演示数据）
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
     approvalState: approved
     demoDataOnly: true
   - path: screens/campaign-new-terraria.png
     alt: 半拍创建长期世界界面示意：为泰拉瑞亚世界设置名称、谁能看到和下一场时间
     width: 1290
     height: 2634
-    rightsSource: 自制：半拍网页版演示模式截图（演示数据）
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
     approvalState: approved
     demoDataOnly: true
   - path: screens/squads.png
-    alt: 半拍固定队界面示意：固定队的成员人数、常玩时间和进语音入口
+    alt: 半拍固定队界面示意：固定队的成员人数、常玩时间和一键进语音入口
     width: 1290
     height: 2634
-    rightsSource: 自制：半拍网页版演示模式截图（演示数据）
+    rightsSource: 自制：半拍网页版 1.6.0 演示模式截图（演示数据）
     approvalState: approved
     demoDataOnly: true

@@ -1,0 +1,107 @@
+slug: valorant
+status: published
+order: 2
+tier: primary
+displayName: 无畏契约
+englishName: VALORANT
+art: valorant
+seo:
+  title: 无畏契约打瓦工具箱、战术板与开黑找队友 - 半拍
+  description: 在半拍用打瓦工具箱免费画分图战术板、查报点技能、配准星灵敏度、算夜市皮肤与护甲经济；按国服与外服大区分池找不红温的排位与娱乐搭子。
+  keywords:
+    - 无畏契约工具箱
+    - 无畏契约战术板
+    - 无畏契约开黑
+    - 无畏契约找搭子
+    - 无畏契约五排
+    - 瓦罗兰特找队友
+card:
+  tagline: 副屏画战术、算夜市，五排开黑绝不红温
+  summary: 内置「打瓦工具箱」支持分图战术板、特工补位、准星灵敏度与夜市经济；国服与外服严分池约局。
+h1: 打瓦工具当副屏，|五排认真也不红温
+lead: 赛前想练图画战术、挑准星换灵敏度，或者蹲夜市算账？半拍「打瓦工具箱」免登录即开！更按国服与外服大区分池找搭子，段位、常玩定位和开麦习惯先对齐，下班放学准点发车。
+titles:
+  - code: valorant
+    name: 无畏契约
+    englishName: VALORANT
+    supportStatus: open
+    openPlatforms:
+      - 国服 PC 端
+      - 港台 / 亚服与国际服 PC 端
+    platformNote: 半拍按国服与国际服大区分池筛选，避免账号大区不通无法一起组队。
+    officialSite: https://val.qq.com/
+  - code: valorant_mobile
+    name: 无畏契约：源能行动
+    englishName: VALORANT Mobile
+    supportStatus: open
+    openPlatforms:
+      - 移动端（iOS / 安卓）
+    platformNote: 手游端与 PC 端各自独立匹配，请在半拍选择对应的游戏入口。
+    officialSite: https://val.qq.com/
+scenes:
+  - title: 分图战术板 & 报点速查
+    text: 打瓦工具箱内置分图战术板草稿、全图报点与技能检索，开局前跟队友复盘套路一眼明白。
+  - title: 选人补位、准星工坊与夜市算账
+    text: 20+ 特工全技能与五排随机补位、职业选手准星模板与灵敏度换算、枪械伤害对比与护甲经济、皮肤心愿单与夜市折扣试算，还有每日练枪热身清单。
+  - title: 排位双排三排 & 晚间稳定五排
+    text: 按大区、段位和常玩定位互补找搭子，报点干脆、复盘平和，告别大厅临时拼野队。
+  - title: 娱乐局与新手快乐练枪
+    text: 不追分、不压力甩锅，约同频朋友练新特工、磨枪法，轻松打几把开心下线。
+agreements:
+  intro: 战术射击拼的是信息同步和好心态。发车前把这几件事先说透：
+  items:
+    - title: 所属大区与游戏端
+      text: 确认国服 PC、港台/亚服 PC 还是手游端，保证在同一大区能直接互加好友。
+    - title: 模式与段位范围
+      text: 写清是打竞技排位还是普通/娱乐模式，排位车先核对段位差距要求。
+    - title: 常玩定位与补位意愿
+      text: 说明主玩决斗、先锋、控场还是哨卫，是否愿意按地图阵容灵活补位。
+    - title: 开麦报点与氛围底线
+      text: 约好有效报点、不互怼不压力，把下班后的珍贵局留给真合拍的队友。
+steps:
+  - title: 打开打瓦工具箱做赛前热身
+    text: 随手打卡每日热身清单、查分图报点与补位阵容，或者调一套顺手的准星与灵敏度。
+  - title: 完善大区名片，秒找同频瓦友
+    text: 选好所属大区、当前段位、常玩定位与常在线时间，向推荐搭子发邀约或挂出今晚计划。
+  - title: 准点开黑，攒下你的固定车队
+    text: 私聊确认 Riot ID 或游戏 ID 上线开打，电脑副屏随时看工具和连麦，合拍就拉进固定队。
+compatibility:
+  officialFacts:
+    - text: 《无畏契约》国服由腾讯游戏代理运营，国服账号与海外 Riot 国际服账号相互独立。
+      sourceName: 无畏契约国服官方网站
+      sourceUrl: https://val.qq.com/
+    - text: 《VALORANT》为 5v5 英雄战术射击游戏，不同地区的 Riot 账号分属对应服务器区域。
+      sourceName: VALORANT Official Site
+      sourceUrl: https://playvalorant.com/
+  checkedAt: 2026-12-24
+  productNotes:
+    - 内置完整「打瓦工具箱」：分图战术板草稿、报点与技能检索、选人补位与五排随机、准星工坊与灵敏度换算、枪械伤害对比与护甲经济、夜市皮肤心愿单与每日热身清单。
+    - 半拍将国服 PC、港台/亚服与其他国际服分开匹配，并与移动端独立区分。
+    - 实际好友添加与对局组队在游戏客户端内完成，半拍不接入游戏内核也不代管账号。
+  userChecks:
+    - 双方账号所属大区（国服 / 亚服 / 其他地区）是否一致。
+    - 若打竞技模式，双方段位是否满足游戏当前双排、三排或五排规则。
+    - 游戏内语音或外部语音习惯是否一致。
+faqs:
+  - id: valorant-tools
+    question: 打瓦工具箱有什么亮点？电脑副屏好用吗？
+    answer: |-
+      超好用！电脑浏览器直接打开[打瓦工具箱](/web/tools/valorant)即可免安装使用：支持分图战术板画草稿、地图报点检索、全特工选人补位与五排随机、选手准星工坊与灵敏度换算、枪械伤害对比与护甲经济、皮肤心愿单与夜市折扣试算，登录账号还能自动同步你的战绩笔记与战术板。
+  - id: server-region
+    question: 国服和国际服（港服 / 亚服）能分开找人吗？
+    answer: |-
+      可以。半拍在无畏契约页提供大区分池，国服 PC 与港台/亚服、欧美外服各自独立展示，避免加不到好友或延迟不合拍。
+  - id: web-companion
+    question: 电脑上玩无畏契约时，一定要装桌面客户端吗？
+    answer: |-
+      不需要。电脑浏览器打开[半拍网页版](/web/)即可与手机 App 同账号登录，一边打游戏一边在副屏找搭子、复制游戏 ID 和看打瓦工具箱。
+screen: tools-valorant
+screenAlt: 半拍打瓦工具箱界面示意：包含地图与战术板、特工选人、准星灵敏度、皮肤夜市与枪械经济
+demoParties: []
+related:
+  - delta-force
+  - stardew-valley
+  - split-fiction
+reviewedBy: 半拍产品团队
+updatedAt: 2026-12-24
+scope: 适用于半拍当前支持的《无畏契约》各开放大区与《无畏契约：源能行动》找搭子、约玩和打瓦工具箱功能；实际对局由游戏客户端提供。

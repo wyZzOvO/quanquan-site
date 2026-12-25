@@ -115,6 +115,7 @@ export const ProductSchema = z.strictObject({
     teamList: z.boolean(),
     companions: z.boolean(),
     findAssistant: z.boolean(),
+    gameTools: z.boolean(),
     teamVoice: z.boolean(),
     webVoice: z.boolean(),
     squads: z.boolean(),
@@ -212,8 +213,8 @@ export const GamePageSchema = z.strictObject({
   tier: z.enum(['primary', 'secondary']),
   displayName: text,
   englishName: text,
-  /** 卡片插画（src/components/art 下的原创插画） */
-  art: z.enum(['split-fiction', 'stardew-valley', 'terraria', 'monster-hunter']),
+  /** 卡片插画（src/components/GameArt.astro 下的原创矢量插画） */
+  art: z.enum(['delta-force', 'valorant', 'split-fiction', 'stardew-valley', 'terraria', 'monster-hunter']),
   seo: z.strictObject({
     title: text,
     description: text,

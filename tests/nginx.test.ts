@@ -79,6 +79,8 @@ test('官网自己的页面与资源都有对应的 location', () => {
     '/',
     '/features/',
     '/features/miniprogram/',
+    '/games/delta-force/',
+    '/games/valorant/',
     '/games/stardew-valley/first-play/',
     '/games/',
     '/games/terraria/',
@@ -91,6 +93,7 @@ test('官网自己的页面与资源都有对应的 location', () => {
     '/robots.txt',
     '/sitemap.xml',
     '/llms.txt',
+    '/b7e4c9a21f834d60a5c8e3f19d4b2a76.txt',
     '/favicon.ico',
     '/404.html',
   ]) {

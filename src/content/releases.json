@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "半拍",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-24",
   "channels": [
     {
       "id": "ios-app-store",
@@ -27,7 +27,7 @@
       "version": "1.5.1",
       "releasedAt": "2026-12-20",
       "requirement": "Android 7.0 及以上",
-      "note": "已上线腾讯应用宝，可免费下载；OPPO / 一加 / realme 手机也可在系统自带「OPPO 软件商店」搜索「半拍」下载。",
+      "note": "已上线腾讯应用宝，可免费下载；OPPO / 小米 / vivo / 荣耀 / 三星手机也可在系统自带应用商店搜索「半拍」下载。",
       "betaScope": null,
       "apk": null
     }
@@ -35,7 +35,7 @@
   "web": {
     "enabled": true,
     "url": "/web/",
-    "note": "无需安装即可浏览队伍、查看游戏名片、组队约玩和进入队伍语音，与 App 使用同一个账号。"
+    "note": "免安装直接开！电脑打游戏时当副屏超顺手——查三角洲密码、读星露谷本地存档、画打瓦战术板、翻金铲铲小抄，还能同账号找搭子、进队伍语音。"
   },
   "allowedHosts": [
     "apps.apple.com",

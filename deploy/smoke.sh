@@ -45,11 +45,11 @@ lacks() {
 echo "官网 $BASE"
 check '首页' 200 "$(status "$BASE/")"
 HOME_HTML="$(body "$BASE/")"
-contains '首页主标题' "$HOME_HTML" '找到合拍的人，一起玩'
+contains '首页主标题' "$HOME_HTML" '工具趁手，搭子合拍'
 lacks '正式站不应 noindex' "$HOME_HTML" 'noindex'
 contains '首页 CSP' "$(header "$BASE/" content-security-policy)" "script-src 'self'"
 contains '首页禁用麦克风' "$(header "$BASE/" permissions-policy)" 'microphone=()'
-for p in /features/ /features/miniprogram/ /games/ /games/split-fiction/ /games/stardew-valley/ /games/stardew-valley/first-play/ /games/terraria/ /games/monster-hunter/ /download/ /about/ /support/; do
+for p in /features/ /features/miniprogram/ /games/ /games/delta-force/ /games/valorant/ /games/split-fiction/ /games/stardew-valley/ /games/stardew-valley/first-play/ /games/terraria/ /games/monster-hunter/ /download/ /about/ /support/; do
   check "$p" 200 "$(status "$BASE$p")"
 done
 check '无结尾斜杠 301' 301 "$(status "$BASE/games/terraria")"
@@ -60,6 +60,7 @@ check 'robots.txt' 200 "$(status "$BASE/robots.txt")"
 contains 'robots 声明站点地图' "$(body "$BASE/robots.txt")" "Sitemap: $BASE/sitemap.xml"
 check 'sitemap.xml' 200 "$(status "$BASE/sitemap.xml")"
 check 'llms.txt' 200 "$(status "$BASE/llms.txt")"
+check 'IndexNow 校验文件' 200 "$(status "$BASE/b7e4c9a21f834d60a5c8e3f19d4b2a76.txt")"
 
 echo "业务路由（不能被官网接管）"
 check '网页版' 200 "$(status "$BASE/web/")"

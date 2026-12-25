@@ -1,10 +1,21 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { anonymousSiteSession, siteAnalyticsOptOut, siteAnalyticsPage, siteAttribution } from '../src/lib/siteAnalytics.ts'
+import {
+  SITE_ANALYTICS_OPT_OUT_KEY,
+  anonymousSiteSession,
+  siteAnalyticsAllowed,
+  siteAnalyticsOptOut,
+  siteAnalyticsPage,
+  siteAttribution,
+} from '../src/lib/siteAnalytics.ts'
 
 describe('anonymous website analytics', () => {
   it('groups unknown URLs and never includes identifiers, queries or hashes', () => {
     assert.equal(siteAnalyticsPage('/games/stardew-valley'), '/games/stardew-valley/')
+    assert.equal(siteAnalyticsPage('/games/stardew-valley/first-play'), '/games/stardew-valley/first-play/')
+    assert.equal(siteAnalyticsPage('/games/delta-force'), '/games/delta-force/')
+    assert.equal(siteAnalyticsPage('/games/valorant'), '/games/valorant/')
+    assert.equal(siteAnalyticsPage('/features/miniprogram'), '/features/miniprogram/')
     assert.equal(siteAnalyticsPage('/private/13800000000'), '/404/')
     assert.equal(siteAnalyticsPage('/?phone=13800000000'), '/404/')
     assert.equal(siteAnalyticsPage('/web/parties/123'), '/404/')
@@ -37,9 +48,16 @@ describe('anonymous website analytics', () => {
     assert.doesNotThrow(() => anonymousSiteSession({ getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }, 1000, uuid, {}))
   })
 
-  it('respects do-not-track and global privacy control', () => {
+  it('respects do-not-track, global privacy control and user opt-out', () => {
     assert.equal(siteAnalyticsOptOut({ doNotTrack: '1' }), true)
     assert.equal(siteAnalyticsOptOut({ globalPrivacyControl: true }), true)
     assert.equal(siteAnalyticsOptOut({ doNotTrack: '0' }), false)
+    const emptyPrefs = { getItem: () => null }
+    const optedOutPrefs = { getItem: (k: string) => (k === SITE_ANALYTICS_OPT_OUT_KEY ? '1' : null) }
+    assert.equal(siteAnalyticsAllowed(emptyPrefs, { doNotTrack: '0' }), true)
+    assert.equal(siteAnalyticsAllowed(null, { doNotTrack: '0' }), true)
+    assert.equal(siteAnalyticsAllowed(optedOutPrefs, { doNotTrack: '0' }), false)
+    assert.equal(siteAnalyticsAllowed(emptyPrefs, { doNotTrack: '1' }), false)
+    assert.equal(siteAnalyticsAllowed(emptyPrefs, { globalPrivacyControl: true }), false)
   })
 })

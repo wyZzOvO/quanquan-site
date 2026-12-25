@@ -1,7 +1,16 @@
 import { BusinessAnalyticsTracker, browserCategories } from '../lib/businessAnalytics.ts'
-import { anonymousSiteSession, clearAnonymousSiteSession, saveAnonymousActivity, siteAnalyticsOptOut, siteAnalyticsPage, siteAttribution } from '../lib/siteAnalytics.ts'
+import {
+  SITE_ANALYTICS_OPT_OUT_KEY,
+  anonymousSiteSession,
+  clearAnonymousSiteSession,
+  saveAnonymousActivity,
+  siteAnalyticsAllowed,
+  siteAnalyticsOptOut,
+  siteAnalyticsPage,
+  siteAttribution,
+} from '../lib/siteAnalytics.ts'
 
-const CONSENT_KEY = 'banpai_site_analytics_consent'
+const APP_VERSION = '1.6.0'
 
 function uuid(): string {
   if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
@@ -21,7 +30,7 @@ function start(storage: Storage | null, hasConsent: () => boolean): () => void {
     client: 'site', visitorId: session.visitorId, sessionId: session.sessionId, uuid,
     identity: () => session.visitorId,
     enabled,
-    context: { ...session.attribution, ...browserCategories(navigator.userAgent, navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), appVersion: '1.0.0' },
+    context: { ...session.attribution, ...browserCategories(navigator.userAgent, navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), appVersion: APP_VERSION },
     send: async (batch, keepalive) => {
       if (!enabled()) return false
       try {
@@ -89,18 +98,20 @@ function setup(): void {
   try { preferences = window.localStorage } catch { /* no stored consent */ }
 
   let storageFailed = false
+  let memoryOptOut = false
   let stop: (() => void) | undefined
-  const consent = () => {
-    try { return !storageFailed && preferences?.getItem(CONSENT_KEY) === '1' } catch { return false }
-  }
-  const allowed = () => consent() && !siteAnalyticsOptOut(navigator)
+  const allowed = () => !memoryOptOut && siteAnalyticsAllowed(storageFailed ? null : preferences, navigator)
   const sync = () => {
     const browserOptOut = siteAnalyticsOptOut(navigator)
-    choice.checked = consent()
-    choice.disabled = !preferences || (browserOptOut && !choice.checked)
-    status.textContent = storageFailed || !preferences ? '当前浏览器无法保存此设置，本页访问统计已关闭。' :
-      browserOptOut ? '浏览器隐私设置已关闭访问统计。' : ''
-    if (allowed()) {
+    const enabledNow = allowed()
+    choice.checked = enabledNow
+    choice.disabled = browserOptOut
+    status.textContent = browserOptOut
+      ? '浏览器隐私设置已关闭访问统计。'
+      : storageFailed || !preferences
+        ? '当前浏览器无法持久化该偏好，本次会话内仍可切换。'
+        : ''
+    if (enabledNow) {
       stop ??= start(session, allowed)
     } else {
       stop?.()
@@ -110,15 +121,20 @@ function setup(): void {
   }
 
   choice.addEventListener('change', () => {
+    const optOut = !choice.checked || siteAnalyticsOptOut(navigator)
+    memoryOptOut = optOut
     try {
-      if (choice.checked && !siteAnalyticsOptOut(navigator)) preferences?.setItem(CONSENT_KEY, '1')
-      else preferences?.removeItem(CONSENT_KEY)
+      if (optOut) preferences?.setItem(SITE_ANALYTICS_OPT_OUT_KEY, '1')
+      else preferences?.removeItem(SITE_ANALYTICS_OPT_OUT_KEY)
       storageFailed = false
     } catch { storageFailed = true }
     sync()
   })
   window.addEventListener('storage', (event) => {
-    if (event.key === CONSENT_KEY || event.key === null) sync()
+    if (event.key === SITE_ANALYTICS_OPT_OUT_KEY || event.key === null) {
+      memoryOptOut = false
+      sync()
+    }
   })
   window.addEventListener('pageshow', sync)
   sync()

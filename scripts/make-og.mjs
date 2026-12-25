@@ -30,14 +30,14 @@ function frame({ eyebrow, title, subtitle, visual }) {
   *{box-sizing:border-box;margin:0}
   body{width:1200px;height:630px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',sans-serif;color:#2f2933;
     background:radial-gradient(60% 70% at 82% 70%,rgba(132,101,143,.22),transparent 70%),radial-gradient(30% 40% at 95% 20%,rgba(245,213,71,.18),transparent 70%),linear-gradient(180deg,#fff,#f5ebf3)}
-  .wrap{display:flex;height:100%;padding:0 0 0 84px;align-items:center;gap:40px}
+  .wrap{display:flex;height:100%;padding:0 0 44px 84px;align-items:center;gap:40px}
   .text{flex:1;min-width:0}
-  .brand{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:600}
-  .brand img{height:40px}
-  .eyebrow{margin-top:44px;color:#795d86;font-size:28px;font-weight:600}
-  h1{margin-top:12px;font-size:64px;line-height:1.14;font-weight:700;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
-  p.sub{margin-top:22px;color:#786f79;font-size:28px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
-  .foot{position:absolute;left:84px;bottom:44px;color:#786f79;font-size:22px}
+  .brand{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:600}
+  .brand img{height:38px}
+  .eyebrow{margin-top:34px;color:#795d86;font-size:24px;font-weight:600}
+  h1{margin-top:12px;font-size:52px;line-height:1.18;font-weight:700;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  p.sub{margin-top:18px;color:#786f79;font-size:24px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .foot{position:absolute;left:84px;bottom:34px;color:#786f79;font-size:20px}
   .visual{width:470px;height:100%;position:relative;flex:none}
   .phone{position:absolute;left:60px;top:70px;width:330px;padding:11px;border-radius:54px;background:linear-gradient(150deg,#443a49,#241f29 55%,#332d38);box-shadow:0 40px 80px -24px rgba(80,58,91,.45)}
   .screen{border-radius:44px;overflow:hidden;background:#fff;height:640px}
@@ -66,17 +66,29 @@ async function gameArt(game) {
 }
 
 const jobs = [
-  { file: 'home', eyebrow: '', title: '找到合拍的人，<br>一起玩', subtitle: content.product.shortDescription, visual: phone(await shot('team-list')) },
-  { file: 'features', eyebrow: '功能', title: '从找到搭子，<br>到下次还一起', subtitle: '找队组队 · 游戏名片 · 语音开黑 · 继续约玩', visual: phone(await shot('game-card')) },
+  {
+    file: 'home',
+    eyebrow: '6 大游戏工具箱 · 49 款找搭子',
+    title: '工具趁手，搭子合拍<br>今晚直接开玩',
+    subtitle: '6 大热门游戏随身工具免登录即查，49 款游戏端服分池找搭子，怪物猎人工具箱筹备中。',
+    visual: phone(await shot('tools-hub')),
+  },
+  {
+    file: 'features',
+    eyebrow: '功能与工具箱',
+    title: '工具趁手，搭子合拍<br>单刷固队全包圆',
+    subtitle: '6 大游戏工具箱 · 精准找搭子 · 跨端语音 · 怪猎工具筹备中',
+    visual: phone(await shot('tools-stardew')),
+  },
   {
     file: 'games',
-    eyebrow: '游戏',
-    title: '喜欢的游戏，<br>找人一起玩',
+    eyebrow: '49 款游戏 & 专属工具箱',
+    title: '喜欢的游戏，<br>工具搭子一站齐活',
     subtitle: content.publishedGames.map((g) => g.displayName).join(' · '),
-    visual: phone(await shot('squads')),
+    visual: phone(await shot('tools-valorant')),
   },
-  { file: 'download', eyebrow: '下载', title: '获取半拍', subtitle: 'iPhone · Android · 网页版', visual: phone(await shot('squads')) },
-  { file: 'about', eyebrow: '关于我们', title: '关于半亩晴空', subtitle: content.company.relation, visual: phone(await shot('squads')) },
+  { file: 'download', eyebrow: '下载与副屏', title: '获取半拍', subtitle: 'iPhone · Android · 电脑副屏网页版', visual: phone(await shot('tools-spatula')) },
+  { file: 'about', eyebrow: '关于我们', title: '关于半亩晴空', subtitle: content.company.relation, visual: phone(await shot('team-list')) },
   { file: 'support', eyebrow: '支持', title: '半拍<br>帮助与支持', subtitle: '常见问题 · 投诉举报 · 个人信息请求', visual: phone(await shot('squads')) },
 ]
 for (const game of content.publishedGames) {
